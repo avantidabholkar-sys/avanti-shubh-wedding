@@ -329,3 +329,85 @@ function gate(onResolved) {
   }
   gate(c => load(c).catch(() => { document.querySelector('.welcome-miss').hidden = false; }));
 })();
+
+function initCarousels() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-carousel]').forEach(root => {
+    const viewport = root.querySelector('.carousel-viewport');
+    const track = root.querySelector('.carousel-track');
+    const slides = [...root.querySelectorAll('.carousel-slide')];
+    const prev = root.querySelector('.carousel-prev');
+    const next = root.querySelector('.carousel-next');
+    const dots = [...root.querySelectorAll('.carousel-dot')];
+    const n = slides.length;
+    if (!viewport || !track || n === 0) return;
+    let i = 0;
+    let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false, axis = null, pid = null;
+
+    function go(to, animate = true) {
+      i = ((to % n) + n) % n;
+      track.style.transition = (!animate || reduce) ? 'none' : '';
+      track.style.transform = `translateX(${-i * 100}%)`;
+      slides.forEach((s, k) => s.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+      dots.forEach((d, k) => {
+        if (k === i) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+    }
+
+    go(0, false);
+
+    prev && prev.addEventListener('click', () => go(i - 1));
+    next && next.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+
+    viewport.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      if (e.target.closest('button')) return;
+      dragging = true;
+      axis = null;
+      pid = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      dx = 0;
+      dy = 0;
+      track.style.transition = 'none';
+      try { viewport.setPointerCapture(pid); } catch {}
+    });
+    viewport.addEventListener('pointermove', e => {
+      if (!dragging || e.pointerId !== pid) return;
+      dx = e.clientX - startX;
+      dy = e.clientY - startY;
+      if (axis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (axis === 'y') {
+          dragging = false;
+          go(i, false);
+          return;
+        }
+      }
+      if (axis === 'x') {
+        track.style.transform = `translateX(calc(${-i * 100}% + ${dx}px))`;
+      }
+    });
+    function endDrag() {
+      if (!dragging) { axis = null; pid = null; return; }
+      dragging = false;
+      if (axis === 'x' && dx > 50) go(i - 1);
+      else if (axis === 'x' && dx < -50) go(i + 1);
+      else go(i);
+      axis = null;
+      pid = null;
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+
+    root.setAttribute('tabindex', '0');
+    root.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+    });
+  });
+}
+
+initCarousels();
