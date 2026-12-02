@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Dancing+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
 
@@ -56,7 +56,7 @@
     </div>
 
     <fieldset class="field" data-event="welcome">
-      <legend>Friday, April 2: Welcome Dinner, Riviera Lounge Sand Area</legend>
+      <legend>Friday, April 2: Welcome Dinner</legend>
       <div class="pills">
         <label><input type="radio" name="rsvp-welcome" value="Attending" required><span>Attending</span></label>
         <label><input type="radio" name="rsvp-welcome" value="Not attending"><span>Not attending</span></label>
@@ -64,7 +64,7 @@
     </fieldset>
 
     <fieldset class="field" data-event="baraat">
-      <legend>Saturday, April 3: Baraat, motor lobby or Toro, over the bridge to La Ceiba</legend>
+      <legend>Saturday, April 3: Baraat</legend>
       <div class="pills">
         <label><input type="radio" name="rsvp-baraat" value="Attending" required><span>Attending</span></label>
         <label><input type="radio" name="rsvp-baraat" value="Not attending"><span>Not attending</span></label>
@@ -72,7 +72,7 @@
     </fieldset>
 
     <fieldset class="field" data-event="ceremony">
-      <legend>Saturday, April 3: Ceremony, La Ceiba</legend>
+      <legend>Saturday, April 3: Ceremony</legend>
       <div class="pills">
         <label><input type="radio" name="rsvp-ceremony" value="Attending" required><span>Attending</span></label>
         <label><input type="radio" name="rsvp-ceremony" value="Not attending"><span>Not attending</span></label>
@@ -80,29 +80,29 @@
     </fieldset>
 
     <fieldset class="field" data-event="reception">
-      <legend>Saturday, April 3: Reception, the beach</legend>
+      <legend>Saturday, April 3: Reception</legend>
       <div class="pills">
         <label><input type="radio" name="rsvp-reception" value="Attending" required><span>Attending</span></label>
         <label><input type="radio" name="rsvp-reception" value="Not attending"><span>Not attending</span></label>
       </div>
     </fieldset>
 
-    <div class="if-attending">
-      <fieldset class="field">
-        <legend>Food preference</legend>
-        <div class="pills">
-          <label><input type="radio" name="rsvp-food" value="Vegetarian" required><span>Vegetarian</span></label>
-          <label><input type="radio" name="rsvp-food" value="Non-vegetarian" required><span>Non-vegetarian</span></label>
-          <label><input type="radio" name="rsvp-food" value="Vegan" required><span>Vegan</span></label>
-          <label><input type="radio" name="rsvp-food" value="Jain" required><span>Jain</span></label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label for="rsvp-diet">Allergies or notes</label>
-        <textarea id="rsvp-diet" rows="3" placeholder="Allergies, mixed preferences for your group, …"></textarea>
+    <fieldset class="field" id="rsvp-food-field">
+      <legend>Food preference</legend>
+      <div class="pills">
+        <label><input type="radio" name="rsvp-food" value="Vegetarian"><span>Vegetarian</span></label>
+        <label><input type="radio" name="rsvp-food" value="Non-vegetarian"><span>Non-vegetarian</span></label>
+        <label><input type="radio" name="rsvp-food" value="Vegan"><span>Vegan</span></label>
+        <label><input type="radio" name="rsvp-food" value="Jain"><span>Jain</span></label>
       </div>
+    </fieldset>
 
+    <div class="field">
+      <label for="rsvp-diet">Allergies or notes</label>
+      <textarea id="rsvp-diet" rows="3" placeholder="Allergies, mixed preferences for your group, …"></textarea>
+    </div>
+
+    <div class="if-attending">
       <div class="field field-short">
         <label for="rsvp-count">Number of guests, including you</label>
         <input id="rsvp-count" name="entry.234121591" type="number" inputmode="numeric" min="1" max="10" value="1">
@@ -126,6 +126,6 @@
   </div>
 </main>
 
-<script src="site.js"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>

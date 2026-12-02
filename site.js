@@ -109,11 +109,12 @@ document.querySelectorAll('.rsvp-form').forEach(rsvp => {
   const eventBlocks = rsvp.querySelectorAll('[data-event]');
   const choice = (name) => rsvp.querySelector(`[name="${name}"]:checked`);
   const syncAttending = () => {
-    if (!extra || !eventBlocks.length) return;
     const anyComing = [...eventBlocks].some(fs => {
       const checked = fs.querySelector('input[type=radio]:checked');
       return checked && checked.value === 'Attending';
     });
+    rsvp.querySelectorAll('[name="rsvp-food"]').forEach(el => { el.required = anyComing; });
+    if (!extra || !eventBlocks.length) return;
     extra.hidden = !anyComing;
     extra.querySelectorAll('input, textarea').forEach(el => { el.disabled = !anyComing; });
   };
