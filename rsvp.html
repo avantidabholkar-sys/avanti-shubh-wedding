@@ -31,16 +31,21 @@
 <header class="page-head">
   <p class="eyebrow">Kindly reply by [[February 1, 2027]]</p>
   <h1>RSVP</h1>
-  <p class="page-intro">One reply per household is perfect — just list everyone who’s coming.</p>
+  <p class="page-intro">One reply per household is perfect. Please tell us about each event, then share a food preference for your group.</p>
 </header>
 
 <main class="section narrow">
-  <!-- Posts straight to a Google Form; responses land in its linked Sheet. Field names are the form's entry ids. -->
+  <!-- Posts to the existing Google Form. New per-event answers are mapped in site.js so they still record. -->
   <form class="rsvp-form" action="https://docs.google.com/forms/d/e/1FAIpQLScttXKaT0u5snRNCxkBL5IjLkmmkUimJ7CEJwNrCCcscQtUSA/formResponse" method="POST" novalidate>
-    <!-- household code from the personal link, so each reply matches a row in the Guests tab -->
     <input type="hidden" name="entry.1218803236" data-code>
+    <input type="hidden" name="entry.163298865" id="rsvp-accepts">
+    <input type="hidden" name="entry.351597934" id="rsvp-ev-welcome" value="Welcome Dinner" disabled>
+    <input type="hidden" name="entry.351597934" id="rsvp-ev-ceremony" value="Baraat & Ceremony" disabled>
+    <input type="hidden" name="entry.351597934" id="rsvp-ev-reception" value="Cocktails & Dinner" disabled>
+    <input type="hidden" name="entry.1167615406" id="rsvp-diet-entry">
+
     <div class="field">
-      <label for="rsvp-name">Full name</label>
+      <label for="rsvp-name">Name(s) / household</label>
       <input id="rsvp-name" name="entry.714473713" type="text" autocomplete="name" required>
     </div>
 
@@ -49,24 +54,53 @@
       <input id="rsvp-email" name="entry.1804651252" type="email" autocomplete="email" required>
     </div>
 
-    <fieldset class="field">
-      <legend>Will you join us?</legend>
+    <fieldset class="field" data-event="welcome">
+      <legend>Friday, April 2: Welcome Dinner</legend>
       <div class="pills">
-        <label><input type="radio" name="entry.163298865" value="Joyfully accepts" required><span>Joyfully accepts</span></label>
-        <label><input type="radio" name="entry.163298865" value="Regretfully declines"><span>Regretfully declines</span></label>
+        <label><input type="radio" name="rsvp-welcome" value="Attending" required><span>Attending</span></label>
+        <label><input type="radio" name="rsvp-welcome" value="Not attending"><span>Not attending</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field" data-event="baraat">
+      <legend>Saturday, April 3: Baraat</legend>
+      <div class="pills">
+        <label><input type="radio" name="rsvp-baraat" value="Attending" required><span>Attending</span></label>
+        <label><input type="radio" name="rsvp-baraat" value="Not attending"><span>Not attending</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field" data-event="ceremony">
+      <legend>Saturday, April 3: Ceremony</legend>
+      <div class="pills">
+        <label><input type="radio" name="rsvp-ceremony" value="Attending" required><span>Attending</span></label>
+        <label><input type="radio" name="rsvp-ceremony" value="Not attending"><span>Not attending</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field" data-event="reception">
+      <legend>Saturday, April 3: Reception</legend>
+      <div class="pills">
+        <label><input type="radio" name="rsvp-reception" value="Attending" required><span>Attending</span></label>
+        <label><input type="radio" name="rsvp-reception" value="Not attending"><span>Not attending</span></label>
       </div>
     </fieldset>
 
     <div class="if-attending">
       <fieldset class="field">
-        <legend>Which events will you attend?</legend>
+        <legend>Food preference</legend>
         <div class="pills">
-          <label><input type="checkbox" name="entry.351597934" value="Welcome Dinner"><span>Welcome Dinner</span></label>
-          <label><input type="checkbox" name="entry.351597934" value="Baraat & Ceremony"><span>Baraat &amp; Ceremony</span></label>
-          <label><input type="checkbox" name="entry.351597934" value="Cocktails & Dinner"><span>Cocktails &amp; Dinner</span></label>
-          <label><input type="checkbox" name="entry.351597934" value="After Party"><span>After Party</span></label>
+          <label><input type="radio" name="rsvp-food" value="Vegetarian" required><span>Vegetarian</span></label>
+          <label><input type="radio" name="rsvp-food" value="Non-vegetarian" required><span>Non-vegetarian</span></label>
+          <label><input type="radio" name="rsvp-food" value="Vegan" required><span>Vegan</span></label>
+          <label><input type="radio" name="rsvp-food" value="Jain" required><span>Jain</span></label>
         </div>
       </fieldset>
+
+      <div class="field">
+        <label for="rsvp-diet">Allergies or notes</label>
+        <textarea id="rsvp-diet" rows="3" placeholder="Allergies, mixed preferences for your group, …"></textarea>
+      </div>
 
       <div class="field field-short">
         <label for="rsvp-count">Number of guests, including you</label>
@@ -77,16 +111,11 @@
         <label for="rsvp-guests">Names of everyone attending</label>
         <textarea id="rsvp-guests" name="entry.873485831" rows="3" placeholder="One per line"></textarea>
       </div>
-
-      <div class="field">
-        <label for="rsvp-diet">Dietary restrictions or allergies</label>
-        <textarea id="rsvp-diet" name="entry.1167615406" rows="3" placeholder="Vegetarian, nut allergy, …"></textarea>
-      </div>
     </div>
 
     <p class="form-error" hidden>Please fill in the highlighted fields.</p>
     <button class="btn btn-dark" type="submit">Send reply</button>
-    <p class="form-fallback" hidden>Something went wrong sending your reply. <a href="https://docs.google.com/forms/d/e/1FAIpQLScttXKaT0u5snRNCxkBL5IjLkmmkUimJ7CEJwNrCCcscQtUSA/viewform" target="_blank" rel="noopener">Reply here instead</a>.</p>
+    <p class="form-fallback" hidden>Something went wrong sending your reply. Please try again in a moment.</p>
   </form>
 
   <div class="rsvp-thanks" hidden>

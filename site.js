@@ -103,16 +103,64 @@ if (nav) {
   }, { passive: true });
 }
 
-// Forms (rsvp.html): post to a Google Form endpoint without leaving the page.
+// Forms (rsvp.html, flights.html): post to a Google Form endpoint without leaving the page.
 document.querySelectorAll('.rsvp-form').forEach(rsvp => {
   const extra = rsvp.querySelector('.if-attending');
-  // decliners don't need the event/guest/dietary questions
-  if (extra) rsvp.addEventListener('change', e => {
-    if (e.target.type !== 'radio') return;
-    const declined = e.target.value === 'Regretfully declines';
-    extra.hidden = declined;
-    extra.querySelectorAll('input, textarea').forEach(el => { el.disabled = declined; });
-  });
+  const eventBlocks = rsvp.querySelectorAll('[data-event]');
+  const choice = (name) => rsvp.querySelector(`[name="${name}"]:checked`);
+  const syncAttending = () => {
+    if (!extra || !eventBlocks.length) return;
+    const anyComing = [...eventBlocks].some(fs => {
+      const checked = fs.querySelector('input[type=radio]:checked');
+      return checked && checked.value === 'Attending';
+    });
+    extra.hidden = !anyComing;
+    extra.querySelectorAll('input, textarea').forEach(el => { el.disabled = !anyComing; });
+  };
+  if (extra && eventBlocks.length) {
+    rsvp.addEventListener('change', e => { if (e.target.type === 'radio') syncAttending(); });
+    syncAttending();
+  } else if (extra) {
+    // older overall accept/decline radios, if present
+    rsvp.addEventListener('change', e => {
+      if (e.target.type !== 'radio') return;
+      const declined = e.target.value === 'Regretfully declines';
+      extra.hidden = declined;
+      extra.querySelectorAll('input, textarea').forEach(el => { el.disabled = declined; });
+    });
+  }
+
+  // Map the per-event RSVP UI onto the existing Google Form fields so answers still record.
+  const mapRsvp = () => {
+    if (!eventBlocks.length) return;
+    const welcome = choice('rsvp-welcome')?.value === 'Attending';
+    const baraat = choice('rsvp-baraat')?.value === 'Attending';
+    const ceremony = choice('rsvp-ceremony')?.value === 'Attending';
+    const reception = choice('rsvp-reception')?.value === 'Attending';
+    const anyComing = welcome || baraat || ceremony || reception;
+    const accepts = document.getElementById('rsvp-accepts');
+    if (accepts) accepts.value = anyComing ? 'Joyfully accepts' : 'Regretfully declines';
+    const toggle = (id, on) => { const el = document.getElementById(id); if (el) el.disabled = !on; };
+    toggle('rsvp-ev-welcome', welcome);
+    toggle('rsvp-ev-ceremony', baraat || ceremony);
+    toggle('rsvp-ev-reception', reception);
+    const dietEntry = document.getElementById('rsvp-diet-entry');
+    if (dietEntry) {
+      const food = choice('rsvp-food')?.value || '';
+      const notes = (document.getElementById('rsvp-diet')?.value || '').trim();
+      const events = [
+        `Welcome Dinner: ${choice('rsvp-welcome')?.value || ''}`,
+        `Baraat: ${choice('rsvp-baraat')?.value || ''}`,
+        `Ceremony: ${choice('rsvp-ceremony')?.value || ''}`,
+        `Reception: ${choice('rsvp-reception')?.value || ''}`,
+      ].join('; ');
+      dietEntry.value = [
+        food && `Food preference: ${food}`,
+        notes && `Allergies or notes: ${notes}`,
+        `Events: ${events}`,
+      ].filter(Boolean).join('\n');
+    }
+  };
 
   rsvp.addEventListener('submit', async e => {
     e.preventDefault();
@@ -124,7 +172,13 @@ document.querySelectorAll('.rsvp-form').forEach(rsvp => {
       return;
     }
     error.hidden = true;
-    const button = rsvp.querySelector('button');
+    mapRsvp();
+    const button = rsvp.querySelector('button[type=submit], button:not([type])');
+    const original = button.dataset.label || button.textContent;
+    if (!rsvp.getAttribute('action')) {
+      rsvp.querySelector('.form-fallback').hidden = false;
+      return;
+    }
     button.disabled = true;
     button.textContent = 'Sending…';
     try {
@@ -137,33 +191,8 @@ document.querySelectorAll('.rsvp-form').forEach(rsvp => {
     } catch {
       rsvp.querySelector('.form-fallback').hidden = false;
       button.disabled = false;
-      button.textContent = 'Send reply';
+      button.textContent = original;
     }
-  });
-});
-
-// Close the note with a short drop, then dialog.close(). Reduced motion skips the animation.
-document.querySelectorAll('form.note-close').forEach(form => {
-  form.addEventListener('submit', e => {
-    const dialog = form.closest('dialog');
-    if (!dialog?.open || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    e.preventDefault();
-    if (dialog.classList.contains('closing')) return;
-    dialog.classList.add('closing');
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      dialog.close();
-      dialog.classList.remove('closing');
-    };
-    const onEnd = ev => {
-      if (ev.target !== dialog || !ev.animationName.startsWith('note-drop')) return;
-      dialog.removeEventListener('animationend', onEnd);
-      finish();
-    };
-    dialog.addEventListener('animationend', onEnd);
-    setTimeout(finish, 700); // animation is .6s; this covers a missed animationend
   });
 });
 
@@ -176,28 +205,6 @@ function personalize(g, code) {
   const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
   document.title = `${g.household} · ${document.title}`;
   set('.g-household', g.household);
-
-  const note = document.querySelector('dialog.note');
-  if (note && g.memory) { // no memory written yet: no note, no "Your note" link
-    if (g.photo) {
-      const fig = note.querySelector('.note-photo');
-      fig.hidden = false;
-      fig.querySelector('img').src = `images/guests/${g.photo}`;
-    }
-    note.querySelector('.note-memory').replaceChildren(
-      ...g.memory.split(/\n\s*\n|\n/).filter(Boolean).map(t => Object.assign(document.createElement('p'), { textContent: t })));
-    const aside = note.querySelector('.note-aside');
-    if (g.note) { aside.hidden = false; aside.textContent = g.note; }
-    const link = document.querySelector('.nav-note');
-    link.hidden = false;
-    link.addEventListener('click', e => { e.preventDefault(); note.showModal(); });
-    // open once per household per browser; "Your note" in the nav reopens it
-    if (sessionStorage.getItem('noteShown') !== code) {
-      sessionStorage.setItem('noteShown', code);
-      const pause = matchMedia('(max-width: 760px)').matches ? 3600 : 2600;
-      setTimeout(() => note.showModal(), pause); // after the gate has faded and the hero has settled; longer on a phone
-    }
-  }
 
   const events = document.querySelector('.events');
   if (events) {
@@ -215,9 +222,18 @@ function personalize(g, code) {
     fill('rsvp-guests', g.guests.join('\n'));
     const hidden = rsvp.querySelector('input[data-code]');
     if (hidden) hidden.value = code;
-    rsvp.querySelectorAll('.pills label').forEach(l => {
-      const v = l.querySelector('input').value, key = Object.keys(EVENT_PILLS).find(k => EVENT_PILLS[k] === v);
-      if (key) l.hidden = !g.events.includes(key);
+    const invited = {
+      welcome: g.events.includes('welcome'),
+      baraat: g.events.includes('ceremony'),
+      ceremony: g.events.includes('ceremony'),
+      reception: g.events.includes('reception'),
+    };
+    rsvp.querySelectorAll('[data-event]').forEach(fs => {
+      const ok = invited[fs.dataset.event];
+      if (ok === false) {
+        fs.hidden = true;
+        fs.querySelectorAll('input').forEach(el => { el.disabled = true; el.required = false; });
+      }
     });
     const thanks = document.querySelector('.rsvp-thanks .eyebrow');
     if (thanks) thanks.textContent = `Thank you, ${g.household}`;

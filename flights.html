@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Flight details · Avanti &amp; Shubh</title>
+  <meta name="description" content="Share your arrival and departure flights so we can coordinate transportation from Cancún International Airport.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Dancing+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=23">
+</head>
+<body>
+
+<nav class="nav" aria-label="Site">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <svg class="ico-open" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
+    <svg class="ico-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l18 18M19 1L1 19"/></svg>
+  </button>
+  <div class="nav-links" id="menu">
+  <a href="index.html#story">Our Story</a>
+  <a href="index.html#events">Events</a>
+  <a href="index.html#travel">Travel</a>
+  <a href="index.html#stay">Stay</a>
+  <a href="index.html#registry">Registry</a>
+  </div>
+  <a class="nav-rsvp" href="rsvp.html">RSVP</a>
+</nav>
+
+<header class="page-head">
+  <p class="eyebrow">Travel</p>
+  <h1>Flight details</h1>
+  <p class="page-intro">We’ll coordinate transportation from Cancún International Airport (CUN). Please send your flight details as soon as you book.</p>
+</header>
+
+<main class="section narrow">
+  <!-- Google Form action will be added once the draft form has questions and entry ids. -->
+  <form class="rsvp-form" method="POST" novalidate>
+    <input type="hidden" name="household_code" data-code>
+
+    <div class="field">
+      <label for="rsvp-name">Name(s) / household</label>
+      <input id="rsvp-name" name="household" type="text" autocomplete="name" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-arr-date">Arrival date</label>
+      <input id="flight-arr-date" name="arrival_date" type="date" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-arr-time">Arrival time</label>
+      <input id="flight-arr-time" name="arrival_time" type="time" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-arr-airline">Arrival airline</label>
+      <input id="flight-arr-airline" name="arrival_airline" type="text" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-arr-number">Arrival flight number</label>
+      <input id="flight-arr-number" name="arrival_flight" type="text" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-dep-date">Departure date</label>
+      <input id="flight-dep-date" name="departure_date" type="date" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-dep-time">Departure time</label>
+      <input id="flight-dep-time" name="departure_time" type="time" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-dep-airline">Departure airline</label>
+      <input id="flight-dep-airline" name="departure_airline" type="text" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-dep-number">Departure flight number</label>
+      <input id="flight-dep-number" name="departure_flight" type="text" required>
+    </div>
+
+    <div class="field field-short">
+      <label for="rsvp-count">Number of people</label>
+      <input id="rsvp-count" name="party_size" type="number" inputmode="numeric" min="1" max="20" value="1" required>
+    </div>
+
+    <div class="field">
+      <label for="flight-notes">Notes</label>
+      <textarea id="flight-notes" name="notes" rows="3" placeholder="Split arrivals, kids, special requests, …"></textarea>
+    </div>
+
+    <p class="form-error" hidden>Please fill in the highlighted fields.</p>
+    <button class="btn btn-dark" type="submit" data-label="Send details">Send details</button>
+    <p class="form-fallback" hidden>This form is not connected yet, so your details were not saved. Please try again soon, or send your flight information to Avanti or Shubh directly.</p>
+  </form>
+
+  <div class="rsvp-thanks" hidden>
+    <p class="eyebrow">Thank you</p>
+    <h2>We’ve got your flights</h2>
+    <p>We’ll use this to plan airport transportation. You can come back and submit again if your plans change.</p>
+  </div>
+</main>
+
+<script src="site.js"></script>
+</body>
+</html>

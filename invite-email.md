@@ -4,15 +4,15 @@ Merge tags come from the **Guests** tab of the guest-list Sheet: `{{household}}`
 
 ## Subject
 
-{{household}}, you're invited — Avanti & Shubh, April 2027
+{{household}}, you're invited — Avanti & Shubh, April 2–3, 2027
 
 ## Body
 
 Dear {{household}},
 
-We're getting married in Mexico next April, and the weekend wouldn't be the same without you.
+We're getting married at The St. Regis Kanai Resort, Riviera Maya, on April 2 and 3, 2027, and the weekend wouldn't be the same without you.
 
-We made you your own corner of our wedding website — a note from us, the events you're invited to, and everything you need to plan the trip. It's yours alone, so please don't forward the link:
+We made you your own corner of our wedding website, with the events you're invited to and everything you need to plan the trip. It's yours alone, so please don't forward the link:
 
 {{link}}
 
