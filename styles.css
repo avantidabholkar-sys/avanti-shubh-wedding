@@ -717,7 +717,6 @@ h3 {
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 html.gate { overflow: hidden; }
-html.gate .nav-switch { display: none; } /* the name gate covers the bar; don't offer "Not you?" until a guest is showing */
 html:not(.gate) .welcome { display: none; }
 
 .welcome {
@@ -796,13 +795,13 @@ html:not(.gate) .welcome { display: none; }
 .welcome-miss a { color: var(--muted); }
 
 /* ===== Personal note dialog ===== */
-/* "Your note" and "Not you?" sit at the right end, just before RSVP */
-.nav .nav-note,
-.nav .nav-switch { margin-left: auto; }
+/* "Your note" uses the same title style as the other links, grouped at the right end just before RSVP */
+.nav .nav-note {
+  margin-left: auto;
+}
 @media (min-width: 761px) {
-  /* flex gap is 2.75rem; pull the next item back so the right-hand cluster sits ~0.75rem apart */
-  .nav:has(.nav-note:not([hidden])) .nav-switch,
-  .nav:has(.nav-switch) .nav-rsvp { margin-left: calc(.75rem - 2.75rem); }
+  /* flex gap is 2.75rem; pull RSVP back so it sits ~0.75rem (12px) from Your note */
+  .nav:has(.nav-note:not([hidden])) .nav-rsvp { margin-left: calc(1.5rem - 2.75rem); }
 }
 
 dialog.note {
@@ -817,7 +816,7 @@ dialog.note {
   text-align: center;
   box-shadow: 0 30px 80px rgb(0 0 0 / .35);
 }
-dialog.note::backdrop { background: rgb(46 38 34 / .55); animation: note-fade 1.2s ease-out; }
+dialog.note::backdrop { background: rgb(46 38 34 / .18); animation: note-fade 1.2s ease-out; }
 dialog.note[open] { animation: note-rise 1.5s cubic-bezier(.2, .7, .2, 1) both; }
 dialog.note[open].closing { animation: note-drop .6s cubic-bezier(.2, .7, .2, 1) both; }
 dialog.note.closing::backdrop { animation: note-fade-out .6s ease-in both; }
@@ -848,27 +847,8 @@ dialog.note .prose { margin: 0 auto; max-width: 420px; font-size: 1.15rem; line-
 .note-aside { max-width: 420px; margin: 1.25rem auto 0; font-size: 1.1rem; font-style: italic; color: var(--muted); }
 .note-sign { margin: 1.75rem 0 2rem; line-height: 1.4; }
 dialog.note form { margin: 0; }
-.note-close {
-  position: absolute;
-  top: 0.45rem;
-  right: 0.45rem;
-  z-index: 1;
-}
-.note-close button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--gold);
-  cursor: pointer;
-  appearance: none;
-}
-.note-close button:hover,
-.note-close button:focus-visible { color: var(--terracotta); }
-.note-close svg { display: block; }
+.note-close { margin: 0; }
+.note-close button { cursor: pointer; }
 
 @media (max-width: 760px) {
   /* phone painting is mostly empty sky; scale it so the plants and peacock read at the edges */
@@ -894,17 +874,6 @@ dialog.note form { margin: 0; }
   dialog.note { width: 100vw; max-width: none; margin: auto 0 0; border-radius: 7px 7px 0 0; max-height: 92vh; }
   .note-photo { width: 110px; height: 110px; }
   .nav .nav-note { margin: 0; }
-  .nav .nav-switch {
-    position: relative;
-    z-index: 2;
-    margin-left: auto;
-    padding: 0;
-    font-size: 1rem;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .nav .nav-switch::after { display: none; }
-  .nav:has(.nav-switch) .nav-rsvp { margin-left: .65rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
