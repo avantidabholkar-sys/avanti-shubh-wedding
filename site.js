@@ -173,6 +173,12 @@ document.querySelectorAll('.rsvp-form').forEach(rsvp => {
     }
     error.hidden = true;
     mapRsvp();
+    const depCombined = document.getElementById('flight-dep-combined');
+    if (depCombined) {
+      const airline = (document.getElementById('flight-dep-airline')?.value || '').trim();
+      const number = (document.getElementById('flight-dep-number')?.value || '').trim();
+      depCombined.value = [airline, number].filter(Boolean).join(' ');
+    }
     const button = rsvp.querySelector('button[type=submit], button:not([type])');
     const original = button.dataset.label || button.textContent;
     if (!rsvp.getAttribute('action')) {

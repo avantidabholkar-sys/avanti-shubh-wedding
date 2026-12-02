@@ -602,6 +602,7 @@ h3 {
 /* .events is a centred max-width box, so bleed its colour to the viewport edges */
 .events { box-shadow: 0 0 0 100vmax #faf3e9; clip-path: inset(0 -100vmax); }
 .travel h2 { margin-bottom: 8rem; }
+.travel .btn { width: auto; min-width: 132px; padding: 0 1.4rem; margin-top: .75rem; }
 .stay { padding: 10rem 1.5rem 10.3rem; scroll-margin-top: 3.5rem; }
 .stay h2 { margin-bottom: 6.4rem; }
 
@@ -663,16 +664,94 @@ h3 {
 .rsvp-form input[type="text"],
 .rsvp-form input[type="email"],
 .rsvp-form input[type="number"],
+.rsvp-form input[type="date"],
+.rsvp-form input[type="time"],
 .rsvp-form textarea {
   display: block;
   width: 100%;
+  box-sizing: border-box;
   padding: .7rem .9rem;
   border: 1px solid var(--hairline);
   border-radius: 7px;
   background: rgb(255 255 255 / .35);
   font: inherit;
   font-size: 1.125rem;
+  line-height: 1.4;
   color: var(--ink);
+}
+
+/* Date and time fields: keep the native picker, but match the text inputs on Chrome, Safari, and iOS */
+.rsvp-form input[type="date"],
+.rsvp-form input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  color-scheme: light;
+  min-height: 2.85rem;
+  accent-color: var(--gold);
+}
+
+.rsvp-form input[type="date"]::-webkit-datetime-edit,
+.rsvp-form input[type="time"]::-webkit-datetime-edit,
+.rsvp-form input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+.rsvp-form input[type="time"]::-webkit-datetime-edit-fields-wrapper,
+.rsvp-form input[type="date"]::-webkit-datetime-edit-text,
+.rsvp-form input[type="time"]::-webkit-datetime-edit-text,
+.rsvp-form input[type="date"]::-webkit-datetime-edit-year-field,
+.rsvp-form input[type="date"]::-webkit-datetime-edit-month-field,
+.rsvp-form input[type="date"]::-webkit-datetime-edit-day-field,
+.rsvp-form input[type="time"]::-webkit-datetime-edit-hour-field,
+.rsvp-form input[type="time"]::-webkit-datetime-edit-minute-field,
+.rsvp-form input[type="time"]::-webkit-datetime-edit-ampm-field {
+  padding: 0;
+  font: inherit;
+  font-size: 1.125rem;
+  color: inherit;
+}
+
+.rsvp-form input[type="date"]::-webkit-date-and-time-value,
+.rsvp-form input[type="time"]::-webkit-date-and-time-value {
+  text-align: left;
+  font: inherit;
+  font-size: 1.125rem;
+  color: inherit;
+}
+
+/* Empty date/time fields use the same muted tone as text placeholders */
+.rsvp-form input[type="date"]:invalid,
+.rsvp-form input[type="time"]:invalid {
+  color: var(--muted);
+}
+
+.rsvp-form input[type="date"]:valid,
+.rsvp-form input[type="time"]:valid,
+.rsvp-form input[type="date"]:focus,
+.rsvp-form input[type="time"]:focus {
+  color: var(--ink);
+}
+
+.rsvp-form input[type="date"]::-webkit-calendar-picker-indicator,
+.rsvp-form input[type="time"]::-webkit-calendar-picker-indicator {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0 0 0 .4rem;
+  cursor: pointer;
+  opacity: .75;
+  /* tint the default icon toward --ink */
+  filter: invert(16%) sepia(12%) saturate(900%) hue-rotate(346deg) brightness(90%);
+}
+
+.rsvp-form input[type="date"]:focus-visible::-webkit-calendar-picker-indicator,
+.rsvp-form input[type="time"]:focus-visible::-webkit-calendar-picker-indicator {
+  opacity: 1;
+}
+
+.rsvp-form input[type="date"]::-webkit-inner-spin-button,
+.rsvp-form input[type="time"]::-webkit-inner-spin-button,
+.rsvp-form input[type="date"]::-webkit-clear-button,
+.rsvp-form input[type="time"]::-webkit-clear-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 
 .rsvp-form textarea { resize: vertical; }
