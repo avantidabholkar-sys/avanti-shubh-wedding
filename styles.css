@@ -569,9 +569,9 @@ h3 {
   margin-top: 12px;
 }
 
-.ev-welcome   { --bg: #f2dfc1; grid-column: 1; grid-row: 1; }
-.ev-ceremony  { --bg: #f2dfc1; grid-column: 1; grid-row: 2; }
-.ev-reception { --bg: #f2dfc1; grid-column: 2; grid-row: 2; }
+.ev-welcome   { --bg: #abc2d9; grid-column: 1; grid-row: 1; } /* dusty sky blue from the stationery ovals */
+.ev-ceremony  { --bg: #bd6541; grid-column: 1; grid-row: 2; } /* original clay */
+.ev-reception { --bg: #81815f; grid-column: 2; grid-row: 2; } /* original olive */
 .ev-after     { --bg: #464c30; grid-column: 2; grid-row: 3; }
 
 .event-card {
@@ -586,13 +586,13 @@ h3 {
 .art { position: absolute; overflow: hidden; }
 .art img { position: absolute; max-width: none; }
 
-/* Ceiba and bougainvillea motifs are square on cream and fill the card with no seam */
+/* Transparent motifs sit on the card colour; contain so the tall palm is not cropped */
 .ev-welcome .art,
 .ev-ceremony .art,
 .ev-reception .art { inset: 0; width: 100%; height: 100%; }
 .ev-welcome .art img,
 .ev-ceremony .art img,
-.ev-reception .art img { position: static; width: 100%; height: 100%; object-fit: cover; }
+.ev-reception .art img { position: static; width: 100%; height: 100%; object-fit: contain; }
 /* after-party keeps its original square crop */
 .ev-after .art { inset: 0; width: 100%; height: 100%; }
 .ev-after .art img { position: static; width: 100%; height: 100%; object-fit: cover; }

@@ -12,14 +12,14 @@
 .mk .btn-dark, .mk .nav .nav-rsvp { background: var(--deep); }
 .mk .hero .amp { color: var(--teal); }
 
-.mk .ev-welcome   { --bg: #f2dfc1; }
-.mk .ev-ceremony  { --bg: #f2dfc1; }
-.mk .ev-reception { --bg: #f2dfc1; }
+.mk .ev-welcome   { --bg: #abc2d9; } /* same dusty sky blue as the main schedule */
+.mk .ev-ceremony  { --bg: #da7150; } /* original mayakoba clay */
+.mk .ev-reception { --bg: var(--teal); } /* original */
 .mk .ev-after     { --bg: #2c3e2e; }
 
-/* motif cards fill on cream; after-party keeps the toucan contain crop */
+/* transparent motifs sit on the card colour; after-party keeps the toucan contain crop */
 .mk .art { inset: 0; width: 100%; height: 100%; }
-.mk .art img { position: static; width: 100%; height: 100%; object-fit: cover; }
+.mk .art img { position: static; width: 100%; height: 100%; object-fit: contain; }
 .mk .ev-after .art img { object-fit: contain; }
 
 /* registry: three coconut palms instead of cypresses */
