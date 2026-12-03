@@ -538,7 +538,7 @@ h3 {
 /* Welcome title: same type as .col h3 (travel), slightly larger, cream on the forest band */
 .home h2.welcome-title {
   margin: 0 auto;
-  max-width: 525px;
+  max-width: 366px; /* same measure as the welcome paragraph (40ch at 1.2rem) */
   font: 400 clamp(1.875rem, 3.2vw, 2.25rem)/.86 var(--display);
   letter-spacing: .01em;
   text-transform: none;
@@ -555,7 +555,7 @@ h3 {
 }
 .story-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
 .story .prose { margin-top: 3rem; }
-.home h2.welcome-title + .prose { max-width: 40ch; } /* narrowest measure that wraps to ~3 lines on desktop, block stays centered */
+.home h2.welcome-title + .prose { max-width: 366px; } /* same measure as h2.welcome-title; ~3 lines on desktop, block stays centered */
 
 .prose { max-width: 525px; margin: 5.8rem auto 0; font-size: 1.2rem; line-height: 1.35; }
 .prose p { margin: 0 0 1.6rem; }
