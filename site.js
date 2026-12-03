@@ -58,7 +58,7 @@ if (nav) {
     if (!el || el.closest('section.welcome')) return;
     if (el.closest('.nav')) { nav.classList.remove('nav-on-dark'); navSample = ''; return; }
     const band = el.closest('section');
-    if (band && el !== band && (band.matches('.events') || el.closest('img, picture, figure, .event-card'))) el = band;
+    if (band && el !== band && el.closest('img, picture, figure, .event-card')) el = band;
     while (el && el !== document.documentElement) {
       const raw = getComputedStyle(el).backgroundColor;
       const m = raw && raw.match(/[\d.]+/g);
