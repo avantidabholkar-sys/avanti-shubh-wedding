@@ -1,12 +1,12 @@
 /* Photo-hero mockup only. Does not affect the live homepage. */
 
 /* One-line photo swap — use an optimized file in images/bands/, not an 8K original. */
-.photo-mock { --mock-hero-photo: url("images/bands/boat-laughing.webp"); }
+.photo-mock { --mock-hero-photo: url("images/bands/hands-reaching.webp"); } /* IMG_5873 */
 
 .photo-mock {
   margin: 0;
   background: #111;
-  --mock-photo-pos: 50% 46%;
+  --mock-photo-pos: 50% 50%;
 }
 
 .mock-hero {
@@ -34,7 +34,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, rgb(20 18 14 / .58) 0%, rgb(20 18 14 / .22) 22%, rgb(20 18 14 / .08) 48%, rgb(20 18 14 / .55) 100%);
+    linear-gradient(to bottom, rgb(20 18 14 / .55) 0%, rgb(20 18 14 / .2) 22%, transparent 38%, transparent 72%, rgb(20 18 14 / .55) 100%),
+    radial-gradient(ellipse 70% 45% at 50% 48%, rgb(20 18 14 / .48), rgb(20 18 14 / .18) 55%, transparent 75%);
 }
 
 /* Soft side vignette suggesting a frame — not a logo */
@@ -72,8 +73,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* names sit in the window area above the couple */
-  padding: clamp(5.5rem, 16vh, 9rem) 1.5rem 5.5rem;
+  justify-content: center; /* names sit over the hands */
+  padding: 7rem 1.5rem 6rem;
   text-align: center;
   pointer-events: none;
 }
@@ -134,7 +135,7 @@
 @media (max-width: 760px) {
   .photo-mock .nav-toggle { display: none; }
 
-  .photo-mock { --mock-photo-pos: 54% 46%; }
+  .photo-mock { --mock-photo-pos: 50% 50%; }
 
   .photo-mock .mock-nav {
     padding: .55rem 1.15rem 0;
@@ -174,7 +175,8 @@
   }
 
   .mock-hero-copy {
-    padding: 7rem 1.15rem 6.5rem;
+    padding: 6.5rem 1.15rem 6.5rem;
+    justify-content: center;
   }
 
   .mock-hero-copy h1 {
