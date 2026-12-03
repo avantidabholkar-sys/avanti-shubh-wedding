@@ -561,112 +561,64 @@ h3 {
 .prose p { margin: 0 0 1.6rem; }
 .prose p:last-child { margin: 0; }
 
-/* Weekend events: centred itinerary, typographic, no illustrations */
+/* Weekend events: eyebrow at the left, a staggered two-column grid at the right */
 .events {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 1258px;
   margin: 0 auto;
-  padding: 5.25rem 1.25rem 5.75rem;
+  padding: 6rem 1.5rem 8rem;
   scroll-margin-top: 3.5rem;
 }
 
-.events-card {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 3.35rem 2.75rem 2.95rem;
-  background: var(--paper);
-}
-
-.events-head { text-align: center; }
-
-.events-title {
-  margin: 0;
-  font: 400 2.25rem/1 var(--display);
-  letter-spacing: .08em;
-  color: #1f2418;
-}
-
+.events-head { flex: 0 1 300px; position: sticky; top: 6.5rem; } /* "Schedule" stays put while the cards scroll (nav is ~76px) */
+@media (hover: none) and (pointer: coarse) { .events-head { position: static; } } /* touch screens of any width (large tablets too) scroll the title away */
+.events-head .eyebrow { margin: 0; }
 .events-invite { margin: 1.5rem 0 0; font-size: 1.25rem; font-style: italic; color: var(--muted); }
-
-.event-list { margin-top: 2.6rem; }
 
 /* on a personal link, uninvited events are removed and the rest flow in order */
 .events.filtered .event { grid-column: auto; grid-row: auto; }
 
-.event-day + .event-day { margin-top: 1.85rem; }
-
-.event {
+.event-grid {
   display: grid;
-  grid-template-columns: 5.75rem 11.4rem minmax(0, 1fr);
-  column-gap: 1.15rem;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 366px));
+  column-gap: 79px;
+  row-gap: 10.3rem;
+  margin-top: 12px;
 }
 
-.event + .event { margin-top: 1.05rem; }
+.ev-welcome   { --bg: #abc2d9; grid-column: 1; grid-row: 1; } /* dusty sky blue */
+.ev-ceremony  { --bg: #bd6541; grid-column: 1; grid-row: 2; } /* clay */
+.ev-reception { --bg: #d4a8a4; grid-column: 2; grid-row: 2; } /* dusty pink */
+.ev-after     { --bg: #464c30; grid-column: 2; grid-row: 3; } /* deep olive, as in the original grid */
+.ev-brunch    { --bg: #646740; grid-column: 1; grid-row: 3; } /* palette olive, Sunday brunch */
 
-.event-date {
-  margin: 0;
-  font: 400 .75rem/1.3 var(--serif);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--clay-ink);
+.event-card {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg);
 }
 
-.event-date:empty { visibility: hidden; }
-
-.event-date-num { display: block; }
-
-.event-date-day {
+.event-card img {
   display: block;
-  margin-top: .18rem;
-  font-size: .65rem;
-  letter-spacing: .14em;
-  color: var(--muted);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.event-when {
-  margin: 0;
-  padding-top: .1rem;
-  font: 400 .95rem/1.35 var(--serif);
-  letter-spacing: .01em;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.event-body { min-width: 0; }
+.event-when, .event-where { margin: 0; font-size: 1.2rem; line-height: 1.35; color: var(--text, var(--ink)); }
+.event-where { margin-top: .3rem; }
 
 .event h3 {
-  margin: 0;
-  font: 400 1.2rem/1.15 var(--display);
-  letter-spacing: .06em;
+  margin: 2.6rem 0 1.2rem;
+  font: 400 clamp(3rem, 5vw, 4.5rem)/.86 var(--display);
+  letter-spacing: .01em;
   text-transform: uppercase;
   color: #1f2418;
-}
-
-.event-where {
-  margin: .28rem 0 0;
-  font: 400 .92rem/1.4 var(--serif);
-  letter-spacing: .01em;
-  color: var(--muted);
-}
-
-.events-close {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: .55rem;
-  margin: 2.85rem 0 0;
-  color: var(--olive);
-}
-
-.events-close-name {
-  font: 400 .7rem/1 var(--serif);
-  letter-spacing: .42em;
-  text-transform: uppercase;
-  margin-right: -.42em; /* cancel tracking after the last letter so the line stays centred */
-}
-
-.events-amp {
-  font: 400 1.05rem/1 "Dancing Script", cursive;
-  color: var(--olive);
 }
 
 /* Travel and stay */
@@ -703,7 +655,10 @@ h3 {
 .home:not(.mk) .c3 { right: 8%; height: 48%; }
 
 @media (max-width: 1100px) {
-  .events-card { padding: 2.85rem 2rem 2.5rem; }
+  .events { flex-direction: column; padding-top: 4rem; }
+  .events-head { position: static; flex: none; } /* stacked layouts: title scrolls with the page */
+  .event-grid { column-gap: 2.5rem; row-gap: 6rem; }
+  .ev-welcome, .ev-ceremony, .ev-reception, .ev-after, .ev-brunch { grid-column: auto; grid-row: auto; }
   .cypress { display: none; }
 }
 
@@ -718,19 +673,8 @@ h3 {
   .hero h1 { font-size: 24.5vw; line-height: .9; }
   .hero h1 .line { display: block; white-space: nowrap; }
   .hero-when { text-align: left; color: var(--muted); }
-  .events { padding: 3.75rem 1.15rem 4.25rem; }
-  .events-card { padding: 2.35rem 1.35rem 2.15rem; }
-  .events-title { font-size: 1.95rem; }
-  .event-list { margin-top: 2.15rem; }
-  .event {
-    grid-template-columns: 1fr;
-    row-gap: .2rem;
-  }
-  .event-date { margin-bottom: .15rem; }
-  .event-date:empty { display: none; }
-  .event + .event { margin-top: 1.25rem; }
-  .event-day + .event-day { margin-top: 1.75rem; }
-  .event-when { padding-top: 0; }
+  .event-grid { grid-template-columns: 1fr; row-gap: 5rem; margin-top: 2rem; }
+  .ev-welcome, .ev-ceremony, .ev-reception, .ev-after, .ev-brunch { grid-column: auto; grid-row: auto; }
   .travel, .stay, .registry, .story { padding-block: 5rem; }
   .travel h2, .stay h2 { margin-bottom: 3.5rem; }
   .prose { margin-top: 3rem; }

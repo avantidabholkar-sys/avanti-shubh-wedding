@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Dancing+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=43">
+  <link rel="stylesheet" href="styles.css?v=45">
   <link rel="stylesheet" href="home-photo-mockup.css?v=2">
   <!-- decide before first paint whether the Welcome gate shows (no ?g= link and nothing remembered) -->
   <script>if (!/[?&]g=\w/.test(location.search) && !localStorage.getItem("g")) document.documentElement.classList.add("gate");</script>
@@ -112,52 +112,45 @@
     </picture>
   </figure>
 
-  <section id="events" class="events">
-    <div class="events-card">
-      <div class="events-head">
-        <p class="events-title">Schedule</p>
-        <p class="events-invite" hidden></p>
-      </div>
-      <div class="event-list">
-        <div class="event-day">
-          <article class="event ev-welcome">
-            <p class="event-date"><span class="event-date-num">Apr 2</span><span class="event-date-day">Friday</span></p>
-            <p class="event-when">7–11 pm</p>
-            <div class="event-body">
-              <h3>Welcome Dinner</h3>
-              <p class="event-where">Riviera Lounge Sand Area · Fiesta colour attire</p>
-            </div>
-          </article>
-        </div>
+    <section id="events" class="events">
+    <div class="events-head">
+      <p class="eyebrow">Schedule</p>
+      <p class="events-invite" hidden></p>
+    </div>
+    <div class="event-grid">
+      <article class="event ev-welcome">
+        <div class="event-card" aria-hidden="true"></div>
+        <h3>Welcome<br>Dinner</h3>
+        <p class="event-when">Fri, April 2 · 7–11 pm</p>
+        <p class="event-where">Riviera Lounge Sand Area · Fiesta colour attire</p>
+      </article>
 
-        <div class="event-day">
-          <article class="event ev-ceremony">
-            <p class="event-date"><span class="event-date-num">Apr 3</span><span class="event-date-day">Saturday</span></p>
-            <p class="event-when">Baraat 3 pm, vows 4 pm</p>
-            <div class="event-body">
-              <h3>Baraat &amp; Ceremony</h3>
-              <p class="event-where">Motor lobby or Toro, over the bridge to La Ceiba · Indian formal</p>
-            </div>
-          </article>
-          <article class="event ev-reception">
-            <p class="event-date"></p>
-            <p class="event-when">Cocktails 6:30 - 11pm</p>
-            <div class="event-body">
-              <h3>Cocktails &amp; Dinner</h3>
-              <p class="event-where">Grand Lawn Garden and the beach · Black tie or Indian formal</p>
-            </div>
-          </article>
-          <article class="event ev-after">
-            <p class="event-date"></p>
-            <p class="event-when">11:30 pm – late</p>
-            <div class="event-body">
-              <h3>After Party</h3>
-              <p class="event-where">Grand Lawn Garden · Keep the glam</p>
-            </div>
-          </article>
-        </div>
-      </div>
-      <p class="events-close"><span class="events-close-name">Avanti</span> <span class="events-amp">&amp;</span> <span class="events-close-name">Shubh</span></p>
+      <article class="event ev-ceremony">
+        <div class="event-card" aria-hidden="true"></div>
+        <h3>Baraat &amp;<br>Ceremony</h3>
+        <p class="event-when">Sat, April 3 · Baraat 3 pm, vows 4 pm</p>
+        <p class="event-where">Motor lobby or Toro, over the bridge to La Ceiba · Indian formal</p>
+      </article>
+
+      <article class="event ev-reception">
+        <div class="event-card" aria-hidden="true"></div>
+        <h3>Cocktails<br>&amp; Dinner</h3>
+        <p class="event-when">Sat, April 3 · Cocktails 6:30 - 11pm</p>
+        <p class="event-where">Grand Lawn Garden and the beach · Black tie or Indian formal</p>
+      </article>
+
+      <article class="event ev-after">
+        <div class="event-card" aria-hidden="true"></div>
+        <h3>After<br>Party</h3>
+        <p class="event-when">Sat, April 3 · 11:30 pm – late</p>
+        <p class="event-where">Grand Lawn Garden · Keep the glam</p>
+      </article>
+
+      <article class="event ev-brunch">
+        <div class="event-card" aria-hidden="true"></div>
+        <h3>Brunch</h3>
+        <p class="event-when">Sun, April 4</p>
+      </article>
     </div>
   </section>
 
