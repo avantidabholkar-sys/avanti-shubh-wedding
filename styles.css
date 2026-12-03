@@ -465,6 +465,7 @@ h3 {
 
 /* Hero: names in the sky, the wide painting tucked under them */
 .hero { padding: clamp(3rem, 6.8vw, 6.5rem) 0 0; }
+.home .hero { padding-top: 2.25rem; } /* ~36px under the nav, names and scene shift up together */
 
 .hero-head {
   display: flex;
