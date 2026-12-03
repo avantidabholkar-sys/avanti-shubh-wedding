@@ -1498,11 +1498,11 @@ dialog.note form { margin: 0; }
   .welcome-panel { padding-block: 3rem; }
 }
 
-/* Travel: title closer to the body, and the body centered under it */
-#travel h2 { margin-bottom: 1.6rem; }
+/* Travel: same title-to-body gap as Stay, and the body centered under it */
+#travel h2 { margin-bottom: 3.2rem; }
 #travel .col { text-align: center; }
 #travel .col h3 { margin-top: 0; }
 #travel .btn { margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) {
-  #travel h2 { margin-bottom: 1.25rem; }
+  #travel h2 { margin-bottom: 2rem; }
 }
