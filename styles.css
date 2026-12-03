@@ -1497,3 +1497,12 @@ dialog.note form { margin: 0; }
   #stay .col .eyebrow { margin-top: 1.8rem; margin-bottom: 1.1rem; }
   .welcome-panel { padding-block: 3rem; }
 }
+
+/* Travel: title closer to the body, and the body centered under it */
+#travel h2 { margin-bottom: 1.6rem; }
+#travel .col { text-align: center; }
+#travel .col h3 { margin-top: 0; }
+#travel .btn { margin-left: auto; margin-right: auto; }
+@media (max-width: 760px) {
+  #travel h2 { margin-bottom: 1.25rem; }
+}
