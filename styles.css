@@ -591,7 +591,7 @@ h3 {
 
 .ev-welcome   { --bg: #abc2d9; grid-column: 1; grid-row: 1; } /* dusty sky blue from the stationery ovals */
 .ev-ceremony  { --bg: #bd6541; grid-column: 1; grid-row: 2; } /* original clay */
-.ev-reception { --bg: #81815f; grid-column: 2; grid-row: 2; } /* original olive */
+.ev-reception { --bg: #d4a8a4; grid-column: 2; grid-row: 2; } /* dusty pink */
 .ev-after     { --bg: #464c30; grid-column: 2; grid-row: 3; }
 
 .event-card {

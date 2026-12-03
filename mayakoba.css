@@ -14,7 +14,7 @@
 
 .mk .ev-welcome   { --bg: #abc2d9; } /* same dusty sky blue as the main schedule */
 .mk .ev-ceremony  { --bg: #da7150; } /* original mayakoba clay */
-.mk .ev-reception { --bg: var(--teal); } /* original */
+.mk .ev-reception { --bg: #d4a8a4; } /* dusty pink, same as the main schedule */
 .mk .ev-after     { --bg: #2c3e2e; }
 
 /* transparent motifs sit on the card colour; after-party keeps the toucan contain crop */
