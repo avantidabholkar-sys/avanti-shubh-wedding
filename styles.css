@@ -584,7 +584,8 @@ h3 {
 .event-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 34rem;
+  min-height: 100vh;
+  min-height: 100svh; /* each split panel fills the screen */
 }
 
 .event-copy {
@@ -766,7 +767,8 @@ h3 {
   .event-panel-flip {
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100svh;
   }
   .event-copy {
     order: 1;
@@ -801,7 +803,8 @@ h3 {
   .event-panel-flip {
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100svh;
   }
   .event-copy {
     order: 1;
