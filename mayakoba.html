@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Dancing+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=39">
+  <link rel="stylesheet" href="styles.css?v=41">
   <!-- decide before first paint whether the Welcome gate shows (no ?g= link and nothing remembered) -->
   <script>if (!/[?&]g=\w/.test(location.search) && !localStorage.getItem("g")) document.documentElement.classList.add("gate");</script>
-  <link rel="stylesheet" href="mayakoba.css?v=6">
+  <link rel="stylesheet" href="mayakoba.css?v=7">
 </head>
 <body class="home mk" id="top">
 
@@ -98,34 +98,34 @@
       <p class="eyebrow">Schedule</p>
       <p class="events-invite" hidden></p>
     </div>
-    <div class="event-grid">
-      <article class="event ev-welcome">
-        <div class="event-card"><div class="art"><img src="images/mayakoba/hammock.webp" alt=""></div></div>
-        <h3>Welcome<br>Dinner</h3>
-        <p class="event-when">Fri, April 2 · 7–11 pm</p>
-        <p class="event-where">Riviera Lounge Sand Area · Fiesta colour attire</p>
-      </article>
+    <div class="event-list">
+      <div class="event-day">
+        <p class="event-day-label">Friday, April 2</p>
+        <article class="event ev-welcome">
+          <h3>Welcome Dinner</h3>
+          <p class="event-when">7–11 pm</p>
+          <p class="event-where">Riviera Lounge Sand Area · Fiesta colour attire</p>
+        </article>
+      </div>
 
-      <article class="event ev-ceremony">
-        <div class="event-card"><div class="art"><img src="images/motif-ceiba-2.webp" alt=""></div></div>
-        <h3>Baraat &amp;<br>Ceremony</h3>
-        <p class="event-when">Sat, April 3 · Baraat 3 pm, vows 4 pm</p>
-        <p class="event-where">Motor lobby or Toro, over the bridge to La Ceiba · Indian formal</p>
-      </article>
-
-      <article class="event ev-reception">
-        <div class="event-card"><div class="art"><img src="images/motif-dinner.webp" alt=""></div></div>
-        <h3>Cocktails<br>&amp; Dinner</h3>
-        <p class="event-when">Sat, April 3 · Cocktails 6:30 - 11pm</p>
-        <p class="event-where">Grand Lawn Garden and the beach · Black tie or Indian formal</p>
-      </article>
-
-      <article class="event ev-after">
-        <div class="event-card"><div class="art"><img src="images/mayakoba/toucan.jpg" alt=""></div></div>
-        <h3>After<br>Party</h3>
-        <p class="event-when">Sat, April 3 · 11:30 pm – late</p>
-        <p class="event-where">Grand Lawn Garden · Keep the glam</p>
-      </article>
+      <div class="event-day">
+        <p class="event-day-label">Saturday, April 3</p>
+        <article class="event ev-ceremony">
+          <h3>Baraat &amp; Ceremony</h3>
+          <p class="event-when">Baraat 3 pm, vows 4 pm</p>
+          <p class="event-where">Motor lobby or Toro, over the bridge to La Ceiba · Indian formal</p>
+        </article>
+        <article class="event ev-reception">
+          <h3>Cocktails &amp; Dinner</h3>
+          <p class="event-when">Cocktails 6:30 - 11pm</p>
+          <p class="event-where">Grand Lawn Garden and the beach · Black tie or Indian formal</p>
+        </article>
+        <article class="event ev-after">
+          <h3>After Party</h3>
+          <p class="event-when">11:30 pm – late</p>
+          <p class="event-where">Grand Lawn Garden · Keep the glam</p>
+        </article>
+      </div>
     </div>
   </section>
 

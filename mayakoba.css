@@ -12,16 +12,6 @@
 .mk .btn-dark, .mk .nav .nav-rsvp { background: var(--deep); }
 .mk .hero .amp { color: var(--deep); }
 
-.mk .ev-welcome   { --bg: #abc2d9; } /* same dusty sky blue as the main schedule */
-.mk .ev-ceremony  { --bg: #da7150; } /* original mayakoba clay */
-.mk .ev-reception { --bg: #d4a8a4; } /* dusty pink, same as the main schedule */
-.mk .ev-after     { --bg: #2c3e2e; }
-
-/* transparent motifs sit on the card colour; after-party keeps the toucan contain crop */
-.mk .art { inset: 0; width: 100%; height: 100%; }
-.mk .art img { position: static; width: 100%; height: 100%; object-fit: contain; }
-.mk .ev-after .art img { object-fit: contain; }
-
 /* registry: three coconut palms instead of cypresses */
 .mk .c1 { right: 12%; height: 88%; }
 .mk .c2 { right: 4%; height: 64%; }
