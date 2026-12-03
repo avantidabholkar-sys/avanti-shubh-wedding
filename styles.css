@@ -502,6 +502,9 @@ h3 {
   margin-top: -4.6vw;
   mask: linear-gradient(transparent, #000 14%);
 }
+.home .hero-art {
+  mask: linear-gradient(transparent, #000 10%);
+}
 
 .hero-when {
   position: relative;
