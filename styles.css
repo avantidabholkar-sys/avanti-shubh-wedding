@@ -441,7 +441,7 @@ h3 {
 .band { padding: 5rem 1.5rem; }
 .band-forest { background: #3c4737; color: #ece6d6; }
 .band-tan { background: var(--paper); } /* travel now sits on the page colour */
-.band-terracotta { background: #be6444; color: #ece6d6; }
+.band-terracotta { background: #2f6f6a; color: #ece6d6; } /* lagoon teal, was terracotta #be6444 */
 
 .btn {
   display: inline-flex;
@@ -505,6 +505,14 @@ h3 {
 }
 .home .hero-art {
   mask: linear-gradient(transparent, #000 10%);
+}
+.home .hero-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.home .hero-when {
+  text-align: left;
 }
 
 .hero-when {
@@ -964,11 +972,12 @@ dialog.note form { margin: 0; }
   dialog.note::backdrop, dialog.note.closing::backdrop { animation: none; }
 }
 
-/* Photo carousel in Our Story */
+/* Photo carousel */
 .carousel {
   width: min(900px, 100%);
   margin: 3.5rem auto 0;
 }
+.photos .carousel { margin-top: 0; }
 .carousel-viewport {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -1047,3 +1056,32 @@ dialog.note form { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .carousel-track { transition: none; }
 }
+
+/* Collapsible FAQ: questions match .col h3; start closed */
+#faq details { margin: 0; }
+#faq summary {
+  margin: 3.4rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 400 1.875rem/.86 var(--display);
+  letter-spacing: .01em;
+  color: var(--heading);
+  cursor: pointer;
+  list-style: none;
+  overflow: visible;
+}
+#faq summary::-webkit-details-marker,
+#faq summary::marker { display: none; content: ""; }
+#faq summary::after {
+  content: "+";
+  flex: none;
+  width: 1.1em;
+  font: 400 1.35rem/1 var(--serif);
+  color: var(--heading);
+  opacity: .55;
+  text-align: center;
+}
+#faq details[open] summary { margin-bottom: 1.3rem; }
+#faq details[open] summary::after { content: "−"; }

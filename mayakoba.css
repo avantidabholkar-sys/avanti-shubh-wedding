@@ -8,7 +8,7 @@
 
 .mk .band-forest { background: var(--deep); }
 .mk .band-tan { background: #cea87c; }
-.mk .band-terracotta { background: #d27252; }
+.mk .band-terracotta { background: #2f6f6a; } /* lagoon teal, was #d27252 */
 .mk .btn-dark, .mk .nav .nav-rsvp { background: var(--deep); }
 .mk .hero .amp { color: var(--teal); }
 
