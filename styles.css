@@ -1384,9 +1384,9 @@ dialog.note form { margin: 0; }
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: 64% 50%; /* couple centered in the arch */
+  object-position: 52% 50%; /* couple centered in the arch */
   transform: scale(1.5); /* zoom in on the couple */
-  transform-origin: 62% 55%;
+  transform-origin: 52% 55%;
 }
 @media (max-width: 760px) {
   .welcome-panel { padding-bottom: 5rem; } /* match phone .story padding-block */
