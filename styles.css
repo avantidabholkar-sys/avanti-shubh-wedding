@@ -1455,3 +1455,45 @@ dialog.note form { margin: 0; }
 .event-panel.ev-reception .event-copy h3,
 .event-panel.ev-reception .event-date,
 .event-panel.ev-reception .event-meta { color: #2e2622; }
+
+/* Every content panel fills the screen (Dec 3, 2026) */
+.welcome-panel,
+#travel,
+#stay,
+#faq,
+#registry,
+.rsvp-band {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.welcome-panel .welcome-layout,
+#travel > .col,
+#stay > .col,
+#faq > .col,
+#registry > .wide {
+  width: 100%;
+}
+#travel h2,
+#stay h2,
+#faq h2 {
+  width: 100%;
+}
+
+/* Stay was taller than one screen because of large vertical gaps */
+#stay { padding-block: 4.5rem; }
+#stay h2 { margin-bottom: 3.2rem; }
+#stay .col .eyebrow { margin-top: 2.6rem; margin-bottom: 1.6rem; }
+
+/* Welcome cheers panel: keep it to one screen on desktop */
+.welcome-panel { padding-block: 4.5rem; }
+
+@media (max-width: 760px) {
+  #stay { padding-block: 3rem; }
+  #stay h2 { margin-bottom: 2rem; }
+  #stay .col .eyebrow { margin-top: 1.8rem; margin-bottom: 1.1rem; }
+  .welcome-panel { padding-block: 3rem; }
+}
