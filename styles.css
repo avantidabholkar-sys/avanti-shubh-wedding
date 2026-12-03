@@ -10,8 +10,9 @@
   --terracotta: var(--clay-ink);
   --gold: var(--olive); /* was butter-gold #a8874a; olive is the on-beige accent */
   --hairline: rgb(100 103 64 / .45);
-  --display: Italiana, "Bodoni 72", Didot, Georgia, serif;
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --display: "Instrument Serif", "Bodoni 72", Didot, Georgia, serif; /* Clara site title font */
+  --serif: "Barlow", "Helvetica Neue", Arial, sans-serif; /* Clara site body font */
+  --script: "Pinyon Script", "Snell Roundhand", cursive; /* Clara site script font */
 }
 
 * { box-sizing: border-box; }
@@ -494,7 +495,7 @@ h3 {
 
 /* the ampersand is a script face in the olive card colour */
 .hero .amp {
-  font: 400 .625em/1 "Dancing Script", cursive;
+  font: 400 .8em/1 var(--script);
   color: var(--olive);
   text-transform: none;
 }
@@ -613,7 +614,7 @@ h3 {
 
 .event-date {
   margin: .9rem 0 1.2rem;
-  font: italic 300 clamp(1.45rem, 2.4vw, 1.85rem)/1.3 var(--serif);
+  font: 400 clamp(1.7rem, 2.8vw, 2.15rem)/1.3 var(--script);
   letter-spacing: .02em;
   color: #ece6d6;
 }
@@ -690,7 +691,7 @@ h3 {
 
 .rsvp-script {
   margin: 1.15rem 0 0;
-  font: italic 300 1.55rem/1.35 var(--serif);
+  font: 400 1.9rem/1.35 var(--script);
   letter-spacing: .02em;
   color: #ece6d6;
 }
@@ -1390,8 +1391,8 @@ dialog.note form { margin: 0; }
 }
 .wedding-intro-date {
   margin: 1.35rem 0 0;
-  font-family: var(--serif);
-  font-style: italic;
+  font-family: var(--script);
+  font-style: normal;
   font-weight: 400;
   font-size: clamp(1.25rem, 2.4vw, 1.85rem);
   line-height: 1.35;
@@ -1413,3 +1414,19 @@ dialog.note form { margin: 0; }
   .wedding-intro-date { max-width: 16.5rem; margin-left: auto; margin-right: auto; }
   .wedding-intro-date.is-script { max-width: none; }
 }
+
+/* Split-panel schedule: one mockup color per event (Dec 2, 2026) */
+.event-panel.ev-welcome .event-copy { background: #9ab0b2; }   /* blue */
+.event-panel.ev-ceremony .event-copy { background: #646740; }  /* site olive */
+.event-panel.ev-reception .event-copy { background: #be8044; } /* orange */
+.event-panel.ev-after .event-copy { background: #704e56; }     /* mauve */
+.event-panel.ev-brunch .event-copy { background: #263d1b; }    /* deep green */
+/* dark ink on the light blue and orange panels */
+.event-panel.ev-welcome .event-copy,
+.event-panel.ev-welcome .event-copy h3,
+.event-panel.ev-welcome .event-date,
+.event-panel.ev-welcome .event-meta,
+.event-panel.ev-reception .event-copy,
+.event-panel.ev-reception .event-copy h3,
+.event-panel.ev-reception .event-date,
+.event-panel.ev-reception .event-meta { color: #2e2622; }
