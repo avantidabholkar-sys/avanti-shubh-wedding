@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Dancing+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=37">
   <!-- decide before first paint whether the Welcome gate shows (no ?g= link and nothing remembered) -->
   <script>if (!/[?&]g=\w/.test(location.search) && !localStorage.getItem("g")) document.documentElement.classList.add("gate");</script>
 </head>
@@ -85,6 +85,13 @@
     </div>
   </section>
 
+  <figure class="photo-band photo-band-1">
+    <picture>
+      <source type="image/webp" srcset="images/bands/photo-1.webp">
+      <img src="images/carousel/photo-1.jpg" width="1600" height="1067" alt="Avanti and Shubh toasting with champagne on a wooden mangrove boardwalk" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+
   <section id="events" class="events">
     <div class="events-head">
       <p class="eyebrow">Schedule</p>
@@ -121,6 +128,13 @@
     </div>
   </section>
 
+  <figure class="photo-band photo-band-2">
+    <picture>
+      <source type="image/webp" srcset="images/bands/photo-2.webp">
+      <img src="images/carousel/photo-2.jpg" width="1067" height="1600" alt="Black-and-white photo of Shubh kissing Avanti’s temple as they sit together on a boat" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+
   <section id="travel" class="band band-tan travel">
     <h2>Travel</h2>
     <div class="col">
@@ -130,6 +144,13 @@
       <a class="btn btn-dark" href="flights.html">Share your flight details</a>
     </div>
   </section>
+
+  <figure class="photo-band photo-band-3">
+    <picture>
+      <source type="image/webp" srcset="images/bands/photo-3.webp">
+      <img src="images/carousel/photo-3.jpg" width="1600" height="1067" alt="Avanti and Shubh leaning together on a boat at sunset, a glass of champagne on the table" loading="lazy" decoding="async">
+    </picture>
+  </figure>
 
   <section id="stay" class="stay">
     <h2>Stay</h2>
@@ -144,6 +165,13 @@
     </div>
   </section>
 
+  <figure class="photo-band photo-band-4">
+    <picture>
+      <source type="image/webp" srcset="images/bands/photo-4.webp">
+      <img src="images/carousel/photo-4.jpg" width="1068" height="1600" alt="Black-and-white photo of Avanti and Shubh looking out from a boat, Shubh perched on the back of the seat" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+
   <section id="story" class="band band-forest story" aria-label="Our Story">
     <h2>Our Story</h2>
     <div class="prose">
@@ -153,49 +181,14 @@
       <p>What we share is laughing until it hurts, traveling, being unapologetically bougie, and squeezing the most out of life. Above all, Avanti fell for how kind Shubh is, not just to her, but to everyone she loves.</p>
     </div>
 
-    <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Avanti and Shubh">
-      <div class="carousel-viewport">
-        <ul class="carousel-track">
-          <li class="carousel-slide">
-            <img src="images/carousel/photo-1.jpg" width="1600" height="1067" alt="Avanti and Shubh toasting with champagne on a wooden mangrove boardwalk" fetchpriority="high" decoding="async">
-          </li>
-          <li class="carousel-slide">
-            <img src="images/carousel/photo-2.jpg" width="1067" height="1600" alt="Black-and-white photo of Shubh kissing Avanti’s temple as they sit together on a boat" loading="lazy" decoding="async">
-          </li>
-          <li class="carousel-slide">
-            <img src="images/carousel/photo-3.jpg" width="1600" height="1067" alt="Avanti and Shubh leaning together on a boat at sunset, a glass of champagne on the table" loading="lazy" decoding="async">
-          </li>
-          <li class="carousel-slide">
-            <img src="images/carousel/photo-4.jpg" width="1068" height="1600" alt="Black-and-white photo of Avanti and Shubh looking out from a boat, Shubh perched on the back of the seat" loading="lazy" decoding="async">
-          </li>
-          <li class="carousel-slide">
-            <img src="images/carousel/photo-5.jpg" width="1600" height="1067" alt="Black-and-white photo of Avanti and Shubh laughing on a boat as the trees blur past" loading="lazy" decoding="async">
-          </li>
-          <li class="carousel-slide">
-            <img src="images/carousel/photo-6.jpg" width="1067" height="1600" alt="Avanti cupping Shubh’s face and smiling at him in the sunlight on a boat" loading="lazy" decoding="async">
-          </li>
-          <li class="carousel-slide">
-            <img src="images/carousel/photo-7.jpg" width="1067" height="1600" alt="Black-and-white photo of Shubh helping Avanti step off a small boat onto the dock" loading="lazy" decoding="async">
-          </li>
-        </ul>
-        <button type="button" class="carousel-btn carousel-prev" aria-label="Previous photo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button type="button" class="carousel-btn carousel-next" aria-label="Next photo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <div class="carousel-dots" role="tablist" aria-label="Choose a photo">
-        <button type="button" class="carousel-dot" role="tab" aria-label="Photo 1" aria-current="true"></button>
-        <button type="button" class="carousel-dot" role="tab" aria-label="Photo 2"></button>
-        <button type="button" class="carousel-dot" role="tab" aria-label="Photo 3"></button>
-        <button type="button" class="carousel-dot" role="tab" aria-label="Photo 4"></button>
-        <button type="button" class="carousel-dot" role="tab" aria-label="Photo 5"></button>
-        <button type="button" class="carousel-dot" role="tab" aria-label="Photo 6"></button>
-        <button type="button" class="carousel-dot" role="tab" aria-label="Photo 7"></button>
-      </div>
-    </div>
   </section>
+
+  <figure class="photo-band photo-band-5">
+    <picture>
+      <source type="image/webp" srcset="images/bands/photo-5.webp">
+      <img src="images/carousel/photo-5.jpg" width="1600" height="1067" alt="Black-and-white photo of Avanti and Shubh laughing on a boat as the trees blur past" loading="lazy" decoding="async">
+    </picture>
+  </figure>
 
   <section id="faq" class="band band-tan">
     <h2>FAQ</h2>
@@ -227,6 +220,13 @@
     </div>
   </section>
 
+  <figure class="photo-band photo-band-6">
+    <picture>
+      <source type="image/webp" srcset="images/bands/photo-6.webp">
+      <img src="images/carousel/photo-6.jpg" width="1067" height="1600" alt="Avanti cupping Shubh’s face and smiling at him in the sunlight on a boat" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+
   <section id="registry" class="band band-terracotta registry">
     <div class="wide">
       <p class="registry-lead">You are traveling across the globe to celebrate with us in Mexico, so your presence means the world to us and is all we ask for.</p>
@@ -235,6 +235,13 @@
     </div>
     <img class="cypress c1" src="images/piece-welcome.webp" alt="">
   </section>
+
+  <figure class="photo-band photo-band-7">
+    <picture>
+      <source type="image/webp" srcset="images/bands/photo-7.webp">
+      <img src="images/carousel/photo-7.jpg" width="1067" height="1600" alt="Black-and-white photo of Shubh helping Avanti step off a small boat onto the dock" loading="lazy" decoding="async">
+    </picture>
+  </figure>
 
 </main>
 
