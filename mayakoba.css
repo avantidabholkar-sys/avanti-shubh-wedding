@@ -1,16 +1,16 @@
 /* Mayakoba edition: same layout as the home page, beach palette sampled from the paintings. */
 .mk {
   --paper: #f2d7b6;   /* sky of the beach painting */
-  --teal: #537b75;    /* candelabra card */
-  --deep: #34524c;    /* story band, buttons */
+  --teal: #537b75;    /* candelabra card — leave schedule cards alone */
+  --deep: #646740;    /* olive from the stationery, was #34524c */
   background: var(--paper);
 }
 
 .mk .band-forest { background: var(--deep); }
-.mk .band-tan { background: #cea87c; }
-.mk .band-terracotta { background: #2f6f6a; } /* lagoon teal, was #d27252 */
+.mk .band-tan { background: var(--paper); } /* drop apricot #cea87c; keep the beach cream */
+.mk .band-terracotta { background: var(--deep); } /* olive green, was lagoon teal #2f6f6a */
 .mk .btn-dark, .mk .nav .nav-rsvp { background: var(--deep); }
-.mk .hero .amp { color: var(--teal); }
+.mk .hero .amp { color: var(--deep); }
 
 .mk .ev-welcome   { --bg: #abc2d9; } /* same dusty sky blue as the main schedule */
 .mk .ev-ceremony  { --bg: #da7150; } /* original mayakoba clay */
@@ -30,4 +30,4 @@
 /* welcome gate + note in the beach palette */
 .mk .welcome { background: #f2d7b6; }
 .mk .welcome-options button:hover, .mk .welcome-options button:focus-visible { background: var(--deep); border-color: var(--deep); }
-.mk .nav-note { color: var(--teal); }
+.mk .nav-note { color: var(--deep); }

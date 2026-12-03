@@ -1,11 +1,15 @@
 :root {
-  --paper: #f5efe5;
+  --paper: #f2dfc1; /* stationery beige */
   --cream: #faf6ef;
   --ink: #2e2622;
   --muted: #6b5d55;
-  --terracotta: #a5492f;
-  --gold: #a8874a;
-  --hairline: rgb(168 135 74 / .5);
+  --olive: #646740; /* sampled from the olive envelope/card */
+  --sky: #abc2d9; /* dusty sky blue from the stationery ovals */
+  --clay: #bc7561; /* sampled from the vow-exchange card */
+  --clay-ink: #8c5748; /* same clay hue, darkened for AA body text on beige */
+  --terracotta: var(--clay-ink);
+  --gold: var(--olive); /* was butter-gold #a8874a; olive is the on-beige accent */
+  --hairline: rgb(100 103 64 / .45);
   --display: Italiana, "Bodoni 72", Didot, Georgia, serif;
   --serif: "Cormorant Garamond", Georgia, serif;
 }
@@ -118,7 +122,7 @@ h3 {
   align-items: center;
   justify-content: center;
   border-radius: 7px;
-  background: #3c4737;
+  background: var(--olive);
   color: #ece6d6;
   font: 400 1.25rem/1 var(--display);
   letter-spacing: .01em;
@@ -130,7 +134,7 @@ h3 {
 .nav.nav-on-dark a:not(.nav-rsvp) { color: #ece6d6; }
 .nav.nav-on-dark a:not(.nav-rsvp)::after { background: #ece6d6; }
 .nav.nav-on-dark .nav-rsvp,
-.mk .nav.nav-on-dark .nav-rsvp { background: #ece6d6; color: var(--ink); }
+.mk .nav.nav-on-dark .nav-rsvp { background: var(--sky); color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -199,7 +203,7 @@ h3 {
   padding: 2.25rem 1.5rem;
   text-align: center;
   text-decoration: none;
-  border: 1px solid rgb(168 135 74 / .6);
+  border: 1px solid rgb(100 103 64 / .6);
   border-radius: 20px;
   transition: background .25s, color .25s;
 }
@@ -219,13 +223,13 @@ h3 {
 }
 
 .tile:hover,
-.tile:focus-visible { background: var(--terracotta); color: var(--cream); }
+.tile:focus-visible { background: var(--clay); color: var(--heading, var(--ink)); }
 
 .tile:hover .tile-label,
-.tile:focus-visible .tile-label { color: rgb(250 246 239 / .8); }
+.tile:focus-visible .tile-label { color: var(--ink); opacity: .8; }
 
 .tile:hover .tile-arrow,
-.tile:focus-visible .tile-arrow { color: var(--cream); transform: translateX(4px); }
+.tile:focus-visible .tile-arrow { color: var(--ink); transform: translateX(4px); }
 
 
 /* Columns and lists */
@@ -261,7 +265,7 @@ h3 {
   background: var(--cream);
   border: 1px solid var(--gold);
   border-radius: 24px;
-  outline: 1px solid rgb(168 135 74 / .4);
+  outline: 1px solid rgb(100 103 64 / .4);
   outline-offset: -8px;
 }
 
@@ -439,9 +443,9 @@ h3 {
 .col ul { margin: 0 0 1.75rem; padding-left: 2rem; line-height: 1.67; }
 
 .band { padding: 5rem 1.5rem; }
-.band-forest { background: #3c4737; color: #ece6d6; }
+.band-forest { background: var(--olive); color: #ece6d6; }
 .band-tan { background: var(--paper); } /* travel now sits on the page colour */
-.band-terracotta { background: #2f6f6a; color: #ece6d6; } /* lagoon teal, was terracotta #be6444 */
+.band-terracotta { background: var(--olive); color: #ece6d6; } /* olive green, was lagoon teal #2f6f6a */
 
 .btn {
   display: inline-flex;
@@ -460,7 +464,7 @@ h3 {
 }
 
 .btn:hover, .btn:focus-visible { filter: brightness(1.12); }
-.btn-dark { background: #3c4737; color: #ece6d6; }
+.btn-dark { background: var(--olive); color: #ece6d6; }
 .btn-light { background: #ece6d6; color: var(--heading); }
 
 /* Hero: names in the sky, the wide painting tucked under them */
@@ -491,7 +495,7 @@ h3 {
 /* the ampersand is a script face in the olive card colour */
 .hero .amp {
   font: 400 .625em/1 "Dancing Script", cursive;
-  color: #818160;
+  color: var(--olive);
   text-transform: none;
 }
 
@@ -643,10 +647,14 @@ h3 {
 
 .registry-note { max-width: 527px; margin: 0 0 3.5rem; font-size: 1.2rem; line-height: 1.35; }
 
-.cypress { position: absolute; bottom: 0; width: auto; transform: translateY(2.1%); } /* PNGs carry 23 transparent rows under the trunk; nudge by that so they stand on the edge */
+.cypress { position: absolute; bottom: 0; width: auto; transform: none; }
 .c1 { right: 12.85%; height: 92%; }
 .c2 { right: 6%; height: 70%; }
 .c3 { right: 23.2%; height: 49%; }
+/* Welcome-dinner traveler's palm is much wider than the old cypress; hang it off the right edge */
+.home:not(.mk) .c1 { right: -3%; height: 88%; }
+.home:not(.mk) .c2 { right: -10%; height: 64%; }
+.home:not(.mk) .c3 { right: 8%; height: 48%; }
 
 @media (max-width: 1100px) {
   .events { flex-direction: column; padding-top: 4rem; }
@@ -784,7 +792,7 @@ h3 {
 .rsvp-form .field-short input { max-width: 8rem; }
 
 .rsvp-form :is(input, textarea):focus-visible {
-  outline: 2px solid var(--accent, #818160);
+  outline: 2px solid var(--accent, var(--olive));
   outline-offset: 1px;
 }
 
@@ -808,8 +816,8 @@ h3 {
   transition: background .2s, color .2s, border-color .2s;
 }
 
-.pills label:has(input:checked) span { background: #3c4737; border-color: #3c4737; color: #ece6d6; }
-.pills label:has(input:focus-visible) span { outline: 2px solid var(--accent, #818160); outline-offset: 2px; }
+.pills label:has(input:checked) span { background: var(--olive); border-color: var(--olive); color: #ece6d6; }
+.pills label:has(input:focus-visible) span { outline: 2px solid var(--accent, var(--olive)); outline-offset: 2px; }
 
 .rsvp-form .btn { margin-top: .5rem; }
 .form-error, .form-fallback { margin: 0 0 1rem; color: var(--terracotta); }
@@ -854,7 +862,7 @@ html:not(.gate) .welcome { display: none; }
   display: flex;
   align-items: stretch;
   background: var(--cream);
-  border: 1px solid rgb(168 135 74 / .45);
+  border: 1px solid rgb(100 103 64 / .45);
   box-shadow: 0 1px 0 rgb(46 38 34 / .06);
 }
 .welcome-form input {
@@ -892,7 +900,7 @@ html:not(.gate) .welcome { display: none; }
   color: var(--ink);
   cursor: pointer;
 }
-.welcome-options button:hover, .welcome-options button:focus-visible { background: #3c4737; border-color: #3c4737; color: #ece6d6; outline: none; }
+.welcome-options button:hover, .welcome-options button:focus-visible { background: var(--olive); border-color: var(--olive); color: #ece6d6; outline: none; }
 .welcome-actions { display: flex; gap: .75rem; justify-content: center; align-items: center; }
 .welcome .btn { width: auto; min-width: 8.5rem; padding-inline: 1.4rem; }
 .welcome-back { margin: 1.5rem 0 0; font-size: 1rem; color: var(--muted); }
@@ -996,7 +1004,7 @@ dialog.note form { margin: 0; }
   position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #3c4737;
+  background: var(--olive);
   touch-action: pan-y;
 }
 .carousel-track {
@@ -1034,7 +1042,7 @@ dialog.note form { margin: 0; }
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #3c4737;
+  background: var(--olive);
   color: #ece6d6;
   cursor: pointer;
   transform: translateY(-50%);
