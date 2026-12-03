@@ -1,12 +1,15 @@
-/* Photo-hero mockup only. Does not affect the live homepage. */
+/* Shared photo-hero styles: the standalone mockup (.photo-mock) and the live homepage (.photo-hero-home). */
 
 /* One-line photo swap — use an optimized file in images/bands/, not an 8K original. */
-.photo-mock { --mock-hero-photo: url("images/bands/hands-reaching.webp"); } /* IMG_5873 */
+.photo-mock,
+.photo-hero-home { --mock-hero-photo: url("images/bands/hands-reaching.webp"); } /* IMG_5873 */
+
+.photo-mock,
+.photo-hero-home { --mock-photo-pos: 50% 50%; }
 
 .photo-mock {
   margin: 0;
   background: #111;
-  --mock-photo-pos: 50% 50%;
 }
 
 .mock-hero {
@@ -16,6 +19,7 @@
   min-height: 100dvh;
   overflow: hidden;
   color: #ece6d6;
+  background-color: #1a1814; /* solid fallback so the sticky nav can detect a dark band */
 }
 
 .mock-hero-photo {
@@ -49,19 +53,37 @@
     radial-gradient(120% 80% at 50% 50%, transparent 52%, rgb(12 10 8 / .26) 100%);
 }
 
-.photo-mock .mock-nav {
+/* Live homepage: pin the existing site nav over the photo, then keep it sticky as you scroll. */
+.photo-hero-home .nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.photo-mock .mock-nav,
+.photo-hero-home .nav.nav-over-hero {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 3;
+  z-index: 5;
   background: none;
   color: #ece6d6;
 }
 
-.photo-mock .mock-nav a { color: #ece6d6; }
-.photo-mock .mock-nav a::after { background: #ece6d6; }
-.photo-mock .mock-nav .nav-rsvp {
+/* Fixed (not absolute) on the live homepage so the bar stays after the hero. */
+.photo-hero-home .nav.nav-over-hero { position: fixed; }
+
+.photo-mock .mock-nav a,
+.photo-hero-home .nav.nav-over-hero a { color: #ece6d6; }
+
+.photo-mock .mock-nav a::after,
+.photo-hero-home .nav.nav-over-hero a::after { background: #ece6d6; }
+
+.photo-mock .mock-nav .nav-rsvp,
+.photo-hero-home .nav.nav-over-hero .nav-rsvp {
   background: #ece6d6;
   color: var(--ink);
 }
@@ -133,18 +155,22 @@
 }
 
 @media (max-width: 760px) {
-  .photo-mock .nav-toggle { display: none; }
+  .photo-mock,
+  .photo-hero-home { --mock-photo-pos: 50% 50%; }
 
-  .photo-mock { --mock-photo-pos: 50% 50%; }
+  .photo-mock .nav-toggle,
+  .photo-hero-home .nav-toggle { display: none; }
 
-  .photo-mock .mock-nav {
+  .photo-mock .mock-nav,
+  .photo-hero-home .nav {
     padding: .55rem 1.15rem 0;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: .35rem 1rem;
   }
 
-  .photo-mock .nav-links {
+  .photo-mock .nav-links,
+  .photo-hero-home .nav-links {
     display: flex;
     position: static;
     order: 2;
@@ -158,15 +184,18 @@
     inset: auto;
   }
 
-  .photo-mock .mock-nav a {
+  .photo-mock .mock-nav a,
+  .photo-hero-home .nav a {
     padding: 6px 0 8px;
     font-size: .75rem;
     line-height: 1.2;
   }
 
-  .photo-mock .mock-nav a::after { display: none; }
+  .photo-mock .mock-nav a::after,
+  .photo-hero-home .nav a::after { display: none; }
 
-  .photo-mock .mock-nav .nav-rsvp {
+  .photo-mock .mock-nav .nav-rsvp,
+  .photo-hero-home .nav .nav-rsvp {
     order: 1;
     margin: 0 0 0 auto;
     width: 72px;

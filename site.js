@@ -44,6 +44,16 @@ if (nav) {
   // keeps its own fill, so use the section behind it. Misses background-image / shadow-only fills.
   let navSample = '';
   const paintNav = () => {
+    const homeHero = document.querySelector('.photo-hero-home .mock-hero');
+    if (homeHero) {
+      const over = homeHero.getBoundingClientRect().bottom > nav.getBoundingClientRect().bottom + 1;
+      nav.classList.toggle('nav-over-hero', over);
+      if (over) {
+        nav.classList.add('nav-on-dark');
+        navSample = 'over-hero';
+        return;
+      }
+    }
     let el = document.elementFromPoint(innerWidth / 2, nav.getBoundingClientRect().bottom + 1);
     if (!el || el.closest('section.welcome')) return;
     if (el.closest('.nav')) { nav.classList.remove('nav-on-dark'); navSample = ''; return; }

@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Dancing+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=42">
+  <link rel="stylesheet" href="home-photo-mockup.css?v=2">
   <!-- decide before first paint whether the Welcome gate shows (no ?g= link and nothing remembered) -->
   <script>if (!/[?&]g=\w/.test(location.search) && !localStorage.getItem("g")) document.documentElement.classList.add("gate");</script>
 </head>
-<body class="home" id="top">
+<body class="home photo-hero-home" id="top">
 
 <!-- Welcome gate: shown until the guest is identified (or arrives on a ?g= link). Removed by site.js. -->
 <section class="welcome">
@@ -48,7 +49,7 @@
   </div>
 </section>
 
-<nav class="nav" aria-label="Site">
+<nav class="nav mock-nav nav-over-hero nav-on-dark" aria-label="Site">
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
     <svg class="ico-open" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
     <svg class="ico-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l18 18M19 1L1 19"/></svg>
@@ -64,6 +65,11 @@
   <a class="nav-rsvp" href="rsvp.html">RSVP</a>
 </nav>
 
+<!--
+  Previous illustrated mangrove hero. To restore it: uncomment this block,
+  remove the photo-hero <header> below, drop the photo-hero-home class on <body>,
+  and take nav-over-hero / nav-on-dark / mock-nav off the <nav>.
+  Assets kept: images/mangrove-hero-v4.jpg (and earlier mangrove-hero-v*.jpg).
 <header class="hero">
   <div class="hero-head">
     <div>
@@ -75,10 +81,24 @@
   <img class="hero-art" src="images/mangrove-hero-v4.jpg" width="2048" height="907"
        alt="Painting of the St. Regis Kanai, with mangroves, winding boardwalks, a ceiba tree, resort buildings and the sea">
 </header>
+-->
+
+<header class="mock-hero">
+  <div class="mock-hero-photo" role="img" aria-label="Avanti and Shubh reaching toward each other, her engagement ring visible against tropical leaves"></div>
+  <div class="mock-hero-shade" aria-hidden="true"></div>
+  <div class="mock-hero-frame" aria-hidden="true"></div>
+  <div class="mock-hero-copy">
+    <h1><span class="line">Avanti</span> <span class="line"><span class="amp">&amp;</span> Shubh</span></h1>
+    <p class="mock-hero-meta">
+      <span class="mock-date">April 2 – 3, 2027</span>
+      <span class="mock-motif" aria-hidden="true"></span>
+      <span class="mock-place">Riviera Maya, Mexico</span>
+    </p>
+  </div>
+</header>
 
 <main>
   <section class="band band-forest story">
-    <figure class="story-photo"><img src="images/us.jpg" width="768" height="1024" alt="Avanti and Shubh laughing together outdoors"></figure>
     <h2 class="welcome-title">We can’t wait to celebrate with you</h2>
     <div class="prose">
       <p>You are the people who matter most to us. We’re so excited to share this weekend in Riviera Maya with you. Having you with us means everything.</p>
@@ -165,22 +185,21 @@
     </div>
   </section>
 
-  <figure class="photo-band photo-band-4">
-    <picture>
-      <source type="image/webp" srcset="images/bands/photo-4.webp">
-      <img src="images/carousel/photo-4.jpg" width="1068" height="1600" alt="Black-and-white photo of Avanti and Shubh looking out from a boat, Shubh perched on the back of the seat" loading="lazy" decoding="async">
-    </picture>
-  </figure>
-
   <section id="story" class="band band-forest story" aria-label="Our Story">
-    <h2>Our Story</h2>
-    <div class="prose">
-      <p>We met the old-fashioned way: through friends who knew us better than we knew each other.</p>
-      <p>Rohan and Avanti grew up together on Staten Island, and years later ended up in the same apartment building, where Sonali and Avanti became neighborhood buddies. When Shubh was finally single, Rohan set us up on a true blind date: no numbers, no Instagram, no pre-stalking. Just two people walking into a room.</p>
-      <p>Then Avanti tore her ACL, and Shubh showed up as an incredible caretaker. Avanti was sold. Within a couple of months we were seeing each other every night, and eventually we moved in together.</p>
-      <p>What we share is laughing until it hurts, traveling, being unapologetically bougie, and squeezing the most out of life. Above all, Avanti fell for how kind Shubh is, not just to her, but to everyone she loves.</p>
+    <div class="story-layout">
+      <figure class="story-arch">
+        <picture>
+          <source type="image/webp" srcset="images/bands/photo-4.webp">
+          <img src="images/carousel/photo-4.jpg" width="1068" height="1600" alt="Black-and-white photo of Avanti and Shubh looking out from a boat, Shubh perched on the back of the seat" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <div class="story-copy">
+        <h2>Our Story</h2>
+        <div class="prose">
+          <p>We met the old-fashioned way: through friends who knew us better than we knew each other. Rohan and Avanti grew up on Staten Island, and later Sonali and Avanti became neighbors. Rohan set us up on a true blind date: no numbers, no Instagram, no pre-stalking. Then Avanti tore her ACL, and Shubh showed up as an incredible caretaker. Avanti was sold. We share laughing until it hurts, traveling, and squeezing the most out of life. Above all, Avanti fell for how kind Shubh is to her and everyone she loves.</p>
+        </div>
+      </div>
     </div>
-
   </section>
 
   <figure class="photo-band photo-band-5">
@@ -220,12 +239,6 @@
     </div>
   </section>
 
-  <figure class="photo-band photo-band-6">
-    <picture>
-      <source type="image/webp" srcset="images/bands/hand-on-face.webp">
-      <img src="images/bands/hand-on-face.jpg" width="2400" height="1601" alt="Black-and-white photo of Avanti cupping Shubh’s face as they smile at each other" loading="lazy" decoding="async">
-    </picture>
-  </figure>
 
   <section id="registry" class="band band-terracotta registry">
     <div class="wide">
@@ -236,15 +249,9 @@
     <img class="cypress c1" src="images/piece-welcome.webp" alt="">
   </section>
 
-  <figure class="photo-band photo-band-7">
-    <picture>
-      <source type="image/webp" srcset="images/bands/photo-7.webp">
-      <img src="images/carousel/photo-7.jpg" width="1067" height="1600" alt="Black-and-white photo of Shubh helping Avanti step off a small boat onto the dock" loading="lazy" decoding="async">
-    </picture>
-  </figure>
 
 </main>
 
-<script src="site.js?v=5"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>

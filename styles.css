@@ -542,7 +542,7 @@ h3 {
   font: 400 clamp(1.875rem, 3.2vw, 2.25rem)/.86 var(--display);
   letter-spacing: .01em;
   text-transform: none;
-  text-align: left;
+  text-align: center;
   color: inherit;
 }
 
@@ -555,7 +555,7 @@ h3 {
 }
 .story-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
 .story .prose { margin-top: 3rem; }
-.home h2.welcome-title + .prose { max-width: 366px; } /* same measure as h2.welcome-title; ~3 lines on desktop, block stays centered */
+.home h2.welcome-title + .prose { max-width: 366px; text-align: center; } /* same measure as the heading; ~3 lines on desktop */
 
 .prose { max-width: 525px; margin: 5.8rem auto 0; font-size: 1.2rem; line-height: 1.35; }
 .prose p { margin: 0 0 1.6rem; }
@@ -1151,7 +1151,12 @@ dialog.note form { margin: 0; }
   object-position: 50% 45%;
 }
 .photo-band-1 img { object-position: 70% 48%; } /* couple on the right of the boardwalk */
-.photo-band-2 img { object-position: 48% 46%; } /* boat-kiss-head, faces mid-frame */
+.photo-band-2 {
+  /* Portrait: taller than other bands so both faces stay in frame with headroom */
+  height: 140vh;
+  min-height: 900px;
+}
+.photo-band-2 img { object-position: 50% 32%; } /* boat-kiss-head: both faces, with headroom */
 .photo-band-3 img { object-position: 50% 36%; } /* keep faces above the table */
 .photo-band-4 img { object-position: 50% 30%; } /* looking out from the boat */
 .photo-band-5 img { object-position: 50% 45%; } /* boat-laughing */
@@ -1159,8 +1164,42 @@ dialog.note form { margin: 0; }
 .photo-band-7 img { object-position: 50% 42%; } /* faces on the dock, not the boat deck */
 @media (max-width: 760px) {
   .photo-band { height: 40vh; min-height: 220px; }
-  .photo-band-2 img { object-position: 50% 42%; }
+  .photo-band-2 {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 620px;
+  }
+  .photo-band-2 img { object-position: 50% 36%; }
   .photo-band-4 img { object-position: 50% 32%; }
   .photo-band-6 img { object-position: 50% 44%; }
   .photo-band-7 img { object-position: 48% 58%; }
+}
+
+/* Our Story: arched portrait beside the text (the old full-width band above this section) */
+#story { scroll-margin-top: 5.5rem; }
+#story .story-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+#story .story-arch {
+  margin: 0;
+  flex: 0 0 auto;
+  width: min(280px, 34vw);
+}
+#story .story-arch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+}
+#story .story-copy { flex: 1 1 18rem; min-width: 0; max-width: 525px; }
+#story .story-copy h2 { margin-bottom: 1.75rem; }
+#story .story-copy .prose { margin-top: 0; max-width: none; }
+@media (max-width: 760px) {
+  #story .story-layout { flex-direction: column; gap: 2.25rem; }
+  #story .story-arch { width: min(260px, 72%); }
 }
