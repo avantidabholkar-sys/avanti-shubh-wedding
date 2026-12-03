@@ -1421,13 +1421,22 @@ dialog.note form { margin: 0; }
   .wedding-intro-date.is-script { max-width: none; }
 }
 
-/* Split-panel schedule: two olive greens from Avanti's swatch, alternating (Dec 2, 2026) */
-.event-panel.ev-welcome .event-copy,
-.event-panel.ev-reception .event-copy { background: #615f2d; }  /* lighter olive */
-.event-panel.ev-ceremony .event-copy,
-.event-panel.ev-after .event-copy { background: #443f1d; }     /* darker olive */
-/* cream text on both greens */
+/* Split-panel schedule: blue and orange from the earlier mockup, plus the two olive greens (Dec 2, 2026) */
+.event-panel.ev-welcome .event-copy { background: #9ab0b2; }    /* blue */
+.event-panel.ev-ceremony .event-copy { background: #615f2d; }   /* lighter olive */
+.event-panel.ev-reception .event-copy { background: #be8044; }  /* orange */
+.event-panel.ev-after .event-copy { background: #443f1d; }      /* darker olive */
+/* cream text on the greens */
 .event-panel .event-copy,
 .event-panel .event-copy h3,
 .event-panel .event-date,
 .event-panel .event-meta { color: #ece6d6; }
+/* dark ink on the light blue and orange panels */
+.event-panel.ev-welcome .event-copy,
+.event-panel.ev-welcome .event-copy h3,
+.event-panel.ev-welcome .event-date,
+.event-panel.ev-welcome .event-meta,
+.event-panel.ev-reception .event-copy,
+.event-panel.ev-reception .event-copy h3,
+.event-panel.ev-reception .event-date,
+.event-panel.ev-reception .event-meta { color: #2e2622; }
