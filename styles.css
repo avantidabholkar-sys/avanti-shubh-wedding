@@ -469,7 +469,7 @@ h3 {
 
 /* Hero: names in the sky, the wide painting tucked under them */
 .hero { padding: clamp(3rem, 6.8vw, 6.5rem) 0 0; }
-.home .hero { padding-top: 2.25rem; } /* ~36px under the nav, names and scene shift up together */
+.home .hero { padding-top: 2.875rem; } /* names sit a little lower; mangrove art is pulled up to meet them */
 
 .hero-head {
   display: flex;
@@ -509,6 +509,9 @@ h3 {
 }
 .home .hero-art {
   mask: linear-gradient(transparent, #000 10%);
+}
+.home:not(.mk) .hero-art {
+  margin-top: calc(-4.6vw - 12px); /* pull the painting up toward the date */
 }
 .home .hero-head {
   flex-direction: column;
@@ -552,6 +555,8 @@ h3 {
 }
 .story-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
 .story .prose { margin-top: 3rem; }
+.home h2.welcome-title + .prose { max-width: 40ch; } /* narrowest measure that wraps to ~3 lines on desktop, block stays centered */
+
 .prose { max-width: 525px; margin: 5.8rem auto 0; font-size: 1.2rem; line-height: 1.35; }
 .prose p { margin: 0 0 1.6rem; }
 .prose p:last-child { margin: 0; }
@@ -635,7 +640,7 @@ h3 {
 .stay { padding: 10rem 1.5rem 10.3rem; scroll-margin-top: 3.5rem; }
 .stay h2 { margin-bottom: 6.4rem; }
 
-/* Registry band with three cypresses standing at the right edge */
+/* Registry band with a single traveler's palm at the right edge */
 .registry { position: relative; overflow: hidden; padding: 11.4rem 1.5rem 8.8rem; }
 
 .registry-lead {
@@ -667,7 +672,8 @@ h3 {
 @media (max-width: 760px) {
   /* phones: crop the wide painting to the door instead of shrinking it to a strip */
   .hero-art { height: 72vw; object-fit: cover; object-position: center bottom; }
-  .home:not(.mk) .hero-art { margin-top: calc(-4.6vw - 8px); } /* pull the mangrove scene ~8px closer to the date */
+  .home .hero { padding-top: 2.5rem; } /* names down only a little on phone */
+  .home:not(.mk) .hero-art { margin-top: calc(-4.6vw - 12px); }
     /* names on two lines, filling the width; date and place stay body size, muted for contrast */
   .hero-head { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .hero .eyebrow { margin: 0 0 1rem; font-size: .95rem; letter-spacing: .3em; }
