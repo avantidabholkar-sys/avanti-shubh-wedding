@@ -1324,24 +1324,24 @@ dialog.note form { margin: 0; }
   #story .story-arch { width: min(260px, 72%); }
 }
 
-/* Welcome panel: champagne toast in an arch, flush with the bottom of the olive band */
+/* Welcome panel: champagne toast in a centered arch, flush with the bottom of the olive band */
 .welcome-panel { padding-bottom: 0; }
 .welcome-panel .welcome-layout {
   display: flex;
-  align-items: stretch;
-  justify-content: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2.5rem;
   max-width: 1100px;
   margin: 0 auto;
 }
 .welcome-panel .welcome-copy {
-  flex: 0 1 366px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding-bottom: 4rem;
   min-width: 0;
+  width: 100%;
+  max-width: 366px;
 }
 .welcome-panel .welcome-copy .prose {
   margin-top: 1.75rem;
@@ -1350,10 +1350,9 @@ dialog.note form { margin: 0; }
   text-align: center;
 }
 .welcome-panel .welcome-arch {
-  margin: 0;
+  margin: 0 auto;
   flex: 0 0 auto;
-  width: min(340px, 36vw);
-  align-self: flex-end;
+  width: min(340px, 42vw);
 }
 .welcome-panel .welcome-arch img {
   display: block;
@@ -1366,11 +1365,5 @@ dialog.note form { margin: 0; }
 }
 @media (max-width: 760px) {
   .welcome-panel { padding-bottom: 0; }
-  .welcome-panel .welcome-layout {
-    flex-direction: column;
-    align-items: center;
-    gap: 2.5rem;
-  }
-  .welcome-panel .welcome-copy { padding-bottom: 0; }
   .welcome-panel .welcome-arch { width: min(300px, 78%); }
 }
