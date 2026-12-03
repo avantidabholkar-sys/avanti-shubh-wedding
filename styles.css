@@ -122,9 +122,10 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 7px;
-  background: var(--olive);
-  color: #ece6d6;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid #79734d;
+  color: #453f17;
   font: 400 1.25rem/1 var(--display);
   letter-spacing: .01em;
 }
@@ -135,7 +136,7 @@ h3 {
 .nav.nav-on-dark a:not(.nav-rsvp) { color: #ece6d6; }
 .nav.nav-on-dark a:not(.nav-rsvp)::after { background: #ece6d6; }
 .nav.nav-on-dark .nav-rsvp,
-.mk .nav.nav-on-dark .nav-rsvp { background: var(--sky); color: var(--ink); }
+.mk .nav.nav-on-dark .nav-rsvp { background: transparent; border-color: #ece6d6; color: #ece6d6; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -452,21 +453,24 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 132px;
-  height: 59px;
-  border: 0;
+  width: auto;
+  min-width: 160px;
+  height: 70px;
+  padding: 0 1.6rem;
+  border: 1px solid #79734d;
   box-shadow: none;
   appearance: none;
-  border-radius: 7px;
+  border-radius: 50%; /* Clara-style thin oval */
   font: 400 1.25rem/1 var(--display);
   letter-spacing: .01em;
   text-decoration: none;
   transition: filter .2s;
 }
 
-.btn:hover, .btn:focus-visible { filter: brightness(1.12); }
-.btn-dark { background: var(--olive); color: #ece6d6; }
-.btn-light { background: #ece6d6; color: var(--heading); }
+.btn:hover, .btn:focus-visible { opacity: .65; }
+/* Clara-style buttons: no fill, thin oval outline, Instrument Serif label */
+.btn-dark { background: transparent; color: #453f17; border-color: #79734d; }
+.btn-light { background: transparent; color: #fffbf7; border-color: #fffbf7; }
 
 /* Hero: names in the sky, the wide painting tucked under them */
 .hero { padding: clamp(3rem, 6.8vw, 6.5rem) 0 0; }
@@ -539,7 +543,7 @@ h3 {
 /* Welcome title: same type as .col h3 (travel), slightly larger, cream on the forest band */
 .home h2.welcome-title {
   margin: 0 auto;
-  max-width: 366px; /* same measure as the welcome paragraph (40ch at 1.2rem) */
+  max-width: 30rem;
   font: 400 clamp(1.875rem, 3.2vw, 2.25rem)/.86 var(--display);
   letter-spacing: .01em;
   text-transform: none;
@@ -712,12 +716,15 @@ h3 {
   margin-top: 2.15rem;
   min-width: 10.5rem;
   padding: .85rem 2.1rem;
+  width: 160px;
+  height: 70px;
+  padding: 0;
   border: 1px solid #ece6d6;
-  border-radius: 999px;
+  border-radius: 50%;
   color: #ece6d6;
-  font: 400 1rem/1 var(--display);
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font: 400 1.125rem/1 var(--display);
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
 }
 
@@ -1303,7 +1310,14 @@ dialog.note form { margin: 0; }
 }
 
 /* Our Story: arched portrait beside the text (the old full-width band above this section) */
-#story { scroll-margin-top: 5.5rem; }
+#story {
+  scroll-margin-top: 5.5rem;
+  min-height: 100vh;
+  min-height: 100svh; /* Our Story fills the screen */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 #story .story-layout {
   display: flex;
   align-items: center;
@@ -1328,7 +1342,8 @@ dialog.note form { margin: 0; }
 #story .story-copy .prose { margin-top: 0; max-width: none; }
 @media (max-width: 760px) {
   #story .story-layout { flex-direction: column; gap: 2.25rem; }
-  #story .story-arch { width: min(260px, 72%); }
+  #story .story-arch { width: min(210px, 58%); }
+  #story.band { padding-block: 2.5rem; }
 }
 
 /* Welcome panel: champagne toast in a centered arch, flush with the bottom of the olive band */
@@ -1348,7 +1363,7 @@ dialog.note form { margin: 0; }
   align-items: center;
   min-width: 0;
   width: 100%;
-  max-width: 366px;
+  max-width: 30rem;
 }
 .welcome-panel .welcome-copy .prose {
   margin-top: 1.75rem;
