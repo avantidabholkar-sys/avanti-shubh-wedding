@@ -1325,7 +1325,7 @@ dialog.note form { margin: 0; }
 }
 
 /* Welcome panel: champagne toast in a centered arch, flush with the bottom of the olive band */
-.welcome-panel { padding-bottom: 0; }
+.welcome-panel { padding-bottom: 7.3rem; } /* match .story padding-top */
 .welcome-panel .welcome-layout {
   display: flex;
   flex-direction: column;
@@ -1360,10 +1360,53 @@ dialog.note form { margin: 0; }
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: 64% 50%; /* couple centered in the arch */
   border-radius: 50% 50% 0 0 / 35% 35% 0 0;
 }
 @media (max-width: 760px) {
-  .welcome-panel { padding-bottom: 0; }
+  .welcome-panel { padding-bottom: 5rem; } /* match phone .story padding-block */
   .welcome-panel .welcome-arch { width: min(300px, 78%); }
+}
+
+/* Cream “Our Wedding” intro, directly above the schedule */
+.wedding-intro {
+  margin: 0;
+  padding: 6.75rem 1.5rem 5rem;
+  background: #faf3e9;
+  color: var(--heading);
+  text-align: center;
+}
+.wedding-intro-title,
+.home h2.wedding-intro-title {
+  margin: 0;
+  font: 400 clamp(2.75rem, 8.6vw, 6.35rem)/.92 var(--display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: inherit;
+}
+.wedding-intro-date {
+  margin: 1.35rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+  line-height: 1.35;
+  letter-spacing: .03em;
+  color: inherit;
+}
+/* Comparison hook only: not applied in HTML. Dancing Script date, closer to the reference. */
+.wedding-intro-date.is-script {
+  font-family: "Dancing Script", cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+  letter-spacing: .02em;
+  line-height: 1.3;
+}
+@media (max-width: 760px) {
+  .wedding-intro { padding: 5rem 1.25rem 3.75rem; }
+  .home h2.wedding-intro-title { letter-spacing: .1em; }
+  .wedding-intro-date { max-width: 16.5rem; margin-left: auto; margin-right: auto; }
+  .wedding-intro-date.is-script { max-width: none; }
 }
