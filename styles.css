@@ -671,7 +671,7 @@ h3 {
 
 /* olive RSVP band at the bottom of the homepage */
 .rsvp-band {
-  background: var(--olive);
+  background: #443f1d; /* deeper olive from Avanti's swatch */
   color: #ece6d6;
   text-align: center;
   padding: 6rem 1.5rem 5.75rem;
@@ -1360,6 +1360,8 @@ dialog.note form { margin: 0; }
   margin: 0 auto;
   flex: 0 0 auto;
   width: min(340px, 42vw);
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
 }
 .welcome-panel .welcome-arch img {
   display: block;
@@ -1368,7 +1370,8 @@ dialog.note form { margin: 0; }
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: 64% 50%; /* couple centered in the arch */
-  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+  transform: scale(1.5); /* zoom in on the couple */
+  transform-origin: 62% 55%;
 }
 @media (max-width: 760px) {
   .welcome-panel { padding-bottom: 5rem; } /* match phone .story padding-block */
@@ -1418,18 +1421,13 @@ dialog.note form { margin: 0; }
   .wedding-intro-date.is-script { max-width: none; }
 }
 
-/* Split-panel schedule: one mockup color per event (Dec 2, 2026) */
-.event-panel.ev-welcome .event-copy { background: #9ab0b2; }   /* blue */
-.event-panel.ev-ceremony .event-copy { background: #646740; }  /* site olive */
-.event-panel.ev-reception .event-copy { background: #be8044; } /* orange */
-.event-panel.ev-after .event-copy { background: #704e56; }     /* mauve */
-.event-panel.ev-brunch .event-copy { background: #263d1b; }    /* deep green */
-/* dark ink on the light blue and orange panels */
+/* Split-panel schedule: two olive greens from Avanti's swatch, alternating (Dec 2, 2026) */
 .event-panel.ev-welcome .event-copy,
-.event-panel.ev-welcome .event-copy h3,
-.event-panel.ev-welcome .event-date,
-.event-panel.ev-welcome .event-meta,
-.event-panel.ev-reception .event-copy,
-.event-panel.ev-reception .event-copy h3,
-.event-panel.ev-reception .event-date,
-.event-panel.ev-reception .event-meta { color: #2e2622; }
+.event-panel.ev-reception .event-copy { background: #615f2d; }  /* lighter olive */
+.event-panel.ev-ceremony .event-copy,
+.event-panel.ev-after .event-copy { background: #443f1d; }     /* darker olive */
+/* cream text on both greens */
+.event-panel .event-copy,
+.event-panel .event-copy h3,
+.event-panel .event-date,
+.event-panel .event-meta { color: #ece6d6; }
