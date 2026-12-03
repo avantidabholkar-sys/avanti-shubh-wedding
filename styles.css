@@ -1134,16 +1134,16 @@ dialog.note form { margin: 0; }
   object-position: 50% 45%;
 }
 .photo-band-1 img { object-position: 70% 48%; } /* couple on the right of the boardwalk */
-.photo-band-2 img { object-position: 42% 52%; }
+.photo-band-2 img { object-position: 48% 46%; } /* boat-kiss-head, faces mid-frame */
 .photo-band-3 img { object-position: 50% 36%; } /* keep faces above the table */
-.photo-band-4 img { object-position: 50% 30%; }
-.photo-band-5 img { object-position: 50% 42%; }
-.photo-band-6 img { object-position: 48% 40%; }
+.photo-band-4 img { object-position: 50% 50%; } /* hands reaching across tropical leaves */
+.photo-band-5 img { object-position: 50% 45%; } /* boat-laughing */
+.photo-band-6 img { object-position: 50% 50%; } /* hand-on-face, landscape */
 .photo-band-7 img { object-position: 50% 42%; } /* faces on the dock, not the boat deck */
 @media (max-width: 760px) {
   .photo-band { height: 40vh; min-height: 220px; }
-  .photo-band-2 img { object-position: 48% 36%; }
-  .photo-band-4 img { object-position: 50% 32%; }
-  .photo-band-6 img { object-position: 50% 36%; }
+  .photo-band-2 img { object-position: 50% 42%; }
+  .photo-band-4 img { object-position: 50% 50%; }
+  .photo-band-6 img { object-position: 50% 44%; }
   .photo-band-7 img { object-position: 48% 58%; }
 }
