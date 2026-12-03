@@ -12,16 +12,15 @@
 .mk .btn-dark, .mk .nav .nav-rsvp { background: var(--deep); }
 .mk .hero .amp { color: var(--teal); }
 
-.mk .ev-welcome   { --bg: #d2aa7b; }
-.mk .ev-ceremony  { --bg: #da7150; }
-.mk .ev-reception { --bg: var(--teal); }
+.mk .ev-welcome   { --bg: #f2dfc1; }
+.mk .ev-ceremony  { --bg: #f2dfc1; }
+.mk .ev-reception { --bg: #f2dfc1; }
 .mk .ev-after     { --bg: #2c3e2e; }
 
-/* each piece was painted on its card colour, so the whole image can fill the card */
+/* motif cards fill on cream; after-party keeps the toucan contain crop */
 .mk .art { inset: 0; width: 100%; height: 100%; }
 .mk .art img { position: static; width: 100%; height: 100%; object-fit: cover; }
-.mk .ev-welcome .art img, .mk .ev-after .art img { object-fit: contain; } /* tall subjects: keep the full hammock and toucan */
-.mk .ev-reception .art img { object-position: center bottom; } /* crop the empty teal above the candelabra */
+.mk .ev-after .art img { object-fit: contain; }
 
 /* registry: three coconut palms instead of cypresses */
 .mk .c1 { right: 12%; height: 88%; }
