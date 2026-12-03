@@ -528,6 +528,17 @@ h3 {
 /* Our story */
 .story { padding-top: 7.3rem; }
 .story h2 { color: inherit; }
+/* Welcome title: same type as .col h3 (travel), slightly larger, cream on the forest band */
+.home h2.welcome-title {
+  margin: 0 auto;
+  max-width: 525px;
+  font: 400 clamp(1.875rem, 3.2vw, 2.25rem)/.86 var(--display);
+  letter-spacing: .01em;
+  text-transform: none;
+  text-align: left;
+  color: inherit;
+}
+
 .story-photo {
   width: clamp(180px, 24vw, 260px);
   aspect-ratio: 3 / 4;
