@@ -1273,8 +1273,9 @@ dialog.note form { margin: 0; }
 }
 .photo-band-1 img { object-position: 70% 48%; } /* couple on the right of the boardwalk */
 .photo-band-2 {
-  /* Landscape boat-laughing: moderate height, keep faces and her hands in frame */
-  height: 70vh;
+  /* Landscape boat-laughing: full screen tall */
+  height: 100vh;
+  height: 100svh;
   min-height: 420px;
 }
 .photo-band-2 img { object-position: 50% 42%; } /* Avanti’s hands in her hair, both of them visible */
@@ -1286,7 +1287,9 @@ dialog.note form { margin: 0; }
 @media (max-width: 760px) {
   .photo-band { height: 40vh; min-height: 220px; }
   .photo-band-2 {
-    height: 50vh;
+    /* phone: 65vh is as tall as it goes while keeping both of them in frame */
+    height: 65vh;
+    height: 65svh;
     min-height: 280px;
   }
   .photo-band-2 img { object-position: 50% 42%; }
