@@ -531,7 +531,7 @@ h3 {
 .story-photo {
   width: clamp(180px, 24vw, 260px);
   aspect-ratio: 3 / 4;
-  margin: 3.5rem auto 0;
+  margin: 0 auto 3.5rem;
   border-radius: 999px 999px 0 0;
   overflow: hidden;
 }
@@ -648,6 +648,7 @@ h3 {
 @media (max-width: 760px) {
   /* phones: crop the wide painting to the door instead of shrinking it to a strip */
   .hero-art { height: 72vw; object-fit: cover; object-position: center bottom; }
+  .home:not(.mk) .hero-art { margin-top: calc(-4.6vw - 8px); } /* pull the mangrove scene ~8px closer to the date */
     /* names on two lines, filling the width; date and place stay body size, muted for contrast */
   .hero-head { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .hero .eyebrow { margin: 0 0 1rem; font-size: .95rem; letter-spacing: .3em; }
