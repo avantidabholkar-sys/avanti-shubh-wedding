@@ -221,7 +221,6 @@ const EVENT_PILLS = { welcome: 'Welcome Dinner', ceremony: 'Baraat & Ceremony', 
 
 function personalize(g, code) {
   const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
-  document.title = `${g.household} · ${document.title}`;
   set('.g-household', g.household);
 
   const events = document.querySelector('.events');
