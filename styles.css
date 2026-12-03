@@ -1506,3 +1506,96 @@ dialog.note form { margin: 0; }
 @media (max-width: 760px) {
   #travel h2 { margin-bottom: 2rem; }
 }
+
+/* Our Story: invite-v46 collage, one 1440×900 landscape panel scaled to the section */
+#story.story {
+  position: relative;
+  padding: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+  background: #262418 url("images/story/bg-pattern.webp") center / cover;
+  display: block;
+}
+#story .story-scale {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+#story .story-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+  background: #262418 url("images/story/bg-pattern.webp") center / cover;
+  transform: translate(-50%, -50%) scale(min(calc(100cqw / 1440px), calc(100cqh / 900px)));
+}
+#story .story-print {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 2px 4px 8px rgba(0,0,0,.28), 8px 14px 24px rgba(0,0,0,.32);
+  z-index: 4;
+  background: #1a1812;
+}
+#story .story-print img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#story .story-label {
+  position: absolute;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  color: #f3ead8;
+  font-size: 18px;
+  line-height: 1.15;
+  letter-spacing: .02em;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 6;
+}
+#story .story-date {
+  position: absolute;
+  font-family: "Barlow", sans-serif;
+  font-weight: 400;
+  color: #efe6d4;
+  font-size: 13px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  z-index: 6;
+}
+#story .story-title {
+  position: absolute;
+  left: 58px;
+  top: 46px;
+  margin: 0;
+  color: #f3ead8;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 68px;
+  line-height: .92;
+  letter-spacing: .04em;
+  text-align: left;
+  text-transform: none;
+  z-index: 6;
+}
+#story .story-title::after { display: none; content: none; }
+#story .story-obj { position: absolute; z-index: 7; }
+#story .story-obj img { display: block; width: 100%; height: auto; }
+#story .story-timeline-svg {
+  position: absolute;
+  inset: 0;
+  width: 1440px;
+  height: 900px;
+  z-index: 3;
+  pointer-events: none;
+}
+#story .story-vline {
+  position: absolute;
+  width: 1.5px;
+  background: #d9d0c0;
+  z-index: 2;
+}

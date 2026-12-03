@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=59">
+  <link rel="stylesheet" href="styles.css?v=60">
   <link rel="stylesheet" href="home-photo-mockup.css?v=2">
   <!-- decide before first paint whether the Welcome gate shows (no ?g= link and nothing remembered) -->
   <script>if (!/[?&]g=\w/.test(location.search) && !localStorage.getItem("g")) document.documentElement.classList.add("gate");</script>
@@ -689,18 +689,78 @@
     </picture>
   </figure>
 
-  <section id="story" class="band band-forest story" aria-label="Our Story">
-    <div class="story-layout">
-      <figure class="story-arch">
-        <picture>
-          <source type="image/webp" srcset="images/bands/photo-4.webp">
-          <img src="images/carousel/photo-4.jpg" width="1068" height="1600" alt="Black-and-white photo of Avanti and Shubh looking out from a boat, Shubh perched on the back of the seat" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <div class="story-copy">
-        <h2>Our Story</h2>
-        <div class="prose">
-          <p>We met the old-fashioned way: through friends who knew us better than we knew each other. Rohan and Avanti grew up on Staten Island, and later Sonali and Avanti became neighbors. Rohan set us up on a true blind date: no numbers, no Instagram, no pre-stalking. Then Avanti tore her ACL, and Shubh showed up as an incredible caretaker. Avanti was sold. We share laughing until it hurts, traveling, and squeezing the most out of life. Above all, Avanti fell for how kind Shubh is to her and everyone she loves.</p>
+  <section id="story" class="band band-forest story" aria-label="Best year of our lives">
+    <div class="story-scale">
+      <div class="story-stage">
+        <div class="story-obj" style="left:-150px; bottom:-170px; width:460px; transform:rotate(18deg); z-index:1;">
+          <img src="images/story/ranunculus-cut.webp" alt="" aria-hidden="true">
+        </div>
+
+        <h2 class="story-title">BEST YEAR<br>OF OUR LIVES</h2>
+
+        <svg class="story-timeline-svg" viewBox="0 0 1440 900" aria-hidden="true">
+          <line x1="60" y1="382" x2="1302" y2="382" stroke="#efe6d4" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M1290 371.5 L1314 382 L1290 392.5" fill="none" stroke="#efe6d4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="story-vline" style="left: 565px; top:346px; height:33px;"></div>
+        <div class="story-vline" style="left: 1157px; top:301px; height:78px;"></div>
+
+        <div class="story-vline" style="left: 156.5px; top:385px; height:28px;"></div>
+        <div class="story-vline" style="left: 640px; top:385px; height:28px;"></div>
+        <div class="story-vline" style="left: 984px; top:385px; height:28px;"></div>
+
+        <div class="story-vline" style="left: 454px; top:385px; height:311px;"></div>
+        <div class="story-vline" style="left: 1231px; top:385px; height:115px;"></div>
+
+        <div class="story-print" style="left: 451px; top:42px; width:228px; height:304px;">
+          <img src="images/story/miami-flowers.webp" alt="Avanti and Shubh smiling in front of flowering trees on their first trip to Miami" style="object-position:center 42%;">
+        </div>
+        <div class="story-print" style="left: 691px; top:42px; width:228px; height:304px;">
+          <img src="images/story/miami-car.webp" alt="Avanti and Shubh beside a vintage white convertible in Miami" style="object-position:center 45%;">
+        </div>
+        <div class="story-label" style="left: 931px; top:70px; width:140px; text-align:left;">First trip<br>to Miami</div>
+
+        <div class="story-print" style="left: 1081px; top:94px; width:154px; height:207px;">
+          <img src="images/story/movein-keys-up.webp" alt="Avanti and Shubh together in their new apartment" style="object-position:center 42%;">
+        </div>
+        <div class="story-label" style="left: 1051px; top:58px; width:220px;">Move in together</div>
+
+        <div class="story-print" style="left: 59px; top:413px; width:196px; height:140px;">
+          <img src="images/story/first-date-drinks.webp" alt="Drinks on the table at Avanti and Shubh’s blind first date" style="object-position:center 35%;">
+        </div>
+        <div class="story-label" style="left: 59px; top:562px; width:220px; text-align:left;">Our blind<br>first date</div>
+
+        <div class="story-print" style="left: 546px; top:413px; width:189px; height:255px;">
+          <img src="images/story/iceland-lagoon.webp" alt="Avanti and Shubh in the Blue Lagoon for Shubh’s 35th birthday" style="object-position:center 42%;">
+        </div>
+        <div class="story-label" style="left: 491px; top:678px; width:300px;">Shubh’s 35th bday<br>in Iceland</div>
+
+        <div class="story-print" style="left: 838px; top:413px; width:290px; height:207px;">
+          <img src="images/story/costa-pool-up.webp" alt="Avanti and Shubh in a pool in Costa Rica for Avanti’s birthday" style="object-position:center 42%;">
+        </div>
+        <div class="story-label" style="left: 811px; top:628px; width:340px;">Avanti’s bday<br>in Costa Rica</div>
+
+        <div class="story-print" style="left: 360px; top:696px; width:189px; height:134px;">
+          <img src="images/story/acl-surgery.webp" alt="Shubh with Avanti in a hospital bed after her ACL surgery" style="object-position:42% 38%;">
+        </div>
+        <div class="story-label" style="left: 327px; top:842px; width:260px;">Avanti’s ACL surgery</div>
+
+        <div class="story-print" style="left: 1091px; top:500px; width:280px; height:280px; z-index:5;">
+          <img src="images/story/proposal-deck.webp" alt="Shubh proposing to Avanti on a deck in the Riviera Maya" style="object-position:center 68%;">
+        </div>
+        <div class="story-label" style="left: 1091px; top:792px; width:280px;">Proposal in<br>Riviera Maya</div>
+
+        <div class="story-date" style="left: 157px; top:346px;">Jan 24, 2026</div>
+        <div class="story-date" style="left: 455px; top:392px;">Mar 30</div>
+        <div class="story-date" style="left: 566px; top:348px;">May</div>
+        <div class="story-date" style="left: 641px; top:348px;">Jul 3</div>
+        <div class="story-date" style="left: 985px; top:392px;">Sep 3</div>
+        <div class="story-date" style="left: 1158px; top:348px;">Oct 13</div>
+        <div class="story-date" style="left: 1232px; top:392px;">Oct 30</div>
+
+        <div class="story-obj" style="right:-16px; top:-28px; width:210px; transform:rotate(8deg); z-index:8;">
+          <img src="images/story/dusty-rose-flower.webp" alt="" aria-hidden="true">
         </div>
       </div>
     </div>
