@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=68">
+  <link rel="stylesheet" href="styles.css?v=74">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
 <header class="page-head">
   <p class="eyebrow">Kindly reply by [[February 1, 2027]]</p>
   <h1>RSVP</h1>
-  <p class="page-intro">One reply per household is perfect. Please tell us about each event, then share a food preference for your group.</p>
+  <p class="page-intro">Select who you’re RSVPing for. Each person has their own reply for the events, dietary restrictions, and reception meal choice.</p>
 </header>
 
 <main class="section narrow">
@@ -45,73 +45,33 @@
     <input type="hidden" name="entry.351597934" id="rsvp-ev-reception" value="Cocktails & Dinner" disabled>
     <input type="hidden" name="entry.1167615406" id="rsvp-diet-entry">
 
-    <div class="field">
-      <label for="rsvp-name">Name(s) / household</label>
-      <input id="rsvp-name" name="entry.714473713" type="text" autocomplete="name" required>
-    </div>
+    <input type="hidden" name="entry.714473713" id="rsvp-name">
+    <input type="hidden" name="entry.234121591" id="rsvp-count">
+    <input type="hidden" name="entry.873485831" id="rsvp-guests">
+
+    <fieldset class="field" id="rsvp-who">
+      <legend>Who are you RSVPing for?</legend>
+      <div class="pills" id="rsvp-people"></div>
+      <p class="rsvp-who-miss" hidden>Select at least one person.</p>
+      <div class="rsvp-add-person" id="rsvp-add-person" hidden>
+        <label for="rsvp-add-name">Add a name</label>
+        <div class="rsvp-add-row">
+          <input id="rsvp-add-name" type="text" autocomplete="name">
+          <button class="btn btn-dark" type="button" id="rsvp-add-btn">Add</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <div id="rsvp-person-forms"></div>
 
     <div class="field">
       <label for="rsvp-email">Email</label>
       <input id="rsvp-email" name="entry.1804651252" type="email" autocomplete="email" required>
     </div>
 
-    <fieldset class="field" data-event="welcome">
-      <legend>Friday, April 2: Welcome Dinner</legend>
-      <div class="pills">
-        <label><input type="radio" name="rsvp-welcome" value="Attending" required><span>Attending</span></label>
-        <label><input type="radio" name="rsvp-welcome" value="Not attending"><span>Not attending</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="field" data-event="baraat">
-      <legend>Saturday, April 3: Baraat</legend>
-      <div class="pills">
-        <label><input type="radio" name="rsvp-baraat" value="Attending" required><span>Attending</span></label>
-        <label><input type="radio" name="rsvp-baraat" value="Not attending"><span>Not attending</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="field" data-event="ceremony">
-      <legend>Saturday, April 3: Ceremony</legend>
-      <div class="pills">
-        <label><input type="radio" name="rsvp-ceremony" value="Attending" required><span>Attending</span></label>
-        <label><input type="radio" name="rsvp-ceremony" value="Not attending"><span>Not attending</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="field" data-event="reception">
-      <legend>Saturday, April 3: Reception</legend>
-      <div class="pills">
-        <label><input type="radio" name="rsvp-reception" value="Attending" required><span>Attending</span></label>
-        <label><input type="radio" name="rsvp-reception" value="Not attending"><span>Not attending</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="field" id="rsvp-food-field">
-      <legend>Food preference</legend>
-      <div class="pills">
-        <label><input type="radio" name="rsvp-food" value="Vegetarian"><span>Vegetarian</span></label>
-        <label><input type="radio" name="rsvp-food" value="Non-vegetarian"><span>Non-vegetarian</span></label>
-        <label><input type="radio" name="rsvp-food" value="Vegan"><span>Vegan</span></label>
-        <label><input type="radio" name="rsvp-food" value="Jain"><span>Jain</span></label>
-      </div>
-    </fieldset>
-
-    <div class="field">
-      <label for="rsvp-diet">Allergies or notes</label>
-      <textarea id="rsvp-diet" rows="3" placeholder="Allergies, mixed preferences for your group, …"></textarea>
-    </div>
-
-    <div class="if-attending">
-      <div class="field field-short">
-        <label for="rsvp-count">Number of guests, including you</label>
-        <input id="rsvp-count" name="entry.234121591" type="number" inputmode="numeric" min="1" max="10" value="1">
-      </div>
-
-      <div class="field">
-        <label for="rsvp-guests">Names of everyone attending</label>
-        <textarea id="rsvp-guests" name="entry.873485831" rows="3" placeholder="One per line"></textarea>
-      </div>
+    <div class="rsvp-reminders">
+      <p>Please <a href="flights.html">send your flights</a> once you book.</p>
+      <p>If you’d like, share a favorite photo with one or both of us, from now or from when we were kids.</p>
     </div>
 
     <p class="form-error" hidden>Please fill in the highlighted fields.</p>
@@ -126,6 +86,6 @@
   </div>
 </main>
 
-<script src="site.js?v=14"></script>
+<script src="site.js?v=18"></script>
 </body>
 </html>

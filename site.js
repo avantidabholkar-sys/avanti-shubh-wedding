@@ -128,8 +128,168 @@ if (nav) {
   }, { passive: true });
 }
 
+
+const RSVP_EVENTS = [
+  { key: 'welcome', label: 'Friday, April 2: Welcome Dinner' },
+  { key: 'baraat', label: 'Saturday, April 3: Baraat' },
+  { key: 'ceremony', label: 'Saturday, April 3: Ceremony' },
+  { key: 'reception', label: 'Saturday, April 3: Reception' },
+];
+const RSVP_MEALS = ['Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain'];
+
+function personSlug(name, i) {
+  return `${i}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'guest'}`;
+}
+
+function eventPills(slug, ev) {
+  return `<fieldset class="field" data-event="${ev.key}">
+      <legend>${ev.label}</legend>
+      <div class="pills">
+        <label><input type="radio" name="rsvp-${ev.key}-${slug}" value="Attending" required><span>Attending</span></label>
+        <label><input type="radio" name="rsvp-${ev.key}-${slug}" value="Not attending"><span>Not attending</span></label>
+      </div>
+    </fieldset>`;
+}
+
+function mealPills(slug) {
+  return `<fieldset class="field" data-meal>
+      <legend>Reception meal choice</legend>
+      <div class="pills">
+        ${RSVP_MEALS.map(m => `<label><input type="radio" name="rsvp-meal-${slug}" value="${m}"><span>${m}</span></label>`).join('')}
+      </div>
+    </fieldset>`;
+}
+
+function buildPersonForm(name, i) {
+  const slug = personSlug(name, i);
+  const section = document.createElement('section');
+  section.className = 'rsvp-person';
+  section.dataset.person = name;
+  section.dataset.slug = slug;
+  section.innerHTML = `<h2 class="rsvp-person-name"></h2>
+    <p class="eyebrow">Event RSVP</p>
+    ${RSVP_EVENTS.map(ev => eventPills(slug, ev)).join('')}
+    <div class="field">
+      <label for="rsvp-diet-${slug}">Dietary restrictions</label>
+      <textarea id="rsvp-diet-${slug}" rows="3" placeholder="Allergies or dietary restrictions"></textarea>
+    </div>
+    ${mealPills(slug)}`;
+  section.querySelector('.rsvp-person-name').textContent = name;
+  const invited = window.__rsvpInvited;
+  if (invited) {
+    section.querySelectorAll('[data-event]').forEach(fs => {
+      if (invited[fs.dataset.event] === false) {
+        fs.hidden = true;
+        fs.querySelectorAll('input').forEach(el => { el.disabled = true; el.required = false; });
+      }
+    });
+  }
+  return section;
+}
+
+function selectedPeople(rsvp) {
+  return [...rsvp.querySelectorAll('#rsvp-people input[type=checkbox]:checked')].map(el => el.value);
+}
+
+function syncPersonForms(rsvp) {
+  const host = rsvp.querySelector('#rsvp-person-forms');
+  if (!host) return;
+  const names = selectedPeople(rsvp);
+  const existing = new Map([...host.querySelectorAll('.rsvp-person')].map(el => [el.dataset.person, el]));
+  const keep = new Set(names);
+  existing.forEach((el, name) => { if (!keep.has(name)) el.remove(); });
+  names.forEach((name, i) => {
+    let el = existing.get(name);
+    if (!el) el = buildPersonForm(name, i);
+    host.appendChild(el);
+  });
+  const miss = rsvp.querySelector('.rsvp-who-miss');
+  if (miss && names.length) miss.hidden = true;
+}
+
+function addPersonChoice(rsvp, name, checked = false) {
+  const host = rsvp.querySelector('#rsvp-people');
+  if (!host || !name) return;
+  const exists = [...host.querySelectorAll('input[type=checkbox]')].some(el => el.value === name);
+  if (exists) return;
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.value = name;
+  input.checked = checked;
+  const span = document.createElement('span');
+  span.textContent = name;
+  label.append(input, span);
+  host.appendChild(label);
+}
+
+function mapPersonRsvp(rsvp) {
+  const people = [...rsvp.querySelectorAll('.rsvp-person')];
+  const blocks = [];
+  let anyComing = false;
+  let welcome = false, baraat = false, ceremony = false, reception = false;
+  people.forEach(person => {
+    const slug = person.dataset.slug;
+    const val = (key) => person.querySelector(`[name="rsvp-${key}-${slug}"]:checked`)?.value || '';
+    const events = RSVP_EVENTS
+      .filter(ev => !person.querySelector(`[data-event="${ev.key}"]`)?.hidden)
+      .map(ev => `${ev.label.replace(/^.*: /, '')}: ${val(ev.key)}`);
+    if (val('welcome') === 'Attending') welcome = true;
+    if (val('baraat') === 'Attending') baraat = true;
+    if (val('ceremony') === 'Attending') ceremony = true;
+    if (val('reception') === 'Attending') reception = true;
+    const diet = (person.querySelector('textarea')?.value || '').trim();
+    const meal = person.querySelector(`[name="rsvp-meal-${slug}"]:checked`)?.value || '';
+    blocks.push([
+      person.dataset.person,
+      `Event RSVP: ${events.join('; ')}`,
+      diet && `Dietary restrictions: ${diet}`,
+      meal && `Reception meal choice: ${meal}`,
+    ].filter(Boolean).join('\n'));
+  });
+  anyComing = welcome || baraat || ceremony || reception;
+  const accepts = document.getElementById('rsvp-accepts');
+  if (accepts) accepts.value = anyComing ? 'Joyfully accepts' : 'Regretfully declines';
+  const toggle = (id, on) => { const el = document.getElementById(id); if (el) el.disabled = !on; };
+  toggle('rsvp-ev-welcome', welcome);
+  toggle('rsvp-ev-ceremony', baraat || ceremony);
+  toggle('rsvp-ev-reception', reception);
+  const names = people.map(p => p.dataset.person);
+  const nameField = document.getElementById('rsvp-name');
+  if (nameField) nameField.value = names.join(', ');
+  const guests = document.getElementById('rsvp-guests');
+  if (guests) guests.value = names.join('\n');
+  const count = document.getElementById('rsvp-count');
+  if (count) count.value = String(names.length || '');
+  const dietEntry = document.getElementById('rsvp-diet-entry');
+  if (dietEntry) dietEntry.value = blocks.join('\n\n');
+}
+
 // Forms (rsvp.html, flights.html): post to a Google Form endpoint without leaving the page.
 document.querySelectorAll('.rsvp-form').forEach(rsvp => {
+  const peopleHost = rsvp.querySelector('#rsvp-people');
+  if (peopleHost) {
+    peopleHost.addEventListener('change', () => syncPersonForms(rsvp));
+    const addBtn = rsvp.querySelector('#rsvp-add-btn');
+    const addInput = rsvp.querySelector('#rsvp-add-name');
+    addBtn?.addEventListener('click', () => {
+      const name = (addInput?.value || '').trim();
+      if (!name) return;
+      addPersonChoice(rsvp, name, true);
+      addInput.value = '';
+      syncPersonForms(rsvp);
+    });
+    addInput?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); addBtn?.click(); }
+    });
+    // If the household is not known yet, let them type the names.
+    setTimeout(() => {
+      if (!peopleHost.querySelector('input')) {
+        const add = rsvp.querySelector('#rsvp-add-person');
+        if (add) add.hidden = false;
+      }
+    }, 800);
+  }
   const extra = rsvp.querySelector('.if-attending');
   const eventBlocks = rsvp.querySelectorAll('[data-event]');
   const choice = (name) => rsvp.querySelector(`[name="${name}"]:checked`);
@@ -158,6 +318,10 @@ document.querySelectorAll('.rsvp-form').forEach(rsvp => {
 
   // Map the per-event RSVP UI onto the existing Google Form fields so answers still record.
   const mapRsvp = () => {
+    if (rsvp.querySelector('#rsvp-people')) {
+      mapPersonRsvp(rsvp);
+      return;
+    }
     if (!eventBlocks.length) return;
     const welcome = choice('rsvp-welcome')?.value === 'Attending';
     const baraat = choice('rsvp-baraat')?.value === 'Attending';
@@ -192,6 +356,14 @@ document.querySelectorAll('.rsvp-form').forEach(rsvp => {
     e.preventDefault();
     rsvp.classList.add('show-errors');
     const error = rsvp.querySelector('.form-error');
+    const peopleHostCheck = rsvp.querySelector('#rsvp-people');
+    if (peopleHostCheck && selectedPeople(rsvp).length === 0) {
+      const miss = rsvp.querySelector('.rsvp-who-miss');
+      if (miss) miss.hidden = false;
+      if (error) error.hidden = false;
+      peopleHostCheck.scrollIntoView({ block: 'center' });
+      return;
+    }
     if (!rsvp.checkValidity()) {
       error.hidden = false;
       rsvp.querySelector(':invalid').focus();
@@ -251,6 +423,11 @@ function personalize(g, code) {
     const n = document.getElementById('rsvp-count');
     if (n && g.guests.length) n.value = Math.min(g.guests.length, +n.max || 10);
     fill('rsvp-guests', g.guests.join('\n'));
+    if (rsvp.querySelector('#rsvp-people')) {
+      (g.guests || []).forEach(name => addPersonChoice(rsvp, name, false));
+      const add = rsvp.querySelector('#rsvp-add-person');
+      if (add) add.hidden = true;
+    }
     const hidden = rsvp.querySelector('input[data-code]');
     if (hidden) hidden.value = code;
     const invited = {
@@ -259,6 +436,7 @@ function personalize(g, code) {
       ceremony: g.events.includes('ceremony'),
       reception: g.events.includes('reception'),
     };
+    window.__rsvpInvited = invited;
     rsvp.querySelectorAll('[data-event]').forEach(fs => {
       const ok = invited[fs.dataset.event];
       if (ok === false) {

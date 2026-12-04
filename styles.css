@@ -1524,9 +1524,12 @@ dialog.note form { margin: 0; }
   .welcome-panel { padding-block: 3rem; }
 }
 
-/* Travel: same title-to-body gap as Stay, and the body centered under it */
+/* Travel and Stay: centered body under the centered title, same column width */
 #travel h2 { margin-bottom: 3.2rem; }
-#travel .col { text-align: center; }
+#travel .col,
+#stay .col { text-align: center; }
+#travel .col,
+#stay .col { max-width: 527px; }
 #travel .col h3 { margin-top: 0; }
 #travel .btn { margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) {
@@ -1913,3 +1916,37 @@ body.home #rsvp-cta {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+
+
+/* Per-person RSVP: pick who you are replying for, then one form each */
+.rsvp-person {
+  margin: 0 0 2.4rem;
+  padding: 1.6rem 1.3rem 0.4rem;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
+.rsvp-person-name {
+  margin: 0 0 1.2rem;
+  font: 400 clamp(2rem, 4vw, 2.6rem)/1 var(--display);
+  color: var(--heading);
+}
+.rsvp-person > .eyebrow {
+  margin: 0 0 1rem;
+}
+.rsvp-who-miss {
+  margin: .8rem 0 0;
+  color: var(--terracotta);
+}
+.rsvp-add-row {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+}
+.rsvp-add-row input { flex: 1; }
+.rsvp-reminders {
+  margin: .4rem 0 1.8rem;
+}
+.rsvp-reminders p {
+  margin: 0 0 .7rem;
+}
+.rsvp-reminders a { text-decoration: underline; text-underline-offset: .15em; }

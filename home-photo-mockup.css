@@ -116,6 +116,15 @@
   text-transform: none;
 }
 
+.mock-hero-married {
+  margin: .55rem 0 0;
+  color: #ece6d6;
+  font: 400 clamp(1.85rem, 3.4vw, 3.15rem)/1.15 var(--script);
+  letter-spacing: .01em;
+  text-transform: none;
+  text-shadow: 0 2px 18px rgb(0 0 0 / .28);
+}
+
 .mock-hero-meta {
   position: absolute;
   left: 0;
