@@ -544,9 +544,9 @@ h3 {
 .home h2.welcome-title {
   margin: 0 auto;
   max-width: 30rem;
-  font: 400 clamp(1.875rem, 3.2vw, 2.25rem)/.86 var(--display);
+  font: 400 clamp(3rem, 5.4vw, 4.83rem)/.86 var(--display);
   letter-spacing: .01em;
-  text-transform: none;
+  text-transform: uppercase;
   text-align: center;
   color: inherit;
 }
@@ -1584,6 +1584,9 @@ dialog.note form { margin: 0; }
   background: #e7d3b0;
 }
 #story .story-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#story .story-shot img { filter: grayscale(1); transition: filter .35s ease; }
+#story .story-shot:hover img,
+#story .story-item:hover .story-shot img { filter: grayscale(0); }
 #story .story-prop img { object-position: center 72%; }
 #story .story-caption {
   margin: 1.05rem 0 0;
@@ -1735,9 +1738,11 @@ dialog.note form { margin: 0; }
 }
 .welcome-date {
   margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.35;
+  font: 400 .8rem/1 var(--serif);
+  letter-spacing: .28em;
+  text-transform: uppercase;
   color: #ece6d6;
+  padding-left: .28em; /* balance trailing letter-spacing so it stays centered */
 }
 .welcome-place {
   margin: 0;
