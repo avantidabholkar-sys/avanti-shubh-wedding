@@ -300,10 +300,16 @@ function matchName(input, index) {
 function gate(onResolved) {
   const w = document.querySelector('.welcome');
   if (!w) return;
-  const form = w.querySelector('.welcome-form'), pick = w.querySelector('.welcome-pick'),
-        confirm = w.querySelector('.welcome-confirm'), miss = w.querySelector('.welcome-miss');
-  const show = el => { for (const x of [form, pick, confirm, miss]) x.hidden = x !== el; };
-  let index = null, chosen = null;
+  const form = w.querySelector('.welcome-form');
+  const input = form.querySelector('input');
+  const dropdown = w.querySelector('.welcome-dropdown');
+  const miss = w.querySelector('.welcome-miss');
+  const pick = w.querySelector('.welcome-pick');
+  const confirm = w.querySelector('.welcome-confirm');
+  if (pick) pick.hidden = true;
+  if (confirm) confirm.hidden = true;
+  let index = null;
+  let selected = null;
 
   const REL = new Set(['aunty','uncle','aunt','dada','atya','tai','mom','dad','mummy','papa','ji','mama']);
   const surnameOf = household => household.replace(/\s*\(.*\)\s*$/, '').trim();
@@ -319,20 +325,13 @@ function gate(onResolved) {
     if (!sur || sur.toLowerCase() === given.toLowerCase() || /&/.test(sur)) return given;
     return `${given} ${sur}`;
   };
-  const choose = h => {
-    chosen = h;
-    if (h.names.length < 2) return onResolved(h.code);
-    confirm.querySelector('.welcome-q').textContent = 'RSVP for your family?';
-    show(confirm);
+
+  const loadIndex = async () => {
+    index ??= await (await fetch('https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/index.json', { cache: 'no-store' })).json();
+    return index;
   };
 
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    index ??= await (await fetch('https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/index.json', { cache: 'no-store' })).json(); // shared CRM list
-    const hits = matchName(form.querySelector('input').value, index);
-    const households = [...new Set(hits.map(p => p.household))];
-    if (!hits.length) { show(miss); form.hidden = false; return; }
-    if (households.length === 1) return choose(households[0]);
+  const uniqueHits = hits => {
     const seen = new Set();
     const unique = [];
     for (const p of hits) {
@@ -340,21 +339,62 @@ function gate(onResolved) {
       seen.add(p.household.code);
       unique.push(p);
     }
-    const firsts = unique.map(p => p.name.trim().split(/\s+/)[0]);
-    const sharedFirst = firsts.length && firsts.every(f => f.toLowerCase() === firsts[0].toLowerCase()) ? firsts[0] : '';
-    pick.querySelector('.welcome-q').textContent = sharedFirst
-      ? `Which ${sharedFirst} are you?`
-      : `Are you ${unique.slice(0, -1).map(p => p.name).join(', ')} or ${unique.at(-1).name}?`;
-    pick.querySelector('.welcome-options').replaceChildren(...unique.map(p => {
-      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: fullName(p.name, p.household.household) });
-      b.addEventListener('click', () => choose(p.household));
+    return unique;
+  };
+
+  const renderDropdown = unique => {
+    dropdown.replaceChildren(...unique.map(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'option');
+      b.textContent = fullName(p.name, p.household.household);
+      b.dataset.code = p.household.code;
+      if (selected && selected.code === p.household.code) b.classList.add('is-selected');
+      b.addEventListener('click', () => {
+        selected = p.household;
+        for (const el of dropdown.querySelectorAll('button')) el.classList.toggle('is-selected', el === b);
+      });
       return b;
     }));
-    show(pick);
+    dropdown.hidden = unique.length === 0;
+  };
+
+  const refresh = async () => {
+    const q = input.value.trim();
+    miss.hidden = true;
+    if (!q) {
+      selected = null;
+      dropdown.hidden = true;
+      dropdown.replaceChildren();
+      return;
+    }
+    const data = await loadIndex();
+    const unique = uniqueHits(matchName(q, data));
+    if (selected && !unique.some(p => p.household.code === selected.code)) selected = null;
+    if (!unique.length) {
+      dropdown.hidden = true;
+      dropdown.replaceChildren();
+      return;
+    }
+    renderDropdown(unique);
+  };
+
+  input.addEventListener('input', () => { refresh(); });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    await refresh();
+    if (selected) return onResolved(selected.code);
+    const q = input.value.trim();
+    const data = await loadIndex();
+    const unique = q ? uniqueHits(matchName(q, data)) : [];
+    if (!unique.length) {
+      miss.hidden = false;
+      dropdown.hidden = true;
+      return;
+    }
+    renderDropdown(unique);
   });
-  w.querySelector('.welcome-yes').addEventListener('click', () => onResolved(chosen.code));
-  for (const el of [w.querySelector('.welcome-no'), w.querySelector('.welcome-back a')]) el.addEventListener('click', e => { e.preventDefault(); show(form); form.querySelector('input').focus(); });
-  form.querySelector('input').addEventListener('input', () => { miss.hidden = true; });
 }
 
 (async () => {

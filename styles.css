@@ -1842,3 +1842,48 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
 
 /* Travel: Welcome Dinner light blue */
 #travel.band-tan { background: #9ab0b2; }
+
+/* Welcome lookup: type a name, pick a match from the dropdown, then use the arrow */
+.welcome-lookup {
+  position: relative;
+  width: min(22rem, 78vw);
+  margin-top: clamp(2.2rem, 5vh, 3.4rem);
+}
+.welcome-lookup .welcome-form {
+  margin-top: 0;
+  width: 100%;
+}
+.welcome-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + .35rem);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  max-height: min(16rem, 42vh);
+  overflow: auto;
+  background: rgb(20 18 14 / .72);
+  border: 1px solid rgb(236 230 214 / .7);
+}
+.welcome-dropdown[hidden] { display: none; }
+.welcome-dropdown button {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: .75rem 1.1rem;
+  border: 0;
+  border-bottom: 1px solid rgb(236 230 214 / .18);
+  background: transparent;
+  color: #ece6d6;
+  font: 400 1rem/1.2 var(--serif);
+  text-align: left;
+  cursor: pointer;
+}
+.welcome-dropdown button:last-child { border-bottom: 0; }
+.welcome-dropdown button:hover,
+.welcome-dropdown button:focus-visible,
+.welcome-dropdown button.is-selected {
+  background: rgb(236 230 214 / .16);
+  outline: none;
+}

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=70">
+  <link rel="stylesheet" href="styles.css?v=71">
   <link rel="stylesheet" href="home-photo-mockup.css?v=4">
   <!-- decide before first paint: the Welcome gate shows on every load -->
   <script>document.documentElement.classList.add("gate");</script>
@@ -24,11 +24,14 @@
   <div class="welcome-card">
     <h1 class="welcome-title"><span class="line">Avanti</span> <span class="line"><span class="amp">&amp;</span> Shubh</span></h1>
 
-    <form class="welcome-form">
-      <label class="sr-only" for="welcome-name">Your name</label>
-      <input id="welcome-name" type="text" autocomplete="name" placeholder="Enter your name" required>
-      <button type="submit" aria-label="Continue"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
-    </form>
+    <div class="welcome-lookup">
+      <form class="welcome-form">
+        <label class="sr-only" for="welcome-name">Your name</label>
+        <input id="welcome-name" type="text" autocomplete="off" placeholder="Enter your name" required>
+        <button type="submit" aria-label="Continue"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+      </form>
+      <div class="welcome-dropdown" hidden role="listbox" aria-label="Matching guests"></div>
+    </div>
 
     <div class="welcome-pick" hidden>
       <p class="welcome-q"></p>
@@ -754,6 +757,6 @@
 
 </main>
 
-<script src="site.js?v=14"></script>
+<script src="site.js?v=15"></script>
 </body>
 </html>
