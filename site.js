@@ -359,7 +359,8 @@ function gate(onResolved) {
       if (selected && selected.code === p.household.code) b.classList.add('is-selected');
       b.addEventListener('click', () => {
         selected = p.household;
-        for (const el of dropdown.querySelectorAll('button')) el.classList.toggle('is-selected', el === b);
+        input.value = fullName(p.name, p.household.household);
+        dropdown.hidden = true;
         syncArrow();
       });
       return b;
