@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=74">
+  <link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body>
 
@@ -64,14 +64,18 @@
 
     <div id="rsvp-person-forms"></div>
 
-    <div class="field">
-      <label for="rsvp-email">Email</label>
-      <input id="rsvp-email" name="entry.1804651252" type="email" autocomplete="email" required>
-    </div>
-
     <div class="rsvp-reminders">
       <p>Please <a href="flights.html">send your flights</a> once you book.</p>
+    </div>
+
+    <div class="rsvp-photo">
+      <p class="eyebrow">Photo</p>
       <p>If you’d like, share a favorite photo with one or both of us, from now or from when we were kids.</p>
+      <label class="rsvp-photo-drop">
+        <input id="rsvp-photo" type="file" accept="image/*">
+        <span class="rsvp-photo-action">Add a photo</span>
+        <span class="rsvp-photo-name" hidden></span>
+      </label>
     </div>
 
     <p class="form-error" hidden>Please fill in the highlighted fields.</p>
@@ -86,6 +90,6 @@
   </div>
 </main>
 
-<script src="site.js?v=18"></script>
+<script src="site.js?v=19"></script>
 </body>
 </html>

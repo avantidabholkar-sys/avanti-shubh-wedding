@@ -1950,3 +1950,332 @@ body.home #rsvp-cta {
   margin: 0 0 .7rem;
 }
 .rsvp-reminders a { text-decoration: underline; text-underline-offset: .15em; }
+
+/* RSVP preview: quieter person cards, names in the display serif, events on one line */
+.rsvp-person {
+  border: 0;
+  border-radius: 0;
+  padding: 1.8rem 0 0.2rem;
+  margin: 0 0 1.2rem;
+  border-top: 1px solid var(--hairline);
+}
+.rsvp-person-name {
+  margin: 0 0 1.4rem;
+  font: 400 clamp(2.4rem, 6vw, 3.2rem)/1 var(--display);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  color: var(--heading);
+}
+.rsvp-person > .eyebrow {
+  text-align: center;
+  margin: 0 0 1.3rem;
+}
+.rsvp-person [data-event] {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem 1rem;
+  margin: 0 0 1rem;
+}
+.rsvp-person [data-event] legend {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.rsvp-person [data-meal] {
+  text-align: center;
+}
+.rsvp-person [data-meal] .pills,
+#rsvp-who .pills {
+  justify-content: center;
+}
+#rsvp-who {
+  text-align: center;
+}
+.rsvp-person .field > label {
+  text-align: center;
+}
+.rsvp-reminders {
+  text-align: center;
+}
+.rsvp-form > .field:has(#rsvp-email) {
+  text-align: left;
+}
+.rsvp-event-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .8rem;
+  margin: 0 0 1.15rem;
+}
+.rsvp-event-label {
+  margin: 0;
+  font: 400 1.35rem/1.2 var(--display);
+  color: var(--ink);
+}
+@media (max-width: 520px) {
+  .rsvp-person [data-event] {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .rsvp-person .rsvp-event-label,
+  .rsvp-person [data-event] .pills {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.rsvp-form > .field:has(#rsvp-email) label { text-align: center; display: block; }
+.rsvp-form > button[type="submit"] { display: block; margin-left: auto; margin-right: auto; }
+
+/* Beige card per person on the RSVP form */
+.rsvp-person {
+  background: #faf3e9;
+  border: 1px solid rgb(121 115 77 / .22);
+  border-radius: 16px;
+  padding: 1.8rem 1.4rem 1.5rem;
+  margin: 0 0 1.4rem;
+  border-top: 1px solid rgb(121 115 77 / .22);
+}
+.rsvp-person [data-diet] { text-align: center; }
+.rsvp-person [data-diet] .pills { justify-content: center; }
+
+/* RSVP form: left aligned, date in the hero's small all-caps style, event name below it */
+.rsvp-form,
+.rsvp-form .field,
+#rsvp-who,
+.rsvp-person,
+.rsvp-person-name,
+.rsvp-person > .eyebrow,
+.rsvp-person [data-event],
+.rsvp-person [data-diet],
+.rsvp-person [data-meal],
+.rsvp-reminders,
+.rsvp-form > .field:has(#rsvp-email),
+.rsvp-form > .field:has(#rsvp-email) label {
+  text-align: left;
+}
+.rsvp-person-name { text-align: left; }
+#rsvp-who .pills,
+.rsvp-person [data-diet] .pills,
+.rsvp-person [data-meal] .pills,
+.rsvp-person [data-event] .pills {
+  justify-content: flex-start;
+}
+.rsvp-person [data-event] {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.rsvp-event-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .35rem;
+}
+.rsvp-event-date {
+  font: 400 .8rem/1 var(--serif);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rsvp-event-name {
+  font: 400 1.35rem/1.2 var(--display);
+  color: var(--ink);
+}
+.rsvp-form > button[type="submit"] {
+  margin-left: 0;
+  margin-right: auto;
+}
+@media (max-width: 520px) {
+  .rsvp-person [data-event] {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .rsvp-person .rsvp-event-label,
+  .rsvp-person [data-event] .pills {
+    justify-content: flex-start;
+  }
+}
+
+/* Event RSVP: check and x in circles, in place of Attending / Not attending */
+.rsvp-person [data-event] .pills .rsvp-icon {
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--olive);
+  background: transparent;
+}
+.rsvp-person [data-event] .pills .rsvp-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+.rsvp-person [data-event] .pills label:has(input:checked) .rsvp-icon {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: #ece6d6;
+}
+
+/* RSVP card: two sections with horizontal rules; check and x beside the event name, on the right */
+.rsvp-person .rsvp-card-section + .rsvp-card-section {
+  border-top: 1px solid rgb(121 115 77 / .35);
+  margin-top: 1.3rem;
+  padding-top: 1.3rem;
+}
+.rsvp-person > .rsvp-person-name {
+  margin-bottom: 1.1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgb(121 115 77 / .35);
+}
+.rsvp-person .rsvp-card-section > .eyebrow {
+  margin: 0 0 1rem;
+  text-align: left;
+}
+.rsvp-person [data-event] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .3rem;
+  margin: 0 0 1.15rem;
+}
+.rsvp-person [data-event]:last-child {
+  margin-bottom: 0;
+}
+.rsvp-event-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  width: 100%;
+}
+.rsvp-person .rsvp-event-name {
+  text-align: left;
+}
+.rsvp-person [data-event] .pills {
+  margin-left: auto;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+}
+.rsvp-person [data-diet],
+.rsvp-person [data-meal] {
+  text-align: left;
+  margin-bottom: 1.2rem;
+}
+.rsvp-person [data-meal] {
+  margin-bottom: 0;
+}
+@media (max-width: 520px) {
+  .rsvp-person [data-event] {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+  .rsvp-person [data-event] .pills {
+    width: auto;
+    justify-content: flex-end;
+  }
+}
+
+/* RSVP preview: fewer font sizes, more space in Food preferences, clearer selected pills, photo upload */
+.rsvp-form #rsvp-who legend,
+.rsvp-person .rsvp-event-name,
+.rsvp-person [data-diet] legend,
+.rsvp-person [data-meal] legend {
+  font: 400 1.5rem/1.15 var(--display);
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.rsvp-person .rsvp-card-section > .eyebrow,
+.rsvp-person .rsvp-event-date,
+.rsvp-photo > .eyebrow {
+  font: 400 .8rem/1 var(--serif);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pills span,
+.rsvp-reminders,
+.rsvp-reminders p,
+.rsvp-photo > p:not(.eyebrow) {
+  font-size: 1.125rem;
+  font-family: var(--serif);
+}
+.rsvp-person [data-diet] {
+  margin-top: 2.1rem;
+  margin-bottom: 2.8rem;
+}
+.rsvp-person .rsvp-card-section + .rsvp-card-section > .eyebrow {
+  margin-bottom: 0;
+}
+
+/* Match the gap under Food preferences beneath the Event RSVP label */
+.rsvp-person > .rsvp-card-section:first-of-type > .eyebrow {
+  margin-bottom: 2.1rem;
+}
+.rsvp-form .pills label:has(input:checked) span,
+.rsvp-form .pills label:has(input:checked) .rsvp-icon {
+  background-color: #3f4228 !important;
+  border-color: #3f4228 !important;
+  color: #ffffff !important;
+  font-weight: 500;
+}
+.rsvp-person [data-event] .pills label:has(input:checked) .rsvp-icon svg {
+  stroke: #ffffff;
+}
+.rsvp-person [data-event] .pills .rsvp-icon svg {
+  stroke-width: 2.1;
+}
+
+.rsvp-photo {
+  text-align: left;
+  margin: 0 0 1.8rem;
+}
+.rsvp-photo > .eyebrow {
+  margin: 0 0 .8rem;
+}
+.rsvp-photo > p:not(.eyebrow) {
+  margin: 0 0 1rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.rsvp-photo-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .35rem;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 7.5rem;
+  padding: 1.3rem 1.2rem;
+  border: 1px dashed rgb(121 115 77 / .55);
+  border-radius: 16px;
+  background: #faf3e9;
+  cursor: pointer;
+}
+.rsvp-photo-drop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.rsvp-photo-action {
+  font: 400 1.5rem/1.15 var(--display);
+  color: var(--ink);
+}
+.rsvp-photo-name {
+  font: 400 1.125rem/1.3 var(--serif);
+  color: var(--muted);
+}
+.rsvp-photo-drop:has(input:focus-visible) {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}

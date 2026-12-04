@@ -130,25 +130,28 @@ if (nav) {
 
 
 const RSVP_EVENTS = [
-  { key: 'welcome', label: 'Friday, April 2: Welcome Dinner' },
-  { key: 'baraat', label: 'Saturday, April 3: Baraat' },
-  { key: 'ceremony', label: 'Saturday, April 3: Ceremony' },
-  { key: 'reception', label: 'Saturday, April 3: Reception' },
+  { key: 'welcome', date: 'Fri, Apr 2', name: 'Welcome Dinner' },
+  { key: 'ceremony', date: 'Sat, Apr 3', name: 'Baraat & Ceremony' },
+  { key: 'reception', date: 'Sat, Apr 3', name: 'Reception' },
 ];
-const RSVP_MEALS = ['Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain'];
+const RSVP_DIETS = ['Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain', 'Gluten free', 'Dairy free'];
+const RSVP_MEALS = ['Chicken', 'Fish', 'Steak', 'Indian'];
 
 function personSlug(name, i) {
   return `${i}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'guest'}`;
 }
 
 function eventPills(slug, ev) {
-  return `<fieldset class="field" data-event="${ev.key}">
-      <legend>${ev.label}</legend>
+  return `<div class="field rsvp-event-row" data-event="${ev.key}" role="radiogroup" aria-label="${ev.date}: ${ev.name}">
+      <span class="rsvp-event-date">${ev.date}</span>
+      <div class="rsvp-event-main">
+      <span class="rsvp-event-name">${ev.name}</span>
       <div class="pills">
-        <label><input type="radio" name="rsvp-${ev.key}-${slug}" value="Attending" required><span>Attending</span></label>
-        <label><input type="radio" name="rsvp-${ev.key}-${slug}" value="Not attending"><span>Not attending</span></label>
+        <label class="rsvp-choice"><input type="radio" name="rsvp-${ev.key}-${slug}" value="Attending" required aria-label="Attending"><span class="rsvp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg></span></label>
+        <label class="rsvp-choice"><input type="radio" name="rsvp-${ev.key}-${slug}" value="Not attending" aria-label="Not attending"><span class="rsvp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span></label>
       </div>
-    </fieldset>`;
+      </div>
+    </div>`;
 }
 
 function mealPills(slug) {
@@ -166,14 +169,21 @@ function buildPersonForm(name, i) {
   section.className = 'rsvp-person';
   section.dataset.person = name;
   section.dataset.slug = slug;
-  section.innerHTML = `<h2 class="rsvp-person-name"></h2>
-    <p class="eyebrow">Event RSVP</p>
-    ${RSVP_EVENTS.map(ev => eventPills(slug, ev)).join('')}
-    <div class="field">
-      <label for="rsvp-diet-${slug}">Dietary restrictions</label>
-      <textarea id="rsvp-diet-${slug}" rows="3" placeholder="Allergies or dietary restrictions"></textarea>
+  section.innerHTML = `<p class="rsvp-person-name"></p>
+    <div class="rsvp-card-section">
+      <p class="eyebrow">Event RSVP</p>
+      ${RSVP_EVENTS.map(ev => eventPills(slug, ev)).join('')}
     </div>
-    ${mealPills(slug)}`;
+    <div class="rsvp-card-section">
+      <p class="eyebrow">Food preferences</p>
+      <fieldset class="field" data-diet>
+        <legend>Dietary restrictions</legend>
+        <div class="pills">
+          ${RSVP_DIETS.map(d => `<label><input type="checkbox" name="rsvp-diet-${slug}" value="${d}"><span>${d}</span></label>`).join('')}
+        </div>
+      </fieldset>
+      ${mealPills(slug)}
+    </div>`;
   section.querySelector('.rsvp-person-name').textContent = name;
   const invited = window.__rsvpInvited;
   if (invited) {
@@ -233,12 +243,12 @@ function mapPersonRsvp(rsvp) {
     const val = (key) => person.querySelector(`[name="rsvp-${key}-${slug}"]:checked`)?.value || '';
     const events = RSVP_EVENTS
       .filter(ev => !person.querySelector(`[data-event="${ev.key}"]`)?.hidden)
-      .map(ev => `${ev.label.replace(/^.*: /, '')}: ${val(ev.key)}`);
+      .map(ev => `${ev.name}: ${val(ev.key)}`);
     if (val('welcome') === 'Attending') welcome = true;
     if (val('baraat') === 'Attending') baraat = true;
     if (val('ceremony') === 'Attending') ceremony = true;
     if (val('reception') === 'Attending') reception = true;
-    const diet = (person.querySelector('textarea')?.value || '').trim();
+    const diet = [...person.querySelectorAll(`[name="rsvp-diet-${slug}"]:checked`)].map(el => el.value).join(', ');
     const meal = person.querySelector(`[name="rsvp-meal-${slug}"]:checked`)?.value || '';
     blocks.push([
       person.dataset.person,
@@ -706,3 +716,19 @@ function initCarousels() {
 }
 
 initCarousels();
+
+const photoInput = document.getElementById('rsvp-photo');
+if (photoInput) {
+  photoInput.addEventListener('change', () => {
+    const name = photoInput.closest('.rsvp-photo-drop')?.querySelector('.rsvp-photo-name');
+    const file = photoInput.files && photoInput.files[0];
+    if (!name) return;
+    if (file) {
+      name.hidden = false;
+      name.textContent = file.name;
+    } else {
+      name.hidden = true;
+      name.textContent = '';
+    }
+  });
+}
