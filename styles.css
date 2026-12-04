@@ -673,6 +673,27 @@ h3 {
 
 .event-icon svg { width: 100%; height: auto; display: block; }
 
+/* Painted illustrations inside the dotted medallions, black and white, sized to fit inside the ring. */
+.event-medallion .ill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: grayscale(1);
+}
+
+.event-medallion .ill-palm { height: 73%; width: auto; }
+.event-medallion .ill-ceiba { width: 78%; height: auto; }
+.event-medallion .ill-coupe { height: 74%; width: auto; }
+.event-medallion .ill-peacock { width: 62%; height: auto; }
+
+
 /* olive RSVP band at the bottom of the homepage */
 .rsvp-band {
   background: #443f1d; /* deeper olive from Avanti's swatch */
@@ -1582,4 +1603,45 @@ dialog.note form { margin: 0; }
   #story .story-caption { white-space: nowrap; }
   #story .story-caption span { display: inline; }
   #story .story-caption span + span::before { content: " "; }
+}
+
+/* Mobile events: one full-height colored panel, cream art half removed,
+   dotted circle + painted illustration as a small motif above the text. */
+@media (max-width: 900px) {
+  .event-panel,
+  .event-panel-flip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.35rem;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .event-panel.ev-welcome { background: #9ab0b2; }
+  .event-panel.ev-ceremony { background: #615f2d; }
+  .event-panel.ev-reception { background: #be8044; }
+  .event-panel.ev-after { background: #443f1d; }
+
+  .event-art {
+    order: 0;
+    width: auto;
+    min-height: 0;
+    flex: 0 0 auto;
+    padding: 0;
+    background: transparent;
+  }
+  .event-copy {
+    order: 1;
+    width: 100%;
+    min-height: 0;
+    flex: 0 0 auto;
+    padding: 0 1.5rem;
+    background: transparent;
+  }
+  .event-medallion {
+    width: 8.75rem;
+    height: 8.75rem;
+    aspect-ratio: 1;
+  }
 }
