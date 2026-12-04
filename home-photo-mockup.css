@@ -218,3 +218,71 @@
   .mock-hero-meta { bottom: 1.75rem; }
   .mock-place { letter-spacing: .22em; font-size: .8rem; }
 }
+
+
+/* Preview: restore the hamburger and full-screen overlay on the photo homepage.
+   The mockup mobile rules hid the toggle and showed a wrapped row of links. */
+@media (max-width: 760px) {
+  .photo-hero-home .nav-toggle {
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    margin-left: -9px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .photo-hero-home .nav.nav-on-dark .nav-toggle,
+  .photo-hero-home .nav.nav-over-hero .nav-toggle { color: #ece6d6; }
+
+  .photo-hero-home .nav {
+    justify-content: flex-start;
+    min-height: 56px;
+    padding: 0 1.25rem;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0 2.75rem;
+  }
+
+  .photo-hero-home .nav-links {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    order: initial;
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    background: var(--overlay-bg, var(--nav-bg, var(--paper)));
+  }
+  .photo-hero-home .nav.open .nav-links { display: flex; }
+
+  .photo-hero-home .nav a {
+    padding: 0;
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+  .photo-hero-home .nav a::after {
+    display: block;
+    bottom: -.5rem;
+  }
+
+  .photo-hero-home .nav .nav-rsvp {
+    position: relative;
+    z-index: 2;
+    order: initial;
+    margin: 0 0 0 auto;
+    padding: 0;
+    width: 87px;
+    height: 38px;
+    font: 400 1.25rem/1 var(--display);
+  }
+}

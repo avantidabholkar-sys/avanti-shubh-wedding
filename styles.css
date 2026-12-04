@@ -373,7 +373,7 @@ h3 {
     align-items: center;
     justify-content: center;
     gap: 2rem;
-    background: var(--paper);
+    background: var(--overlay-bg, var(--nav-bg, var(--paper)));
   }
 
   .nav.open .nav-links { display: flex; }
@@ -1775,3 +1775,22 @@ dialog.note form { margin: 0; }
   .welcome-meta { bottom: 1.75rem; }
   .welcome-place { letter-spacing: .22em; font-size: .8rem; padding-left: .22em; }
 }
+
+
+/* FAQ is last in .nav-links so it appears in the mobile overlay.
+   On desktop, display:contents lets it sit next to the RSVP pill on the right. */
+.nav .nav-faq { margin-left: auto; }
+@media (min-width: 761px) {
+  /* flex gap is 2.75rem; pull RSVP back so it sits close to FAQ, as with Your note */
+  .nav:has(.nav-faq) .nav-rsvp { margin-left: calc(1.5rem - 2.75rem); }
+}
+@media (max-width: 760px) {
+  .nav .nav-faq { margin-left: 0; }
+}
+
+/* FAQ sub-page: keep the accordion, drop the homepage full-screen band layout */
+body:not(.home) #faq {
+  min-height: 0;
+  display: block;
+}
+body:not(.home) #faq details:first-child summary { margin-top: 0; }

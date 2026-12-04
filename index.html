@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=64">
-  <link rel="stylesheet" href="home-photo-mockup.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="home-photo-mockup.css?v=3">
   <!-- decide before first paint whether the Welcome gate shows (no ?g= link and nothing remembered) -->
   <script>if (!/[?&]g=\w/.test(location.search) && !localStorage.getItem("g")) document.documentElement.classList.add("gate");</script>
 </head>
@@ -59,12 +59,12 @@
     <svg class="ico-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l18 18M19 1L1 19"/></svg>
   </button>
   <div class="nav-links" id="menu">
-  <a href="#story">Our Story</a>
   <a href="#events">Schedule</a>
+  <a href="#story">Our Story</a>
   <a href="#travel">Travel</a>
   <a href="#stay">Stay</a>
-  <a href="#faq">FAQ</a>
   <a href="#registry">Registry</a>
+  <a class="nav-faq" href="faq.html">FAQ</a>
   </div>
   <a class="nav-rsvp" href="rsvp.html">RSVP</a>
 </nav>
@@ -733,31 +733,6 @@
     </div>
   </section>
 
-  <section id="faq" class="band band-tan">
-    <h2>FAQ</h2>
-    <div class="col">
-      <details>
-        <summary>What about food and dietary needs?</summary>
-        <p>Please share a food preference (vegetarian, non-vegetarian, vegan, or Jain) and any allergies or notes when you RSVP.</p>
-      </details>
-
-      <details>
-        <summary>When should I RSVP?</summary>
-        <p>Kindly reply by [[February 1, 2027]]. One reply per household is perfect.</p>
-      </details>
-
-      <details>
-        <summary>Are children welcome?</summary>
-        <p>[[Whether children are invited]].</p>
-      </details>
-
-      <details>
-        <summary>Is there a registry?</summary>
-        <p>Your presence means the world to us and is all we ask for. If you’d still like to contribute, please use the registry link on this page. [[REGISTRY_URL]].</p>
-      </details>
-    </div>
-  </section>
-
 
   <section id="registry" class="band band-terracotta registry">
     <div class="wide">
@@ -779,6 +754,6 @@
 
 </main>
 
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 </body>
 </html>

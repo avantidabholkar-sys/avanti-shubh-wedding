@@ -44,6 +44,7 @@ if (nav) {
   // keeps its own fill, so use the section behind it. Misses background-image / shadow-only fills.
   let navSample = '';
   const paintNav = () => {
+    if (nav.classList.contains('open')) return;
     const homeHero = document.querySelector('.photo-hero-home .mock-hero');
     if (homeHero) {
       const over = homeHero.getBoundingClientRect().bottom > nav.getBoundingClientRect().bottom + 1;
@@ -84,11 +85,24 @@ if (nav) {
   // Phone menu: hamburger opens a full-screen list; any link, Escape or the X closes it.
   const toggle = nav.querySelector('.nav-toggle');
   const setMenu = open => {
+    if (open) {
+      // Sample the panel behind the bar first, then freeze that color on the overlay.
+      paintNav();
+      const bg = getComputedStyle(nav).getPropertyValue('--nav-bg').trim();
+      const dark = nav.classList.contains('nav-on-dark') || nav.classList.contains('nav-over-hero');
+      const bar = getComputedStyle(nav).backgroundColor;
+      const solid = bar && !/^rgba?\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(bar) && bar !== 'transparent';
+      // Hero/photo bars have no solid --nav-bg; use the hero shade ink so the overlay stays opaque and readable.
+      nav.style.setProperty('--overlay-bg', bg || (solid ? bar : (dark ? '#14120e' : '')) || getComputedStyle(document.body).backgroundColor);
+    }
     nav.classList.toggle('open', open);
     if (open) nav.classList.remove('nav-hidden');
     toggle.setAttribute('aria-expanded', open);
     document.body.style.overflow = open ? 'hidden' : '';
-    paintNav();
+    if (!open) {
+      nav.style.removeProperty('--overlay-bg');
+      paintNav();
+    }
   };
   toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
