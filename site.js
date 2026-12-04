@@ -302,7 +302,7 @@ function gate(onResolved) {
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    index ??= await (await fetch('guests/index.json', { cache: 'no-cache' })).json(); // list changes as the sheet is rebuilt
+    index ??= await (await fetch('https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/index.json', { cache: 'no-store' })).json(); // shared CRM list
     const hits = matchName(form.querySelector('input').value, index);
     const households = [...new Set(hits.map(p => p.household))];
     if (!hits.length) { show(miss); form.hidden = false; return; }
@@ -326,7 +326,7 @@ function gate(onResolved) {
   const code = params.get('g') || localStorage.getItem('g');
 
   async function load(c) {
-    const res = await fetch(`guests/${encodeURIComponent(c)}.json`, { cache: 'no-cache' });
+    const res = await fetch(`https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/${encodeURIComponent(c)}.json`, { cache: 'no-store' });
     if (!res.ok) throw 0;
     localStorage.setItem('g', c);
     history.replaceState(null, '', `${location.pathname}?g=${c}${location.hash}`);
