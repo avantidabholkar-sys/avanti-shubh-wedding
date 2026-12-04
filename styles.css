@@ -1665,8 +1665,7 @@ dialog.note form { margin: 0; }
 }
 .welcome-shade {
   background:
-    linear-gradient(to bottom, rgb(20 18 14 / .55) 0%, rgb(20 18 14 / .2) 22%, transparent 38%, transparent 72%, rgb(20 18 14 / .55) 100%),
-    radial-gradient(ellipse 70% 45% at 50% 48%, rgb(20 18 14 / .48), rgb(20 18 14 / .18) 55%, transparent 75%);
+    linear-gradient(to bottom, rgb(20 18 14 / .4) 0%, rgb(20 18 14 / .12) 22%, transparent 38%, transparent 72%, rgb(20 18 14 / .5) 100%);
 }
 .welcome-frame {
   background:
@@ -1692,7 +1691,7 @@ dialog.note form { margin: 0; }
   font: 400 clamp(3rem, 7.8vw, 7rem)/.95 var(--display);
   letter-spacing: -.025em;
   text-transform: uppercase;
-  text-shadow: 0 1px 2px rgb(0 0 0 / .45), 0 2px 28px rgb(0 0 0 / .55);
+  text-shadow: 0 1px 6px rgb(0 0 0 / .18);
 }
 .welcome .welcome-title .amp {
   font: 400 .625em/1 var(--script);
@@ -1830,3 +1829,6 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
   color: #000;
   border-color: #f2dfc1;
 }
+
+/* Travel: Welcome Dinner light blue */
+#travel.band-tan { background: #9ab0b2; }

@@ -340,7 +340,11 @@ function gate(onResolved) {
       seen.add(p.household.code);
       unique.push(p);
     }
-    pick.querySelector('.welcome-q').textContent = `Are you ${unique.slice(0, -1).map(p => p.name).join(', ')} or ${unique.at(-1).name}?`;
+    const firsts = unique.map(p => p.name.trim().split(/\s+/)[0]);
+    const sharedFirst = firsts.length && firsts.every(f => f.toLowerCase() === firsts[0].toLowerCase()) ? firsts[0] : '';
+    pick.querySelector('.welcome-q').textContent = sharedFirst
+      ? `Which ${sharedFirst} are you?`
+      : `Are you ${unique.slice(0, -1).map(p => p.name).join(', ')} or ${unique.at(-1).name}?`;
     pick.querySelector('.welcome-options').replaceChildren(...unique.map(p => {
       const b = Object.assign(document.createElement('button'), { type: 'button', textContent: fullName(p.name, p.household.household) });
       b.addEventListener('click', () => choose(p.household));
