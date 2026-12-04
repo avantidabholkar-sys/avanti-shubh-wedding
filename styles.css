@@ -1810,3 +1810,23 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
     padding-left: .22em;
   }
 }
+
+/* Welcome pick: one full-width name button per row */
+.welcome-options {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: min(22rem, 82vw);
+  margin-inline: auto;
+}
+.welcome-options button {
+  width: 100%;
+  text-align: center;
+}
+
+/* Welcome confirm: filled beige primary button */
+.welcome .welcome-yes.btn-dark {
+  background: #f2dfc1;
+  color: #000;
+  border-color: #f2dfc1;
+}

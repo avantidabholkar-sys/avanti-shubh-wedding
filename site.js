@@ -305,12 +305,31 @@ function gate(onResolved) {
   const show = el => { for (const x of [form, pick, confirm, miss]) x.hidden = x !== el; };
   let index = null, chosen = null;
 
+  const REL = new Set(['aunty','uncle','aunt','dada','atya','tai','mom','dad','mummy','papa','ji','mama']);
+  const surnameOf = household => household.replace(/\s*\(.*\)\s*$/, '').trim();
+  const fullName = (personName, household) => {
+    const parts = personName.trim().split(/\s+/);
+    const given = parts[0];
+    const rest = parts.slice(1).filter(p => {
+      const t = p.toLowerCase().replace(/\./g, '');
+      return t.length > 1 && !REL.has(t);
+    });
+    if (rest.length) return [given, ...rest].join(' ');
+    const sur = surnameOf(household);
+    if (!sur || sur.toLowerCase() === given.toLowerCase() || /&/.test(sur)) return given;
+    return `${given} ${sur}`;
+  };
+  const householdLabel = household => {
+    const base = surnameOf(household);
+    if (!base || /&/.test(base) || /^kids\b/i.test(base)) return base || household;
+    if (/s$/i.test(base)) return base;
+    return `${base}s`;
+  };
+
   const choose = h => {
     chosen = h;
     if (h.names.length < 2) return onResolved(h.code);
-    const n = h.names.map(first);
-    confirm.querySelector('.welcome-q').textContent =
-      `${n.slice(0, -1).join(', ')} & ${n.at(-1)}, is that you?`;
+    confirm.querySelector('.welcome-q').textContent = `${householdLabel(h.household)}, is that you?`;
     show(confirm);
   };
 
@@ -321,9 +340,16 @@ function gate(onResolved) {
     const households = [...new Set(hits.map(p => p.household))];
     if (!hits.length) { show(miss); form.hidden = false; return; }
     if (households.length === 1) return choose(households[0]);
-    pick.querySelector('.welcome-q').textContent = `Are you ${hits.slice(0, -1).map(p => p.name).join(', ')} or ${hits.at(-1).name}?`;
-    pick.querySelector('.welcome-options').replaceChildren(...hits.map(p => {
-      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: p.name });
+    const seen = new Set();
+    const unique = [];
+    for (const p of hits) {
+      if (seen.has(p.household.code)) continue;
+      seen.add(p.household.code);
+      unique.push(p);
+    }
+    pick.querySelector('.welcome-q').textContent = `Are you ${unique.slice(0, -1).map(p => p.name).join(', ')} or ${unique.at(-1).name}?`;
+    pick.querySelector('.welcome-options').replaceChildren(...unique.map(p => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: fullName(p.name, p.household.household) });
       b.addEventListener('click', () => choose(p.household));
       return b;
     }));
