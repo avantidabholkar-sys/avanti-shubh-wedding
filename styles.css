@@ -1507,95 +1507,105 @@ dialog.note form { margin: 0; }
   #travel h2 { margin-bottom: 2rem; }
 }
 
-/* Our Story: invite-v46 collage, one 1440×900 landscape panel scaled to the section */
+/* Our Story: "Best year of our lives" timeline, seven equal photos on one thin line (vertical under 900px) */
 #story.story {
   position: relative;
-  padding: 0;
-  height: 100vh;
-  height: 100svh;
-  min-height: 0;
-  overflow: hidden;
-  background: #262418 url("images/story/bg-pattern.webp") center / cover;
-  display: block;
-}
-#story .story-scale {
-  position: absolute;
-  inset: 0;
-  container-type: size;
-}
-#story .story-stage {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1440px;
-  height: 900px;
-  overflow: hidden;
-  background: #262418 url("images/story/bg-pattern.webp") center / cover;
-  transform: translate(-50%, -50%) scale(min(calc(100cqw / 1440px), calc(100cqh / 900px)));
-}
-#story .story-print {
-  position: absolute;
-  overflow: hidden;
-  box-shadow: 2px 4px 8px rgba(0,0,0,.28), 8px 14px 24px rgba(0,0,0,.32);
-  z-index: 4;
-  background: #1a1812;
-}
-#story .story-print img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#story .story-label {
-  position: absolute;
-  font-family: "Instrument Serif", serif;
-  font-weight: 400;
-  color: #f3ead8;
-  font-size: 18px;
-  line-height: 1.15;
-  letter-spacing: .02em;
-  text-align: center;
-  white-space: nowrap;
-  z-index: 6;
-}
-#story .story-date {
-  position: absolute;
-  font-family: "Barlow", sans-serif;
-  font-weight: 400;
-  color: #efe6d4;
-  font-size: 13px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-  transform: translateX(-50%);
-  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: visible;
+  padding: 5.5rem 3.5rem 5rem;
+  background: #f2dfc1;
+  color: #231a14;
 }
 #story .story-title {
-  position: absolute;
-  left: 58px;
-  top: 46px;
-  margin: 0;
-  color: #f3ead8;
-  font-family: "Instrument Serif", serif;
-  font-weight: 400;
+  position: static;
+  margin: 0 0 4.5rem;
+  text-align: center;
+  font: 400 clamp(1.85rem, 3.4vw, 2.85rem)/1.08 "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
   font-style: normal;
-  font-size: 68px;
-  line-height: .92;
-  letter-spacing: .04em;
-  text-align: left;
-  text-transform: none;
-  z-index: 6;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #2d1612;
 }
 #story .story-title::after { display: none; content: none; }
-#story .story-obj { position: absolute; z-index: 7; }
-#story .story-obj img { display: block; width: 100%; height: auto; }
-#story .story-timeline-svg {
+#story .story-track { position: relative; }
+#story .story-line {
   position: absolute;
-  inset: 0;
-  width: 1440px;
-  height: 900px;
-  z-index: 3;
-  pointer-events: none;
+  left: 0; right: 0;
+  top: 2.15rem;
+  height: 1px;
+  background: rgb(100 103 64 / .45);
 }
-#story .story-vline {
+#story .story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1.6rem;
+  position: relative;
+}
+#story .story-item { text-align: center; margin: 0; padding: 0; }
+#story .story-month {
+  display: block;
+  margin: 0 0 2.4rem;
+  font: 400 .78rem/1 "Barlow", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #2d1612;
+  position: relative;
+}
+#story .story-month::after {
+  content: "";
   position: absolute;
-  width: 1.5px;
-  background: #d9d0c0;
-  z-index: 2;
+  left: 50%;
+  top: 2.15rem;
+  width: .42rem;
+  height: .42rem;
+  border-radius: 50%;
+  background: #646740;
+  transform: translate(-50%, -50%);
+}
+#story .story-shot {
+  margin: 1.15rem 0 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #e7d3b0;
+}
+#story .story-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#story .story-prop img { object-position: center 72%; }
+#story .story-caption {
+  margin: 1.05rem 0 0;
+  font: 400 1.15rem/1.2 "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
+  letter-spacing: 0;
+  color: #2d1612;
+}
+#story .story-caption span { display: block; }
+
+@media (max-width: 900px) {
+  #story.story { padding: 5rem 1.4rem 4rem; justify-content: flex-start; min-height: 0; }
+  #story .story-title { margin-bottom: 2.8rem; text-align: center; }
+  #story .story-line {
+    left: .55rem; right: auto;
+    top: .4rem; bottom: 1rem;
+    width: 1px; height: auto;
+  }
+  #story .story-track { max-width: 26rem; margin: 0 auto; }
+  #story .story-list { grid-template-columns: 1fr; gap: 2.8rem; }
+  #story .story-item {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    column-gap: 1.1rem;
+    text-align: left;
+  }
+  #story .story-month { grid-column: 2; margin: 0 0 1rem; text-align: left; }
+  #story .story-month::after { left: -1.55rem; top: .32rem; }
+  #story .story-shot { grid-column: 2; margin: 0; max-width: 18rem; }
+  #story .story-caption { grid-column: 2; white-space: nowrap; }
+  #story .story-caption span { display: inline; }
+  #story .story-caption span + span::before { content: " "; }
 }
