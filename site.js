@@ -348,12 +348,27 @@ function gate(onResolved) {
     personalize(await res.json(), c);
   }
 
-  if (code) {
+  // Every load of a page with the welcome screen shows it, even if the guest is already known
+  // from a ?g= link or localStorage. A known code still personalizes the page underneath.
+  if (code && document.querySelector('.welcome')) {
+    try {
+      const res = await fetch(`https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/${encodeURIComponent(code)}.json`, { cache: 'no-store' });
+      if (!res.ok) throw 0;
+      localStorage.setItem('g', code);
+      personalize(await res.json(), code);
+    } catch { localStorage.removeItem('g'); }
+    document.documentElement.classList.add('gate');
+  } else if (code) {
     try { await load(code); return; }
-    catch { localStorage.removeItem('g'); if (document.querySelector('.welcome')) document.documentElement.classList.add('gate'); }
+    catch { localStorage.removeItem('g'); }
   }
   gate(c => load(c).catch(() => { document.querySelector('.welcome-miss').hidden = false; }));
 })();
+
+// Back/forward cache can restore the homepage after the guest already passed the welcome screen.
+window.addEventListener('pageshow', e => {
+  if (e.persisted && document.querySelector('.welcome')) document.documentElement.classList.add('gate');
+});
 
 function initCarousels() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
