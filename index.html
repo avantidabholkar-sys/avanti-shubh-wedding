@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="styles.css?v=64">
   <link rel="stylesheet" href="home-photo-mockup.css?v=2">
   <!-- decide before first paint whether the Welcome gate shows (no ?g= link and nothing remembered) -->
   <script>if (!/[?&]g=\w/.test(location.search) && !localStorage.getItem("g")) document.documentElement.classList.add("gate");</script>
@@ -18,12 +18,11 @@
 
 <!-- Welcome gate: shown until the guest is identified (or arrives on a ?g= link). Removed by site.js. -->
 <section class="welcome">
-  <picture class="welcome-art">
-    <source media="(max-width: 760px)" srcset="images/welcome-phone.jpg?v=22">
-    <img src="images/welcome.jpg?v=22" alt="">
-  </picture>
+  <div class="welcome-art" aria-hidden="true"></div>
+  <div class="welcome-shade" aria-hidden="true"></div>
+  <div class="welcome-frame" aria-hidden="true"></div>
   <div class="welcome-card">
-    <h1 class="welcome-title">Welcome</h1>
+    <h1 class="welcome-title"><span class="line">Avanti</span> <span class="line"><span class="amp">&amp;</span> Shubh</span></h1>
 
     <form class="welcome-form">
       <label class="sr-only" for="welcome-name">Your name</label>
@@ -46,6 +45,11 @@
     </div>
 
     <p class="welcome-miss" hidden>We couldn’t find that name. Try your full name as it appears on your invitation, or text us at [[PHONE]] and we’ll sort it out.</p>
+  </div>
+  <div class="welcome-meta">
+    <p class="welcome-date">April 2 – 3, 2027</p>
+    <span class="welcome-diamond" aria-hidden="true"></span>
+    <p class="welcome-place">Riviera Maya, Mexico</p>
   </div>
 </section>
 

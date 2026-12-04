@@ -1645,3 +1645,133 @@ dialog.note form { margin: 0; }
     aspect-ratio: 1;
   }
 }
+
+/* Welcome gate: Grok Bot boat-photo redesign, matching the homepage photo hero. */
+.welcome {
+  display: block;
+  background: #1a1814;
+  color: #ece6d6;
+}
+.welcome-art {
+  position: absolute;
+  inset: 0;
+  background: url("images/welcome-boat.jpg") center 32% / cover no-repeat;
+}
+.welcome-shade,
+.welcome-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.welcome-shade {
+  background:
+    linear-gradient(to bottom, rgb(20 18 14 / .55) 0%, rgb(20 18 14 / .2) 22%, transparent 38%, transparent 72%, rgb(20 18 14 / .55) 100%),
+    radial-gradient(ellipse 70% 45% at 50% 48%, rgb(20 18 14 / .48), rgb(20 18 14 / .18) 55%, transparent 75%);
+}
+.welcome-frame {
+  background:
+    linear-gradient(to right, rgb(12 10 8 / .32), transparent 16%, transparent 84%, rgb(12 10 8 / .32)),
+    radial-gradient(120% 80% at 50% 50%, transparent 52%, rgb(12 10 8 / .26) 100%);
+}
+.welcome-card {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: auto;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 1.5rem 8rem;
+  text-align: center;
+}
+.welcome .welcome-title {
+  margin: 0;
+  color: #ece6d6;
+  font: 400 clamp(3rem, 7.8vw, 7rem)/.95 var(--display);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .45), 0 2px 28px rgb(0 0 0 / .55);
+}
+.welcome .welcome-title .amp {
+  font: 400 .625em/1 var(--script);
+  text-transform: none;
+  color: #ece6d6;
+}
+.welcome-form {
+  margin-top: clamp(2.2rem, 5vh, 3.4rem);
+  width: min(22rem, 78vw);
+  background: rgb(20 18 14 / .28);
+  border: 1px solid rgb(236 230 214 / .7);
+  box-shadow: none;
+}
+.welcome-form input {
+  color: #ece6d6;
+  font: 400 1rem/1.2 var(--serif);
+}
+.welcome-form input::placeholder { color: rgb(236 230 214 / .78); }
+.welcome-form button { color: #ece6d6; }
+.welcome-form:focus-within { border-color: #ece6d6; }
+.welcome-q,
+.welcome-back,
+.welcome-miss { color: #ece6d6; }
+.welcome-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.75rem, 5vh, 3.5rem);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .7rem;
+  text-align: center;
+  pointer-events: none;
+}
+.welcome-date {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: #ece6d6;
+}
+.welcome-place {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: #ece6d6;
+  padding-left: .35em;
+}
+.welcome-diamond {
+  width: 7px;
+  height: 7px;
+  background: #646740;
+  transform: rotate(45deg);
+}
+@media (max-width: 760px) {
+  .welcome-art {
+    width: auto;
+    height: auto;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    transform: none;
+    background-position: 82% center;
+  }
+  .welcome-card {
+    width: auto;
+    margin: 0;
+    padding: 6.5rem 1.15rem 8rem;
+  }
+  .welcome .welcome-title {
+    font-size: 18vw;
+    line-height: .9;
+    letter-spacing: -.025em;
+  }
+  .welcome .welcome-title .line { display: block; white-space: nowrap; }
+  .welcome-meta { bottom: 1.75rem; }
+  .welcome-place { letter-spacing: .22em; font-size: .8rem; padding-left: .22em; }
+}
