@@ -319,17 +319,10 @@ function gate(onResolved) {
     if (!sur || sur.toLowerCase() === given.toLowerCase() || /&/.test(sur)) return given;
     return `${given} ${sur}`;
   };
-  const householdLabel = household => {
-    const base = surnameOf(household);
-    if (!base || /&/.test(base) || /^kids\b/i.test(base)) return base || household;
-    if (/s$/i.test(base)) return base;
-    return `${base}s`;
-  };
-
   const choose = h => {
     chosen = h;
     if (h.names.length < 2) return onResolved(h.code);
-    confirm.querySelector('.welcome-q').textContent = `${householdLabel(h.household)}, is that you?`;
+    confirm.querySelector('.welcome-q').textContent = 'RSVP for your family?';
     show(confirm);
   };
 
