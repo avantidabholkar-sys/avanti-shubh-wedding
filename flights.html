@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=68">
+  <link rel="stylesheet" href="styles.css?v=76">
 </head>
 <body>
 
@@ -41,59 +41,74 @@
     <input type="hidden" name="entry.1810437650" data-code>
     <input type="hidden" name="entry.835401583" id="flight-dep-combined">
 
-    <div class="field">
-      <label for="rsvp-name">Name(s) / household</label>
-      <input id="rsvp-name" name="entry.1045709083" type="text" autocomplete="name" required>
-    </div>
+    <div class="flight-card">
+      <div class="rsvp-card-section">
+        <p class="eyebrow">Your party</p>
+        <div class="field">
+          <label for="rsvp-name">Name(s) / household</label>
+          <input id="rsvp-name" name="entry.1045709083" type="text" autocomplete="name" required>
+        </div>
+        <div class="field field-short">
+          <label for="rsvp-count">Number of people</label>
+          <input id="rsvp-count" name="entry.869553766" type="number" inputmode="numeric" min="1" max="20" value="1" required>
+        </div>
+      </div>
 
-    <div class="field">
-      <label for="flight-arr-date">Arrival date</label>
-      <input id="flight-arr-date" name="entry.1986868511" type="date" required>
-    </div>
+      <div class="rsvp-card-section">
+        <p class="eyebrow">Arrival</p>
+        <div class="flight-row">
+          <div class="field">
+            <label for="flight-arr-date">Arrival date</label>
+            <input id="flight-arr-date" name="entry.1986868511" type="date" required>
+          </div>
+          <div class="field">
+            <label for="flight-arr-time">Arrival time</label>
+            <input id="flight-arr-time" name="entry.1370818322" type="time" required>
+          </div>
+        </div>
+        <div class="flight-row">
+          <div class="field">
+            <label for="flight-arr-airline">Arrival airline</label>
+            <input id="flight-arr-airline" name="entry.260267654" type="text" required>
+          </div>
+          <div class="field">
+            <label for="flight-arr-number">Arrival flight number</label>
+            <input id="flight-arr-number" name="entry.2020759817" type="text" required>
+          </div>
+        </div>
+      </div>
 
-    <div class="field">
-      <label for="flight-arr-time">Arrival time</label>
-      <input id="flight-arr-time" name="entry.1370818322" type="time" required>
-    </div>
+      <div class="rsvp-card-section">
+        <p class="eyebrow">Departure</p>
+        <div class="flight-row">
+          <div class="field">
+            <label for="flight-dep-date">Departure date</label>
+            <input id="flight-dep-date" name="entry.611286335" type="date" required>
+          </div>
+          <div class="field">
+            <label for="flight-dep-time">Departure time</label>
+            <input id="flight-dep-time" name="entry.1732278734" type="time" required>
+          </div>
+        </div>
+        <div class="flight-row">
+          <div class="field">
+            <label for="flight-dep-airline">Departure airline</label>
+            <input id="flight-dep-airline" name="departure_airline" type="text" required>
+          </div>
+          <div class="field">
+            <label for="flight-dep-number">Departure flight number</label>
+            <input id="flight-dep-number" name="departure_flight" type="text" required>
+          </div>
+        </div>
+      </div>
 
-    <div class="field">
-      <label for="flight-arr-airline">Arrival airline</label>
-      <input id="flight-arr-airline" name="entry.260267654" type="text" required>
-    </div>
-
-    <div class="field">
-      <label for="flight-arr-number">Arrival flight number</label>
-      <input id="flight-arr-number" name="entry.2020759817" type="text" required>
-    </div>
-
-    <div class="field">
-      <label for="flight-dep-date">Departure date</label>
-      <input id="flight-dep-date" name="entry.611286335" type="date" required>
-    </div>
-
-    <div class="field">
-      <label for="flight-dep-time">Departure time</label>
-      <input id="flight-dep-time" name="entry.1732278734" type="time" required>
-    </div>
-
-    <div class="field">
-      <label for="flight-dep-airline">Departure airline</label>
-      <input id="flight-dep-airline" name="departure_airline" type="text" required>
-    </div>
-
-    <div class="field">
-      <label for="flight-dep-number">Departure flight number</label>
-      <input id="flight-dep-number" name="departure_flight" type="text" required>
-    </div>
-
-    <div class="field field-short">
-      <label for="rsvp-count">Number of people</label>
-      <input id="rsvp-count" name="entry.869553766" type="number" inputmode="numeric" min="1" max="20" value="1" required>
-    </div>
-
-    <div class="field">
-      <label for="flight-notes">Notes</label>
-      <textarea id="flight-notes" name="entry.1706045833" rows="3" placeholder="Split arrivals, kids, special requests, …"></textarea>
+      <div class="rsvp-card-section">
+        <p class="eyebrow">Notes</p>
+        <div class="field">
+          <label for="flight-notes">Notes</label>
+          <textarea id="flight-notes" name="entry.1706045833" rows="3" placeholder="Split arrivals, kids, special requests, …"></textarea>
+        </div>
+      </div>
     </div>
 
     <p class="form-error" hidden>Please fill in the highlighted fields.</p>

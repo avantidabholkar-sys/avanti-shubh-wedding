@@ -2279,3 +2279,106 @@ body.home #rsvp-cta {
   outline: 2px solid var(--olive);
   outline-offset: 3px;
 }
+
+/* Phone fixes (Dec 4, 2026 preview)
+   1. Panels use the large viewport (lvh) so they fill the screen once the browser bars tuck away;
+      svh left a strip of the next panel showing under every panel on iPhone.
+   2. Every snap stop is one full screen: the Schedule heading rides on top of the Welcome Dinner panel,
+      the boat photo carries the "Best year of our lives" title, and the timeline settles on each photo
+      instead of the whole 4-screen timeline being one oversized snap target.
+   3. Canvas behind the page is the olive of the RSVP band, so no beige strip shows under it. */
+@media (max-width: 900px) {
+  html:has(body.home) {
+    background: #443f1d;
+    overscroll-behavior-y: none;
+  }
+  body.home .mock-hero,
+  body.home section.welcome-panel,
+  body.home .event-panel,
+  body.home #travel,
+  body.home #stay,
+  body.home #registry,
+  body.home #rsvp-cta {
+    min-height: 100vh;
+    min-height: 100lvh;
+  }
+  body.home .wedding-intro {
+    box-sizing: border-box;
+    height: 9.5rem;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  body.home .event-panel.ev-welcome {
+    min-height: calc(100vh - 9.5rem);
+    min-height: calc(100lvh - 9.5rem);
+    scroll-snap-align: none;
+  }
+  body.home #story { scroll-snap-align: none; }
+  body.home #story .story-item {
+    scroll-snap-align: center;
+    scroll-snap-stop: normal;
+  }
+  /* timeline photos turn to color as each one reaches the middle of the screen (site.js) */
+  #story .story-shot img { transition: filter .9s ease; }
+  #story .story-item.is-current .story-shot img { filter: grayscale(0); }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  #story .story-shot img { transition: none; }
+}
+
+/* Registry palm on phones: one traveler's palm tucked into the bottom right corner, under the text */
+@media (max-width: 760px) {
+  .home:not(.mk) #registry .cypress.c1 {
+    display: block;
+    right: -8%;
+    bottom: 0;
+    height: min(34%, 18rem);
+    z-index: 0;
+    pointer-events: none;
+  }
+  #registry .wide { position: relative; z-index: 1; }
+}
+
+/* Flight form (flights.html): same beige card, small all-caps section labels and rules as the RSVP card */
+.flight-card {
+  background: #faf3e9;
+  border: 1px solid rgb(121 115 77 / .22);
+  border-radius: 16px;
+  padding: 1.8rem 1.4rem 1.5rem;
+  margin: 0 0 1.4rem;
+  text-align: left;
+}
+.flight-card .rsvp-card-section + .rsvp-card-section {
+  border-top: 1px solid rgb(121 115 77 / .35);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+.flight-card .rsvp-card-section > .eyebrow {
+  margin: 0 0 1.4rem;
+  text-align: left;
+  font: 400 .8rem/1 var(--serif);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.flight-card .field { margin: 0 0 1.4rem; }
+.flight-card .rsvp-card-section > :last-child,
+.flight-card .flight-row:last-child .field { margin-bottom: 0; }
+.flight-card .flight-row { display: block; }
+.flight-card .flight-row + .flight-row { margin-top: 1.4rem; }
+.flight-card .flight-row .field + .field { margin-top: 1.4rem; }
+.flight-card .rsvp-card-section > .field:last-child { margin-bottom: 0; }
+@media (min-width: 560px) {
+  .flight-card { padding: 2rem 1.8rem 1.8rem; }
+  .flight-card .flight-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .flight-card .flight-row .field + .field { margin-top: 0; }
+  .flight-card .flight-row .field { margin-bottom: 0; }
+}
+
+/* RSVP header has no intro line now: tighten the gap under the title.
+   Scoped to .section.narrow so the FAQ page, which also has no intro, keeps its spacing. */
+.page-head:not(:has(.page-intro)) + .section.narrow { padding-top: 2.5rem; }

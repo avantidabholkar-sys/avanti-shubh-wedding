@@ -732,3 +732,26 @@ if (photoInput) {
     }
   });
 }
+
+// Phones have no hover, so each "Best year of our lives" photo turns from black and white to color
+// as it scrolls into the middle of the screen. Desktop keeps the hover.
+(() => {
+  const items = document.querySelectorAll('#story .story-item');
+  if (!items.length || !('IntersectionObserver' in window)) return;
+  const phone = window.matchMedia('(max-width: 900px)');
+  let io = null;
+  function start() {
+    if (io || !phone.matches) return;
+    io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.target.classList.toggle('is-current', e.isIntersecting));
+    }, { rootMargin: '-30% 0px -30% 0px' });
+    items.forEach(el => io.observe(el));
+  }
+  function stop() {
+    if (!io) return;
+    io.disconnect(); io = null;
+    items.forEach(el => el.classList.remove('is-current'));
+  }
+  phone.addEventListener('change', () => (phone.matches ? start() : stop()));
+  start();
+})();
