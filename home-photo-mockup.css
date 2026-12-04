@@ -130,9 +130,11 @@
 }
 
 .mock-date {
-  font-size: 1.2rem;
-  line-height: 1.35;
+  font: 400 .8rem/1 var(--serif);
+  letter-spacing: .28em;
+  text-transform: uppercase;
   color: #ece6d6;
+  padding-left: .28em; /* balance trailing letter-spacing so it stays centered */
 }
 
 .mock-place {

@@ -1409,6 +1409,11 @@ dialog.note form { margin: 0; }
   transform: scale(1.5); /* zoom in on the couple */
   transform-origin: 52% 55%;
 }
+/* Homepage Cheers panel: the closer portrait, shown without the extra zoom */
+.photo-hero-home .welcome-panel .welcome-arch img {
+  object-position: center 30%;
+  transform: none;
+}
 @media (max-width: 760px) {
   .welcome-panel { padding-bottom: 5rem; } /* match phone .story padding-block */
   .welcome-panel .welcome-arch { width: min(300px, 78%); }
