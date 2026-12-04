@@ -1896,3 +1896,20 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
 .welcome-form button:disabled:focus-visible {
   color: #ece6d6;
 }
+
+/* Main page: settle on each full-screen panel while scrolling */
+html:has(body.home) {
+  scroll-snap-type: y mandatory;
+}
+body.home .mock-hero,
+body.home section.welcome-panel,
+body.home .event-panel,
+body.home .photo-band,
+body.home #story,
+body.home #travel,
+body.home #stay,
+body.home #registry,
+body.home #rsvp-cta {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
