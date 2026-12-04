@@ -1794,3 +1794,19 @@ body:not(.home) #faq {
   display: block;
 }
 body:not(.home) #faq details:first-child summary { margin-top: 0; }
+/* Schedule heading: same small tracked Barlow style as “Riviera Maya, Mexico” on the hero. */
+.wedding-intro-title,
+.home h2.wedding-intro-title {
+  font: 400 .95rem/1 var(--serif);
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  padding-left: .35em; /* offset the trailing letter-spacing so the word stays centered */
+}
+@media (max-width: 760px) {
+  .wedding-intro-title,
+  .home h2.wedding-intro-title {
+    font-size: .8rem;
+    letter-spacing: .22em;
+    padding-left: .22em;
+  }
+}
