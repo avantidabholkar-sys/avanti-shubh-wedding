@@ -310,6 +310,13 @@ function gate(onResolved) {
   if (confirm) confirm.hidden = true;
   let index = null;
   let selected = null;
+  let matches = [];
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  const syncArrow = () => {
+    const needsPick = matches.length > 1 && !selected;
+    submitBtn.disabled = needsPick;
+  };
 
   const REL = new Set(['aunty','uncle','aunt','dada','atya','tai','mom','dad','mummy','papa','ji','mama']);
   const surnameOf = household => household.replace(/\s*\(.*\)\s*$/, '').trim();
@@ -353,6 +360,7 @@ function gate(onResolved) {
       b.addEventListener('click', () => {
         selected = p.household;
         for (const el of dropdown.querySelectorAll('button')) el.classList.toggle('is-selected', el === b);
+        syncArrow();
       });
       return b;
     }));
@@ -364,19 +372,25 @@ function gate(onResolved) {
     miss.hidden = true;
     if (!q) {
       selected = null;
+      matches = [];
       dropdown.hidden = true;
       dropdown.replaceChildren();
+      syncArrow();
       return;
     }
     const data = await loadIndex();
     const unique = uniqueHits(matchName(q, data));
+    matches = unique;
     if (selected && !unique.some(p => p.household.code === selected.code)) selected = null;
+    if (unique.length === 1) selected = unique[0].household;
     if (!unique.length) {
       dropdown.hidden = true;
       dropdown.replaceChildren();
+      syncArrow();
       return;
     }
     renderDropdown(unique);
+    syncArrow();
   };
 
   input.addEventListener('input', () => { refresh(); });
@@ -385,9 +399,8 @@ function gate(onResolved) {
     e.preventDefault();
     await refresh();
     if (selected) return onResolved(selected.code);
-    const q = input.value.trim();
-    const data = await loadIndex();
-    const unique = q ? uniqueHits(matchName(q, data)) : [];
+    if (matches.length === 1) return onResolved(matches[0].household.code);
+    const unique = matches;
     if (!unique.length) {
       miss.hidden = false;
       dropdown.hidden = true;

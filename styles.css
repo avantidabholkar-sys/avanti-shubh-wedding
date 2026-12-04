@@ -1887,3 +1887,12 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
   background: rgb(236 230 214 / .16);
   outline: none;
 }
+
+.welcome-form button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+.welcome-form button:disabled:hover,
+.welcome-form button:disabled:focus-visible {
+  color: #ece6d6;
+}
