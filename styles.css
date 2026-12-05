@@ -2705,4 +2705,5 @@ body.home #rsvp-cta {
   text-transform: none;
   color: var(--ink);
 }
-.flights-form .flight-details-body > .eyebrow:not(:first-child) { margin-top: 2rem; }
+.flights-form .flight-details-body { padding-top: 3.4rem; }
+.flights-form .flight-details-body > .eyebrow:not(:first-child) { margin-top: 3.75rem; }
