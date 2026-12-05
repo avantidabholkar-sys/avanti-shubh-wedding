@@ -17,7 +17,13 @@
     ['depDate', 'Date', 'date', 'dep'], ['depTime', 'Time', 'time', 'dep'],
   ];
 
-  const fieldHtml = (id, key, label, type) => `
+  const fieldHtml = (id, key, label, type) => key.endsWith('Flight') ? `
+    <div class="field fn-field">
+      <label for="${id}-${key}">${label}</label>
+      <input id="${id}-${key}" data-k="${key}" data-fn="${key.slice(0, 3)}" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-${key}-list">
+      <ul class="fn-list al-list" id="${id}-${key}-list" role="listbox" aria-label="Matching flights" hidden></ul>
+    </div>` : `
     <div class="field">
       <label for="${id}-${key}">${label}</label>
       <input id="${id}-${key}" data-k="${key}" type="${type}"${type === 'text' ? ' maxlength="30" autocomplete="off"' : ''}>
@@ -94,15 +100,22 @@
       list.focus({ preventScroll: true });
       setActive(cur >= 0 ? cur : 0);
     };
-    const choose = o => {
+    const choose = (o, quiet) => {
       opts.forEach(x => x.setAttribute('aria-selected', String(x === o)));
       const isOther = o.hasAttribute('data-other');
       btn.querySelector('.al-val').innerHTML = o.innerHTML;
       other.hidden = !isOther;
       value.value = isOther ? other.value.trim() : o.dataset.v;
-      closeSelect(!isOther);
-      if (isOther) other.focus();
+      if (quiet) { if (openSelect && openSelect.root === root) closeSelect(false); }
+      else { closeSelect(!isOther); if (isOther) other.focus(); }
       root.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    // Used by the flight number suggestions to fill in the airline without moving focus.
+    root.setAirline = name => {
+      const o = opts.find(x => x.dataset.v === name);
+      if (o) { choose(o, true); return; }
+      other.value = name;
+      choose(opts.find(x => x.hasAttribute('data-other')), true);
     };
     other.addEventListener('input', () => { value.value = other.value.trim(); });
     btn.addEventListener('click', () => (list.hidden ? open() : closeSelect(true)));
@@ -129,6 +142,75 @@
         const i = opts.findIndex(o => o.textContent.trim().toLowerCase().startsWith(typed));
         if (i >= 0) setActive(i);
       }
+    });
+  }
+
+  // Flight number suggestions from data/cun-flights.json: typical flights into and out of Cancun
+  // (gathered from one week of public schedules). Typing anything else still works.
+  let cunFlights = null;
+  const loadCunFlights = () => cunFlights || (cunFlights = fetch('data/cun-flights.json?v=1').then(r => r.json()).catch(() => null));
+  const NAME_TO_CODE = Object.fromEntries(AIRLINES.map(([c, n]) => [n, c]));
+  const fmt12 = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+
+  function initFlightNumber(input, card) {
+    const leg = input.dataset.fn; // 'arr' or 'dep'
+    const list = card.querySelector('#' + input.getAttribute('aria-controls'));
+    const airlineRoot = card.querySelector(`[data-al] input[data-k="${leg}Airline"]`).closest('[data-al]');
+    const airlineValue = () => airlineRoot.querySelector('input[type=hidden]').value;
+    const timeInput = card.querySelector(`input[data-k="${leg}Time"]`);
+    let rows = [], active = -1;
+    const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+    const setActive = i => {
+      const items = [...list.children];
+      if (!items.length) return;
+      active = (i + items.length) % items.length;
+      items.forEach((li, k) => li.classList.toggle('is-active', k === active));
+      input.setAttribute('aria-activedescendant', items[active].id);
+      items[active].scrollIntoView({ block: 'nearest' });
+    };
+    const pick = i => {
+      const r = rows[i]; if (!r) return;
+      const [code, flight, , , time] = r;
+      input.value = flight;
+      if (!airlineValue()) airlineRoot.setAirline(cunFlights_data.airlines[code] || code);
+      if (timeInput && !timeInput.value) timeInput.value = time;
+      close();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    let cunFlights_data = null;
+    const update = async () => {
+      const q = input.value.toUpperCase().replace(/\s+/g, '');
+      if (!q) { close(); return; }
+      cunFlights_data = await loadCunFlights();
+      if (!cunFlights_data || input.value.toUpperCase().replace(/\s+/g, '') !== q) return;
+      const airline = airlineValue();
+      const code = NAME_TO_CODE[airline] || Object.keys(cunFlights_data.airlines).find(c => cunFlights_data.airlines[c] === airline);
+      const digitsOnly = /^\d+$/.test(q);
+      rows = cunFlights_data[leg === 'arr' ? 'arrivals' : 'departures'].filter(r => {
+        if (code && r[0] !== code) return false;
+        const flat = r[1].replace(' ', '');
+        return flat.startsWith(q) || (digitsOnly && r[1].split(' ')[1].startsWith(q));
+      }).slice(0, 8);
+      if (!rows.length) { close(); return; }
+      list.innerHTML = rows.map((r, i) => `<li role="option" id="${list.id}-${i}" aria-selected="false"><b>${r[1]}</b><span class="fn-where">${r[2]} ${r[3]}</span><span class="fn-time">${fmt12(r[4])}</span></li>`).join('');
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      active = -1;
+    };
+    input.addEventListener('input', e => { if (e.isTrusted !== false) update(); });
+    input.addEventListener('focus', () => { loadCunFlights(); if (input.value) update(); });
+    input.addEventListener('blur', () => setTimeout(close, 120));
+    input.addEventListener('keydown', e => {
+      if (list.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(active); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    });
+    list.addEventListener('pointerdown', e => e.preventDefault()); // keep focus in the field while tapping
+    list.addEventListener('click', e => {
+      const li = e.target.closest('[role=option]');
+      if (li) pick([...list.children].indexOf(li));
     });
   }
 
@@ -188,6 +270,7 @@
       errorEl: el.querySelector('.rsvp-photo-error'),
     }, { addLabel: 'Upload a screenshot', moreLabel: 'Add another screenshot', noun: 'screenshot' });
     el.querySelectorAll('[data-al]').forEach(initAirline);
+    el.querySelectorAll('input[data-fn]').forEach(i => initFlightNumber(i, el));
     const card = { el, id, picker, flightId: newFlightId(), done: false };
     el.querySelector('.flight-remove').addEventListener('click', () => removeCard(card));
     el.addEventListener('input', () => clearMiss(card));
