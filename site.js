@@ -81,6 +81,53 @@ if (nav) {
       el = el.parentElement;
     }
   };
+  // Status-bar cap (phones): a fixed strip exactly as tall as the iPhone status bar that stays put when the
+  // nav slides away. Safari tints the area behind the clock from the fixed element at the top edge, so the
+  // strip has to carry the colour of whatever is under the clock, or it goes stale (olive) on the way down.
+  const cap = document.createElement('div');
+  cap.className = 'status-cap';
+  cap.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cap);
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const HERO_DARK = '#1a1814';
+  let capSample = '';
+  const solidOf = el => {
+    const raw = getComputedStyle(el).backgroundColor;
+    const m = raw && raw.match(/[\d.]+/g);
+    return m && m.length >= 3 && (m.length === 3 || +m[3] > 0.99) ? raw : '';
+  };
+  const paintCap = () => {
+    if (document.documentElement.classList.contains('gate')) return; // welcome screen stays dark (CSS)
+    if (!cap.offsetHeight) return; // desktop, or no status bar: nothing to paint
+    const hidden = nav.classList.contains('nav-hidden');
+    let color = '';
+    let transparent = false;
+    if (!hidden && nav.classList.contains('nav-over-hero')) transparent = true; // hero photo runs behind the clock
+    else if (!hidden && !nav.classList.contains('open')) color = getComputedStyle(nav).getPropertyValue('--nav-bg').trim();
+    if (!transparent && !color) {
+      // Content directly under the status bar, ignoring the nav (mid-slide) and the cap itself.
+      const y = cap.getBoundingClientRect().bottom + 1;
+      const hit = document.elementsFromPoint(innerWidth / 2, y).find(e => !e.closest('.nav, .status-cap'));
+      let el = hit;
+      const hero = document.querySelector('.photo-hero-home .mock-hero');
+      if (hero && hit && hero.contains(hit)) transparent = true;
+      else if (el) {
+        const band = el.closest('section');
+        if (band && el !== band && el.closest('img, picture, figure, .event-card')) el = band;
+        while (el && el !== document.documentElement) {
+          color = solidOf(el);
+          if (color) break;
+          el = el.parentElement;
+        }
+        if (!color) color = getComputedStyle(document.body).backgroundColor;
+      }
+    }
+    const key = transparent ? 'clear' : color;
+    if (key === capSample) return;
+    capSample = key;
+    cap.style.backgroundColor = transparent ? 'transparent' : color;
+    if (themeMeta) themeMeta.setAttribute('content', transparent ? HERO_DARK : color);
+  };
   // One passive scroll/resize listener, one animation frame per tick: all layout reads first
   // (scroll-spy, nav colour sampling), then the class writes. Before, three separate scroll
   // listeners each read and wrote layout on every scroll event, which stutters on iPhone.
@@ -90,6 +137,7 @@ if (nav) {
     navFrame = 0;
     const current = spyRead();
     paintNav();
+    paintCap();
     spyApply(current);
     // Slide the bar off while scrolling down; bring it back on the way up.
     // Stay visible at the top, and while the phone menu is open (a transform
@@ -101,7 +149,10 @@ if (nav) {
     else if (dy > 8) hide = true;
     else if (dy < -8) hide = false;
     else return;
-    if (nav.classList.contains('nav-hidden') !== hide) nav.classList.toggle('nav-hidden', hide); // no write when nothing changes
+    if (nav.classList.contains('nav-hidden') !== hide) {
+      nav.classList.toggle('nav-hidden', hide); // no write when nothing changes
+      paintCap(); // re-sample at once: the nav state decides which colour the strip takes
+    }
     lastY = y;
   };
   const scheduleNav = () => {
@@ -137,8 +188,11 @@ if (nav) {
 
   addEventListener('scroll', scheduleNav, { passive: true });
   addEventListener('resize', scheduleNav, { passive: true });
-  addEventListener('load', paintNav);
+  addEventListener('load', () => { paintNav(); paintCap(); });
+  new MutationObserver(scheduleNav).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  nav.addEventListener('transitionend', e => { if (e.propertyName === 'transform') scheduleNav(); });
   paintNav();
+  paintCap();
 }
 
 

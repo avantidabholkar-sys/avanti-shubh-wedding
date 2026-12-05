@@ -2447,3 +2447,21 @@ body.home #rsvp-cta {
     min-height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Status-bar cap (phones only): fixed strip behind the iPhone clock that stays when the nav slides away,
+   so Safari's top tint always matches the page under it. Colour is set by site.js. Hidden on desktop. */
+.status-cap { display: none; }
+@media (max-width: 900px) {
+  .status-cap {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 6;
+    pointer-events: none;
+    background: transparent;
+  }
+  html.gate .status-cap { background: #1a1814 !important; }
+}
