@@ -599,6 +599,19 @@ function gate(onResolved) {
   });
 }
 
+// Pages with the welcome screen never restore an old scroll position.
+function toTop() {
+  const html = document.documentElement;
+  const snap = html.style.scrollSnapType;
+  html.style.scrollSnapType = 'none';
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    html.style.scrollSnapType = snap;
+  });
+}
+if (document.querySelector('.welcome') && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+
 (async () => {
   const params = new URLSearchParams(location.search);
   if (params.has('g') && !params.get('g')) { localStorage.removeItem('g'); document.documentElement.classList.add('gate'); } // "?g=" = not you? start over
@@ -608,9 +621,12 @@ function gate(onResolved) {
     const res = await fetch(`https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/${encodeURIComponent(c)}.json`, { cache: 'no-store' });
     if (!res.ok) throw 0;
     localStorage.setItem('g', c);
-    history.replaceState(null, '', `${location.pathname}?g=${c}${location.hash}`);
+    const fromWelcome = !!document.querySelector('.welcome');
+    // Clicking through the welcome screen always lands at the top, on the hero (no #section jump).
+    history.replaceState(null, '', `${location.pathname}?g=${c}${fromWelcome ? '' : location.hash}`);
     document.documentElement.classList.remove('gate');
     personalize(await res.json(), c);
+    if (fromWelcome) toTop();
   }
 
   // Every load of a page with the welcome screen shows it, even if the guest is already known
@@ -632,7 +648,7 @@ function gate(onResolved) {
 
 // Back/forward cache can restore the homepage after the guest already passed the welcome screen.
 window.addEventListener('pageshow', e => {
-  if (e.persisted && document.querySelector('.welcome')) document.documentElement.classList.add('gate');
+  if (e.persisted && document.querySelector('.welcome')) { document.documentElement.classList.add('gate'); toTop(); }
 });
 
 function initCarousels() {
