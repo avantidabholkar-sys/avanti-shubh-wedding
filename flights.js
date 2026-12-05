@@ -37,7 +37,6 @@
       <div class="rsvp-card-section">
         <p class="eyebrow">Who’s on this flight</p>
         <div class="pills" data-who></div>
-        <p class="flight-who-none" data-who-none hidden>Everyone is already on a flight.</p>
         <div class="field flight-who-type" hidden>
           <label for="${id}-names">Names</label>
           <input id="${id}-names" type="text" data-typed autocomplete="off" placeholder="Separate names with commas">
@@ -59,7 +58,7 @@
             <p class="eyebrow">Arrival</p>
             <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'arr').slice(0, 2).map(f => fieldHtml(id, ...f)).join('')}</div>
             <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'arr').slice(2).map(f => fieldHtml(id, ...f)).join('')}</div>
-            <p class="eyebrow">Departure</p>
+            <p class="eyebrow">Departure (optional)</p>
             <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'dep').slice(0, 2).map(f => fieldHtml(id, ...f)).join('')}</div>
             <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'dep').slice(2).map(f => fieldHtml(id, ...f)).join('')}</div>
             <div class="field">
@@ -90,6 +89,7 @@
     renderWho(card);
     host.appendChild(el);
     retitle();
+    syncAddLink();
     return card;
   }
 
@@ -120,11 +120,9 @@
   function renderWho(card) {
     const pills = card.el.querySelector('[data-who]');
     const typed = card.el.querySelector('.flight-who-type');
-    const none = card.el.querySelector('[data-who-none]');
     const checked = new Set(checkedOn(card));
     const taken = new Set(cards.filter(c => c !== card).flatMap(checkedOn));
     pills.replaceChildren();
-    none.hidden = true;
     if (household && household.length) {
       typed.hidden = true;
       const open = household.filter(name => !taken.has(name));
@@ -140,11 +138,17 @@
         pills.appendChild(label);
       });
       if (household.length === 1) card.preselected = true;
-      none.hidden = open.length > 0;
     }
   }
 
-  const refreshWho = except => cards.forEach(c => { if (c !== except) renderWho(c); });
+  // With everyone in the household on a flight there is no one left for another card, so the link hides.
+  function syncAddLink() {
+    const wrap = addBtn.closest('.flight-add-wrap') || addBtn;
+    const assigned = new Set(cards.flatMap(checkedOn));
+    wrap.hidden = !!(household && household.length && household.every(n => assigned.has(n)));
+  }
+
+  const refreshWho = except => { cards.forEach(c => { if (c !== except) renderWho(c); }); syncAddLink(); };
 
   const namesOf = card => {
     const boxes = [...card.el.querySelectorAll('[data-who] input:checked')].map(i => i.value);
@@ -177,6 +181,7 @@
   document.addEventListener('guest-ready', e => {
     household = (e.detail.g.guests || []).filter(Boolean);
     cards.forEach(c => renderWho(c));
+    syncAddLink();
   });
   if (window.__guestInfo) household = (window.__guestInfo.g.guests || []).filter(Boolean);
 
@@ -269,4 +274,5 @@
   });
 
   buildCard();
+  syncAddLink();
 })();
