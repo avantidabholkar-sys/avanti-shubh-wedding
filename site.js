@@ -343,7 +343,7 @@ function mapPersonRsvp(rsvp) {
 }
 
 // Forms (rsvp.html, flights.html): post to a Google Form endpoint without leaving the page.
-document.querySelectorAll('.rsvp-form').forEach(rsvp => {
+document.querySelectorAll('.rsvp-form:not(.flights-form)').forEach(rsvp => {
   const peopleHost = rsvp.querySelector('#rsvp-people');
   if (peopleHost) {
     peopleHost.addEventListener('change', () => syncPersonForms(rsvp));
@@ -495,6 +495,8 @@ document.querySelectorAll('.rsvp-form').forEach(rsvp => {
 const EVENT_PILLS = { welcome: 'Welcome Dinner', ceremony: 'Baraat & Ceremony', reception: 'Cocktails & Dinner', afterparty: 'After Party' };
 
 function personalize(g, code) {
+  window.__guestInfo = { g, code };
+  document.dispatchEvent(new CustomEvent('guest-ready', { detail: { g, code } }));
   const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
   set('.g-household', g.household);
 
@@ -815,75 +817,87 @@ initCarousels();
 // RSVP photos: thumbnails right away (object URLs), shrunk in the browser, then sent to the guest CRM on submit.
 const CRM_BASE = 'https://wedding-guest-crm.avanti-shubh.workers.dev';
 const RSVP_PHOTO_LIMIT = 6;
-const rsvpPhotos = []; // { id, file, url, sent }
-const photoInput = document.getElementById('rsvp-photo');
-const photoThumbs = document.getElementById('rsvp-photo-thumbs');
-const photoError = document.querySelector('.rsvp-photo-error');
-
 const isPhotoFile = f => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp|gif)$/i.test(f.name);
 
-function showPhotoError(msg) {
-  if (!photoError) return;
-  photoError.textContent = msg || '';
-  photoError.hidden = !msg;
-}
-
-function renderPhotoThumbs() {
-  if (!photoInput || !photoThumbs) return;
-  const label = photoInput.closest('.rsvp-photo-drop');
-  const name = label?.querySelector('.rsvp-photo-name');
-  const action = label?.querySelector('.rsvp-photo-action');
-  photoThumbs.hidden = rsvpPhotos.length === 0;
-  photoThumbs.replaceChildren(...rsvpPhotos.map(p => {
-    const li = document.createElement('li');
-    li.className = 'rsvp-thumb';
-    const img = document.createElement('img');
-    img.alt = '';
-    img.decoding = 'async';
-    img.src = p.url;
-    // Browsers that can't draw this format (HEIC outside Safari) show a tile with the file name instead.
-    img.addEventListener('error', () => {
-      const tile = document.createElement('span');
-      tile.className = 'rsvp-thumb-ph';
-      tile.textContent = p.file.name;
-      img.replaceWith(tile);
-    });
-    const x = document.createElement('button');
-    x.type = 'button';
-    x.className = 'rsvp-thumb-x';
-    x.setAttribute('aria-label', `Remove ${p.file.name}`);
-    x.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>';
-    x.addEventListener('click', () => {
-      URL.revokeObjectURL(p.url);
-      rsvpPhotos.splice(rsvpPhotos.indexOf(p), 1);
-      showPhotoError('');
-      renderPhotoThumbs();
-    });
-    li.append(img, x);
-    return li;
-  }));
-  if (name) {
-    name.hidden = rsvpPhotos.length === 0;
-    name.textContent = rsvpPhotos.length === 1 ? '1 photo added' : `${rsvpPhotos.length} photos added`;
-  }
-  if (action) action.textContent = rsvpPhotos.length ? 'Add more photos' : 'Add photos';
-}
-
-if (photoInput) {
-  photoInput.addEventListener('change', () => {
-    showPhotoError('');
-    let skipped = 0;
-    for (const file of [...photoInput.files]) {
-      if (!isPhotoFile(file)) { skipped++; continue; }
-      if (rsvpPhotos.some(p => p.file.name === file.name && p.file.size === file.size && p.file.lastModified === file.lastModified)) continue;
-      if (rsvpPhotos.length >= RSVP_PHOTO_LIMIT) { skipped++; continue; }
-      rsvpPhotos.push({ id: Math.random().toString(36).slice(2), file, url: URL.createObjectURL(file), sent: false });
+// A photo picker: thumbnails right away (object URLs), a remove button on each, and a list of
+// { file, url, sent } items to upload later. Used by the RSVP form and by each flight card.
+// els: { input, thumbs, nameEl, actionEl, errorEl }, opts: { addLabel, moreLabel, noun, limit }
+function makePhotoPicker(els, opts = {}) {
+  const { input, thumbs, nameEl, actionEl, errorEl } = els;
+  const limit = opts.limit || RSVP_PHOTO_LIMIT;
+  const addLabel = opts.addLabel || 'Add photos';
+  const moreLabel = opts.moreLabel || 'Add more photos';
+  const noun = opts.noun || 'photo';
+  const items = [];
+  const showError = msg => {
+    if (!errorEl) return;
+    errorEl.textContent = msg || '';
+    errorEl.hidden = !msg;
+  };
+  const render = () => {
+    thumbs.hidden = items.length === 0;
+    thumbs.replaceChildren(...items.map(p => {
+      const li = document.createElement('li');
+      li.className = 'rsvp-thumb';
+      const img = document.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      img.src = p.url;
+      // Browsers that can't draw this format (HEIC outside Safari) show a tile with the file name instead.
+      img.addEventListener('error', () => {
+        const tile = document.createElement('span');
+        tile.className = 'rsvp-thumb-ph';
+        tile.textContent = p.file.name;
+        img.replaceWith(tile);
+      });
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'rsvp-thumb-x';
+      x.setAttribute('aria-label', `Remove ${p.file.name}`);
+      x.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>';
+      x.addEventListener('click', () => {
+        URL.revokeObjectURL(p.url);
+        items.splice(items.indexOf(p), 1);
+        showError('');
+        render();
+      });
+      li.append(img, x);
+      return li;
+    }));
+    if (nameEl) {
+      nameEl.hidden = items.length === 0;
+      nameEl.textContent = items.length === 1 ? `1 ${noun} added` : `${items.length} ${noun}s added`;
     }
-    photoInput.value = ''; // so the same file can be picked again after removing it
-    if (skipped) showPhotoError(`You can add up to ${RSVP_PHOTO_LIMIT} photos, and only pictures.`);
-    renderPhotoThumbs();
+    if (actionEl) actionEl.textContent = items.length ? moreLabel : addLabel;
+  };
+  input.addEventListener('change', () => {
+    showError('');
+    let skipped = 0;
+    for (const file of [...input.files]) {
+      if (!isPhotoFile(file)) { skipped++; continue; }
+      if (items.some(p => p.file.name === file.name && p.file.size === file.size && p.file.lastModified === file.lastModified)) continue;
+      if (items.length >= limit) { skipped++; continue; }
+      items.push({ id: Math.random().toString(36).slice(2), file, url: URL.createObjectURL(file), sent: false });
+    }
+    input.value = ''; // so the same file can be picked again after removing it
+    if (skipped) showError(`You can add up to ${limit} ${noun}s, and only pictures.`);
+    render();
   });
+  render();
+  return { items, showError, render };
 }
+
+const photoInput = document.getElementById('rsvp-photo');
+const rsvpPicker = photoInput ? makePhotoPicker({
+  input: photoInput,
+  thumbs: document.getElementById('rsvp-photo-thumbs'),
+  nameEl: photoInput.closest('.rsvp-photo-drop')?.querySelector('.rsvp-photo-name'),
+  actionEl: photoInput.closest('.rsvp-photo-drop')?.querySelector('.rsvp-photo-action'),
+  errorEl: document.querySelector('.rsvp-photo-error'),
+}) : null;
+const rsvpPhotos = rsvpPicker ? rsvpPicker.items : []; // { id, file, url, sent }
+const photoError = document.querySelector('.rsvp-photo-error');
+const showPhotoError = msg => rsvpPicker?.showError(msg);
 
 // Shrink to about 2000px on the long side as a JPEG. Falls back to the original when the browser
 // can't decode it (HEIC outside Safari), which the CRM accepts as is.
