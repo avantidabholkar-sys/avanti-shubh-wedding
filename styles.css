@@ -2289,7 +2289,7 @@ body.home #rsvp-cta {
    3. Canvas behind the page is the olive of the RSVP band, so no beige strip shows under it. */
 @media (max-width: 900px) {
   html:has(body.home) {
-    background: #443f1d;
+    background: #1a1814; /* dark hero tone: nothing flat olive or beige behind the status bar or toolbar */
     overscroll-behavior-y: none;
   }
   body.home .mock-hero,
@@ -2382,3 +2382,36 @@ body.home #rsvp-cta {
 /* RSVP header has no intro line now: tighten the gap under the title.
    Scoped to .section.narrow so the FAQ page, which also has no intro, keeps its spacing. */
 .page-head:not(:has(.page-intro)) + .section.narrow { padding-top: 2.5rem; }
+
+/* iPhone edge to edge (Dec 4, 2026)
+   index.html now has viewport-fit=cover, so the page runs behind the status bar and Safari's bottom toolbar.
+   Photos and panels fill the whole screen; only the text and buttons are kept inside the safe areas. */
+@media (max-width: 900px) {
+  /* the nav bar grows by the status bar height so its colour (or the hero photo) reaches the top edge */
+  body.home.photo-hero-home .nav {
+    padding-top: env(safe-area-inset-top, 0px);
+    min-height: calc(56px + env(safe-area-inset-top, 0px));
+  }
+  /* hero: full screen at its tallest, date and place stay above the toolbar */
+  body.home .mock-hero { min-height: 100vh; min-height: 100lvh; }
+  body.home .mock-hero-copy {
+    padding-top: calc(6.5rem + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  body.home .mock-hero-meta {
+    bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px) + (100lvh - 100dvh));
+  }
+  /* welcome screen: fixed over the whole screen, text kept clear of the bars */
+  .welcome { height: 100vh; height: 100lvh; }
+  .welcome-card {
+    padding-top: calc(6.5rem + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
+  }
+  .welcome-meta {
+    bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px) + (100lvh - 100dvh));
+  }
+  /* last panel: keep its button above the toolbar */
+  body.home #rsvp-cta { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+}
