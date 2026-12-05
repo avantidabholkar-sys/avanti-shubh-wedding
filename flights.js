@@ -23,6 +23,115 @@
       <input id="${id}-${key}" data-k="${key}" type="${type}"${type === 'text' ? ' maxlength="30" autocomplete="off"' : ''}>
     </div>`;
 
+  // Airline picker: a listbox with logos (a native select can't show images). The chosen name goes
+  // into a hidden input with data-k, so the CRM and Google Form still get the airline name.
+  const AIRLINES = [
+    ['AA', 'American Airlines'], ['DL', 'Delta'], ['UA', 'United'], ['WN', 'Southwest'], ['B6', 'JetBlue'],
+    ['AS', 'Alaska Airlines'], ['NK', 'Spirit'], ['F9', 'Frontier'], ['SY', 'Sun Country'],
+    ['AM', 'Aeromexico'], ['AC', 'Air Canada'], ['AF', 'Air France'], ['TS', 'Air Transat'], ['AV', 'Avianca'],
+    ['BA', 'British Airways'], ['DE', 'Condor'], ['CM', 'Copa Airlines'], ['EK', 'Emirates'], ['IB', 'Iberia'],
+    ['KL', 'KLM'], ['LH', 'Lufthansa'], ['VS', 'Virgin Atlantic'], ['VB', 'Viva Aerobus'], ['Y4', 'Volaris'], ['WS', 'WestJet'],
+  ];
+  const HAS_LOGO = new Set(AIRLINES.map(a => a[0])); // every listed airline has images/airlines/<code>.png
+  const logoHtml = code => HAS_LOGO.has(code)
+    ? `<img src="images/airlines/${code}.png" alt="" width="28" height="28" loading="lazy">`
+    : `<span class="al-dot" aria-hidden="true">${code}</span>`;
+  const airlineHtml = (id, key) => {
+    const base = `${id}-${key}`;
+    return `
+    <div class="field">
+      <label id="${base}-lbl" for="${base}-btn">Airline</label>
+      <div class="al-select" data-al>
+        <input type="hidden" data-k="${key}">
+        <button type="button" class="al-btn" id="${base}-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${base}-list" aria-labelledby="${base}-lbl ${base}-btn">
+          <span class="al-val"><span class="al-ph">Select airline</span></span>
+          <span class="al-caret" aria-hidden="true"></span>
+        </button>
+        <ul class="al-list" id="${base}-list" role="listbox" tabindex="-1" aria-labelledby="${base}-lbl" hidden>
+          ${AIRLINES.map(([code, name], i) => `<li role="option" id="${base}-o${i}" data-v="${name}" aria-selected="false">${logoHtml(code)}<span>${name}</span></li>`).join('')}
+          <li role="option" id="${base}-other" data-v="" data-other aria-selected="false"><span class="al-dot" aria-hidden="true">+</span><span>Other</span></li>
+        </ul>
+        <input type="text" class="al-other" aria-label="Airline name" placeholder="Airline name" maxlength="30" autocomplete="off" hidden>
+      </div>
+    </div>`;
+  };
+
+  let openSelect = null;
+  function closeSelect(focusBtn) {
+    if (!openSelect) return;
+    const { btn, list } = openSelect;
+    list.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    list.removeAttribute('aria-activedescendant');
+    if (focusBtn) btn.focus();
+    openSelect = null;
+  }
+  document.addEventListener('pointerdown', e => {
+    if (openSelect && !openSelect.root.contains(e.target)) closeSelect(false);
+  });
+
+  function initAirline(root) {
+    const btn = root.querySelector('.al-btn');
+    const list = root.querySelector('.al-list');
+    const value = root.querySelector('input[type=hidden]');
+    const other = root.querySelector('.al-other');
+    const opts = [...list.querySelectorAll('[role=option]')];
+    let active = -1;
+    const setActive = i => {
+      opts.forEach(o => o.classList.remove('is-active'));
+      active = Math.max(0, Math.min(opts.length - 1, i));
+      const o = opts[active];
+      o.classList.add('is-active');
+      list.setAttribute('aria-activedescendant', o.id);
+      o.scrollIntoView({ block: 'nearest' });
+    };
+    const open = () => {
+      if (openSelect && openSelect.root !== root) closeSelect(false);
+      list.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      openSelect = { root, btn, list };
+      const cur = opts.findIndex(o => o.getAttribute('aria-selected') === 'true');
+      list.focus({ preventScroll: true });
+      setActive(cur >= 0 ? cur : 0);
+    };
+    const choose = o => {
+      opts.forEach(x => x.setAttribute('aria-selected', String(x === o)));
+      const isOther = o.hasAttribute('data-other');
+      btn.querySelector('.al-val').innerHTML = o.innerHTML;
+      other.hidden = !isOther;
+      value.value = isOther ? other.value.trim() : o.dataset.v;
+      closeSelect(!isOther);
+      if (isOther) other.focus();
+      root.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    other.addEventListener('input', () => { value.value = other.value.trim(); });
+    btn.addEventListener('click', () => (list.hidden ? open() : closeSelect(true)));
+    btn.addEventListener('keydown', e => {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); }
+    });
+    list.addEventListener('click', e => {
+      const o = e.target.closest('[role=option]');
+      if (o) choose(o);
+    });
+    let typed = '', typedAt = 0;
+    list.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(opts.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (active >= 0) choose(opts[active]); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeSelect(true); }
+      else if (e.key === 'Tab') { closeSelect(false); }
+      else if (e.key.length === 1 && /\S/.test(e.key)) {
+        const now = Date.now();
+        typed = (now - typedAt > 700 ? '' : typed) + e.key.toLowerCase();
+        typedAt = now;
+        const i = opts.findIndex(o => o.textContent.trim().toLowerCase().startsWith(typed));
+        if (i >= 0) setActive(i);
+      }
+    });
+  }
+
   function buildCard() {
     const n = ++counter;
     const id = `fl${n}`;
@@ -56,10 +165,10 @@
           <summary>Enter details instead</summary>
           <div class="flight-details-body">
             <p class="eyebrow">Arrival</p>
-            <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'arr').slice(0, 2).map(f => fieldHtml(id, ...f)).join('')}</div>
+            <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'arr').slice(0, 2).map(f => f[0].endsWith('Airline') ? airlineHtml(id, f[0]) : fieldHtml(id, ...f)).join('')}</div>
             <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'arr').slice(2).map(f => fieldHtml(id, ...f)).join('')}</div>
             <p class="eyebrow">Departure (optional)</p>
-            <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'dep').slice(0, 2).map(f => fieldHtml(id, ...f)).join('')}</div>
+            <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'dep').slice(0, 2).map(f => f[0].endsWith('Airline') ? airlineHtml(id, f[0]) : fieldHtml(id, ...f)).join('')}</div>
             <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'dep').slice(2).map(f => fieldHtml(id, ...f)).join('')}</div>
             <div class="field">
               <label for="${id}-notes">Notes</label>
@@ -78,6 +187,7 @@
       actionEl: drop.querySelector('.rsvp-photo-action'),
       errorEl: el.querySelector('.rsvp-photo-error'),
     }, { addLabel: 'Upload a screenshot', moreLabel: 'Add another screenshot', noun: 'screenshot' });
+    el.querySelectorAll('[data-al]').forEach(initAirline);
     const card = { el, id, picker, flightId: newFlightId(), done: false };
     el.querySelector('.flight-remove').addEventListener('click', () => removeCard(card));
     el.addEventListener('input', () => clearMiss(card));
