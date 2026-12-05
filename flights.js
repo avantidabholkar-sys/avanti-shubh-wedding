@@ -32,17 +32,20 @@
   // Airline picker: a listbox with logos (a native select can't show images). The chosen name goes
   // into a hidden input with data-k, so the CRM and Google Form still get the airline name.
   // Airlines that operate their own scheduled passenger flights into Cancun (from data/cun-flights.json).
+  // Order: nonstops from New York (JFK, LGA, EWR) by weekly flights, then other US East Coast airports,
+  // then everyone else alphabetically (counts from data/cun-flights.json).
   const AIRLINES = [
-    ['AA', 'American Airlines'], ['DL', 'Delta'], ['UA', 'United'], ['WN', 'Southwest'], ['B6', 'JetBlue'],
-    ['AS', 'Alaska Airlines'], ['F9', 'Frontier'], ['SY', 'Sun Country'], ['MX', 'Breeze Airways'],
-    ['EI', 'Aer Lingus'], ['AR', 'Aerolineas Argentinas'], ['AM', 'Aeromexico'], ['AC', 'Air Canada'], ['TX', 'Air Caraibes'],
-    ['UX', 'Air Europa'], ['AF', 'Air France'], ['TS', 'Air Transat'], ['DM', 'Arajet'], ['AV', 'Avianca'],
-    ['BA', 'British Airways'], ['DE', 'Condor'], ['V0', 'Conviasa'], ['CM', 'Copa Airlines'], ['4Y', 'Discover Airlines'],
-    ['WK', 'Edelweiss'], ['F8', 'Flair Airlines'], ['E9', 'Iberojet'], ['KL', 'KLM'], ['LA', 'LATAM'],
-    ['LO', 'LOT Polish Airlines'], ['NO', 'Neos'], ['PD', 'Porter Airlines'], ['9N', 'Tropic Air'], ['BY', 'TUI Airways'],
-    ['OR', 'TUI fly Netherlands'], ['TK', 'Turkish Airlines'], ['VS', 'Virgin Atlantic'], ['VB', 'Viva Aerobus'],
-    ['Y4', 'Volaris'], ['WS', 'WestJet'], ['2W', 'World2Fly'],
+    ['UA', 'United'], ['AA', 'American Airlines'], ['B6', 'JetBlue'], ['DL', 'Delta'], ['WN', 'Southwest'],
+    ['F9', 'Frontier'], ['LA', 'LATAM'], ['EI', 'Aer Lingus'], ['AR', 'Aerolineas Argentinas'], ['AM', 'Aeromexico'],
+    ['AC', 'Air Canada'], ['TX', 'Air Caraibes'], ['UX', 'Air Europa'], ['AF', 'Air France'], ['TS', 'Air Transat'],
+    ['AS', 'Alaska Airlines'], ['DM', 'Arajet'], ['AV', 'Avianca'], ['MX', 'Breeze Airways'], ['BA', 'British Airways'],
+    ['DE', 'Condor'], ['V0', 'Conviasa'], ['CM', 'Copa Airlines'], ['4Y', 'Discover Airlines'], ['WK', 'Edelweiss'],
+    ['F8', 'Flair Airlines'], ['E9', 'Iberojet'], ['KL', 'KLM'], ['LO', 'LOT Polish Airlines'], ['NO', 'Neos'],
+    ['PD', 'Porter Airlines'], ['SY', 'Sun Country'], ['9N', 'Tropic Air'], ['BY', 'TUI Airways'], ['OR', 'TUI fly Netherlands'],
+    ['TK', 'Turkish Airlines'], ['VS', 'Virgin Atlantic'], ['VB', 'Viva Aerobus'], ['Y4', 'Volaris'], ['WS', 'WestJet'],
+    ['2W', 'World2Fly'],
   ];
+
   const NO_LOGO = new Set(['V0', '9N']); // no reliable logo found: show the code in a circle
   const HAS_LOGO = new Set(AIRLINES.map(a => a[0]).filter(c => !NO_LOGO.has(c)));
   const logoHtml = code => HAS_LOGO.has(code)
@@ -155,6 +158,7 @@
   // (gathered from one week of public schedules). Typing anything else still works.
   let cunFlights = null;
   const loadCunFlights = () => cunFlights || (cunFlights = fetch('data/cun-flights.json?v=2').then(r => r.json()).catch(() => null));
+  const NYC = new Set(['JFK', 'LGA', 'EWR']);
   const NAME_TO_CODE = Object.fromEntries(AIRLINES.map(([c, n]) => [n, c]));
   const fmt12 = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 
@@ -198,7 +202,7 @@
         if (code && r[0] !== code && r[6] !== code) return false; // r[6]: operating airline of a codeshare
         const flat = r[1].replace(' ', '');
         return flat.startsWith(q) || (digitsOnly && r[1].split(' ')[1].startsWith(q));
-      }).slice(0, 8);
+      }).sort((x, y) => NYC.has(y[3]) - NYC.has(x[3])).slice(0, 8); // New York flights first
       if (!rows.length) { close(); return; }
       list.innerHTML = rows.map((r, i) => `<li role="option" id="${list.id}-${i}" aria-selected="false"><b>${r[1]}</b><span class="fn-where">${r[2]} ${r[3]}${r[6] ? ` · ${cunFlights_data.airlines[r[6]] || r[6]}` : ''}</span><span class="fn-time">${fmt12(r[4])}</span></li>`).join('');
       list.hidden = false;
