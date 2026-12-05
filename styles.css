@@ -2322,12 +2322,32 @@ body.home #rsvp-cta {
     scroll-snap-align: center;
     scroll-snap-stop: normal;
   }
-  /* timeline photos turn to color as each one reaches the middle of the screen (site.js) */
-  #story .story-shot img { transition: filter .9s ease; }
-  #story .story-item.is-current .story-shot img { filter: grayscale(0); }
+  /* timeline photos turn to color as each one reaches the middle of the screen (site.js).
+     Phones used to animate filter: grayscale() on the big photos, which iOS repaints every frame.
+     Now the color photo sits underneath and a black-and-white copy on top fades out (opacity only,
+     which runs on the GPU). site.js adds .has-bw and the .story-bw copy; no filter is animated. */
+  #story .story-shot.has-bw img:not(.story-bw) { filter: none; transition: none; }
+  #story .story-shot img.story-bw {
+    position: absolute;
+    inset: 0;
+    filter: none;
+    opacity: 1;
+    transition: opacity .9s ease;
+  }
+  #story .story-item.is-current .story-shot img.story-bw { opacity: 0; }
+  #story .story-item.is-near .story-shot img.story-bw { will-change: opacity; } /* layer only while within a screen */
 }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-  #story .story-shot img { transition: none; }
+  #story .story-shot img.story-bw { transition: none; }
+}
+
+/* <picture> wrapper around the two biggest timeline photos must not change the layout */
+#story .story-shot picture { display: block; width: 100%; height: 100%; }
+#story .story-shot { position: relative; }
+
+/* Phone-sized welcome photo: the 2400x3595 original is about 34 MB decoded, which stalls iOS on the first frames */
+@media (max-width: 900px) {
+  .welcome-art { background-image: url("images/welcome-boat-phone.webp"); }
 }
 
 /* Registry palm on phones: one traveler's palm tucked into the bottom right corner, under the text */

@@ -24,10 +24,17 @@ const spied = [...(nav ? nav.querySelectorAll('a[href^="#"]') : [])]
   .map(a => ({ a, el: document.querySelector(a.hash) }))
   .filter(x => x.el);
 
-function spy() {
+// Reads layout only; spyApply() writes. site.js batches both into one animation frame per scroll tick.
+function spyRead() {
   const line = innerHeight * 0.4;
   let current = null;
   for (const x of spied) if (x.el.getBoundingClientRect().top <= line) current = x;
+  return current;
+}
+let spyShown;
+function spyApply(current) {
+  if (current === spyShown) return;
+  spyShown = current;
   for (const x of spied) {
     if (x === current) x.a.setAttribute('aria-current', 'true');
     else x.a.removeAttribute('aria-current');
@@ -35,9 +42,7 @@ function spy() {
 }
 
 if (nav) {
-  addEventListener('scroll', spy, { passive: true });
-  addEventListener('resize', spy, { passive: true });
-  spy();
+  spyApply(spyRead());
 
   // ponytail: one point, centre, 1px under the bar. Walk parents for the first solid
   // backgroundColor — offsetParent would skip unpositioned bands. A card or photo
@@ -76,10 +81,32 @@ if (nav) {
       el = el.parentElement;
     }
   };
+  // One passive scroll/resize listener, one animation frame per tick: all layout reads first
+  // (scroll-spy, nav colour sampling), then the class writes. Before, three separate scroll
+  // listeners each read and wrote layout on every scroll event, which stutters on iPhone.
   let navFrame = 0;
+  let lastY = scrollY;
+  const frame = () => {
+    navFrame = 0;
+    const current = spyRead();
+    paintNav();
+    spyApply(current);
+    // Slide the bar off while scrolling down; bring it back on the way up.
+    // Stay visible at the top, and while the phone menu is open (a transform
+    // would also pull the fixed menu off screen).
+    const y = scrollY;
+    const dy = y - lastY;
+    let hide;
+    if (nav.classList.contains('open') || y < 8) hide = false;
+    else if (dy > 8) hide = true;
+    else if (dy < -8) hide = false;
+    else return;
+    if (nav.classList.contains('nav-hidden') !== hide) nav.classList.toggle('nav-hidden', hide); // no write when nothing changes
+    lastY = y;
+  };
   const scheduleNav = () => {
     if (navFrame) return;
-    navFrame = requestAnimationFrame(() => { navFrame = 0; paintNav(); });
+    navFrame = requestAnimationFrame(frame);
   };
 
   // Phone menu: hamburger opens a full-screen list; any link, Escape or the X closes it.
@@ -112,20 +139,6 @@ if (nav) {
   addEventListener('resize', scheduleNav, { passive: true });
   addEventListener('load', paintNav);
   paintNav();
-
-  // Slide the bar off while scrolling down; bring it back on the way up.
-  // Stay visible at the top, and while the phone menu is open (a transform
-  // would also pull the fixed menu off screen).
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    const dy = y - lastY;
-    if (nav.classList.contains('open') || y < 8) nav.classList.remove('nav-hidden');
-    else if (dy > 8) nav.classList.add('nav-hidden');
-    else if (dy < -8) nav.classList.remove('nav-hidden');
-    else return;
-    lastY = y;
-  }, { passive: true });
 }
 
 
@@ -756,17 +769,52 @@ if (photoInput) {
   if (!items.length || !('IntersectionObserver' in window)) return;
   const phone = window.matchMedia('(max-width: 900px)');
   let io = null;
+  let nearIo = null;
+  // Color photo underneath, black-and-white copy on top that fades out (opacity only, no filter animation).
+  // The copy is a pre-made grayscale file in images/timeline/m/ named after the photo.
+  function addBw() {
+    items.forEach(item => {
+      const shot = item.querySelector('.story-shot');
+      const img = shot && shot.querySelector('img:not(.story-bw)');
+      if (!img || shot.classList.contains('has-bw')) return;
+      const name = (img.getAttribute('src') || '').split('/').pop().replace(/\.\w+$/, '');
+      const bw = new Image();
+      bw.className = 'story-bw';
+      bw.alt = '';
+      bw.setAttribute('aria-hidden', 'true');
+      bw.decoding = 'async';
+      // only switch the photo to its copy once that file has loaded, so there is never a flash of color
+      bw.onload = () => { shot.appendChild(bw); shot.classList.add('has-bw'); };
+      bw.src = `images/timeline/m/${name}-bw.webp`;
+    });
+  }
+  function removeBw() {
+    document.querySelectorAll('#story .story-bw').forEach(el => el.remove());
+    document.querySelectorAll('#story .story-shot.has-bw').forEach(el => el.classList.remove('has-bw'));
+  }
   function start() {
     if (io || !phone.matches) return;
+    addBw();
     io = new IntersectionObserver(entries => {
       entries.forEach(e => e.target.classList.toggle('is-current', e.isIntersecting));
     }, { rootMargin: '-30% 0px -30% 0px' });
     items.forEach(el => io.observe(el));
+    // Photos within a screen of the viewport get their layer ready (CSS will-change on .is-near) and
+    // their pixels decoded ahead of time, so the first fade and the scroll in don't stall on iPhone.
+    nearIo = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        e.target.classList.toggle('is-near', e.isIntersecting);
+        if (e.isIntersecting) e.target.querySelectorAll('img').forEach(i => i.decode && i.decode().catch(() => {}));
+      });
+    }, { rootMargin: '100% 0px 100% 0px' });
+    items.forEach(el => nearIo.observe(el));
   }
   function stop() {
     if (!io) return;
     io.disconnect(); io = null;
-    items.forEach(el => el.classList.remove('is-current'));
+    if (nearIo) { nearIo.disconnect(); nearIo = null; }
+    items.forEach(el => el.classList.remove('is-current', 'is-near'));
+    removeBw();
   }
   phone.addEventListener('change', () => (phone.matches ? start() : stop()));
   start();
