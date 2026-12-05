@@ -2415,3 +2415,15 @@ body.home #rsvp-cta {
   /* last panel: keep its button above the toolbar */
   body.home #rsvp-cta { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Welcome screen on phones: Safari tints the status bar and toolbar from the body colour,
+   so while the welcome screen is up the body is the welcome photo's dark tone, not beige. */
+@media (max-width: 900px) {
+  html.gate, html.gate body { background: #1a1814; }
+  html.gate .welcome {
+    top: calc(-1 * env(safe-area-inset-top, 0px));
+    bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
+    height: auto;
+    min-height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+}
