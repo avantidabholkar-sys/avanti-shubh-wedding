@@ -2707,3 +2707,42 @@ body.home #rsvp-cta {
 }
 .flights-form .flight-details-body { padding-top: 3.4rem; }
 .flights-form .flight-details-body > .eyebrow:not(:first-child) { margin-top: 3.75rem; }
+
+/* Flights: screenshot autofill (preview) */
+.flight-card .rsvp-photo-drop.is-reading { cursor: progress; border-style: solid; border-color: rgb(121 115 77 / .45); }
+.rsvp-photo-drop.is-reading .rsvp-photo-action {
+  display: inline-flex; align-items: center; gap: .65rem;
+  font-size: 1.25rem; color: var(--muted);
+}
+.rsvp-photo-drop.is-reading .rsvp-photo-action::before {
+  content: ""; width: 1.05rem; height: 1.05rem; flex: none;
+  border: 2px solid rgb(121 115 77 / .25); border-top-color: var(--olive); border-radius: 50%;
+  animation: fl-spin .8s linear infinite;
+}
+.rsvp-photo-drop.is-reading .rsvp-photo-name { display: none; }
+@keyframes fl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rsvp-photo-drop.is-reading .rsvp-photo-action::before { animation-duration: 2.4s; } }
+.flight-read-note, .flight-auto-note {
+  margin: .9rem 0 0;
+  font: 400 .875rem/1.45 "Barlow", var(--sans, sans-serif);
+  color: var(--muted);
+}
+.flight-read-note[hidden], .flight-auto-note[hidden] { display: none; }
+.flights-form .flight-details-body > .flight-auto-note {
+  margin: 0 0 -1.4rem;
+  padding: .7rem .9rem;
+  border-radius: 10px;
+  background: rgb(121 115 77 / .08);
+}
+.flights-form .field.is-auto input:not([type=hidden]),
+.flights-form .field.is-auto .al-btn {
+  background: #f3f0e2;
+  border-color: rgb(121 115 77 / .55);
+}
+.flights-form .flight-details-body .field.is-auto > label { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.flights-form .flight-details-body .field.is-auto > label::after {
+  content: "From your screenshot";
+  font-size: .72rem;
+  color: var(--olive);
+  white-space: nowrap;
+}

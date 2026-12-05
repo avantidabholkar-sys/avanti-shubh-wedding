@@ -226,6 +226,72 @@
     });
   }
 
+  // Screenshot autofill (PREVIEW): the screenshot is shrunk and sent to a small worker that reads it
+  // with a vision model and returns the Cancun arrival and departure legs. Only empty fields are
+  // filled, each one is marked until the guest edits it, and times are checked against the schedule.
+  const READER = 'https://wedding-flight-reader-preview.avanti-shubh.workers.dev/api/read-flight';
+  const CODE_TO_NAME = Object.fromEntries(AIRLINES);
+
+  async function readOne(file) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25000);
+    try {
+      const body = new FormData();
+      body.append('file', await shrinkPhoto(file));
+      const r = await fetch(READER, { method: 'POST', body, signal: ctrl.signal });
+      return r.ok ? await r.json() : null;
+    } catch { return null; } finally { clearTimeout(timer); }
+  }
+
+  function airlineName(leg, sched) {
+    if (sched && (sched[6] || sched[0]) && CODE_TO_NAME[sched[6] || sched[0]]) return CODE_TO_NAME[sched[6] || sched[0]];
+    if (CODE_TO_NAME[leg.code]) return CODE_TO_NAME[leg.code];
+    const n = (leg.airline || '').toLowerCase();
+    const hit = AIRLINES.find(([, name]) => n && (n.startsWith(name.toLowerCase()) || name.toLowerCase().startsWith(n)));
+    return hit ? hit[1] : leg.airline || '';
+  }
+
+  function fillLeg(card, key, leg, data) {
+    if (!leg) return 0;
+    const q = sel => card.el.querySelector(sel);
+    const sched = data && leg.flight && data[key === 'arr' ? 'arrivals' : 'departures'].find(r => r[1] === leg.flight);
+    let n = 0;
+    const mark = input => { input.closest('.field').classList.add('is-auto'); n++; };
+    const airlineInput = q(`input[data-k="${key}Airline"]`);
+    const name = airlineName(leg, sched);
+    if (name && !airlineInput.value) { airlineInput.closest('[data-al]').setAirline(name); mark(airlineInput); }
+    const set = (k, v) => { const i = q(`input[data-k="${key}${k}"]`); if (v && !i.value) { i.value = v; mark(i); } };
+    set('Flight', leg.flight);
+    set('Date', leg.date);
+    set('Time', leg.time || (sched && sched[4]));
+    return n;
+  }
+
+  async function readScreenshots(card, added) {
+    const drop = card.el.querySelector('.rsvp-photo-drop');
+    const action = drop.querySelector('.rsvp-photo-action');
+    const note = card.el.querySelector('[data-read-note]');
+    note.hidden = true;
+    drop.classList.add('is-reading');
+    drop.setAttribute('aria-busy', 'true');
+    action.textContent = 'Reading your flight details…';
+    const [results, data] = await Promise.all([Promise.all(added.map(p => readOne(p.file))), loadCunFlights()]);
+    drop.classList.remove('is-reading');
+    drop.removeAttribute('aria-busy');
+    card.picker.render();
+    if (!card.el.isConnected) return;
+    const pickLeg = k => (results.find(r => r && r[k]) || {})[k];
+    const filled = fillLeg(card, 'arr', pickLeg('arrival'), data) + fillLeg(card, 'dep', pickLeg('departure'), data);
+    if (filled) {
+      card.el.querySelector('[data-auto-note]').hidden = false;
+      card.el.querySelector('.flight-details').open = true;
+      clearMiss(card);
+    } else if (!results.some(r => r && (r.arrival || r.departure))) {
+      note.textContent = 'We couldn’t read the flight details from that screenshot. It’s still attached, so you can send it as is or add the details below.';
+      note.hidden = false;
+    }
+  }
+
   function buildCard() {
     const n = ++counter;
     const id = `fl${n}`;
@@ -254,10 +320,12 @@
           <span class="rsvp-photo-name" hidden></span>
         </label>
         <ul class="rsvp-photo-thumbs" hidden aria-label="Screenshots you’ve added"></ul>
+        <p class="flight-read-note" data-read-note role="status" hidden></p>
         <p class="rsvp-photo-error" role="alert" hidden></p>
         <details class="flight-details">
           <summary>Enter details instead</summary>
           <div class="flight-details-body">
+            <p class="flight-auto-note" data-auto-note hidden>Filled in from your screenshot. Please check everything and fix anything that’s off.</p>
             <p class="eyebrow">Arrival</p>
             <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'arr').slice(0, 2).map(f => f[0].endsWith('Airline') ? airlineHtml(id, f[0]) : fieldHtml(id, ...f)).join('')}</div>
             <div class="flight-row">${DETAIL_FIELDS.filter(f => f[3] === 'arr').slice(2).map(f => fieldHtml(id, ...f)).join('')}</div>
@@ -280,15 +348,21 @@
       nameEl: drop.querySelector('.rsvp-photo-name'),
       actionEl: drop.querySelector('.rsvp-photo-action'),
       errorEl: el.querySelector('.rsvp-photo-error'),
-    }, { addLabel: 'Upload a screenshot', moreLabel: 'Add another screenshot', noun: 'screenshot' });
+    }, { addLabel: 'Upload a screenshot', moreLabel: 'Add another screenshot', noun: 'screenshot', onAdd: added => readScreenshots(card, added) });
     el.querySelectorAll('[data-al]').forEach(initAirline);
     el.querySelectorAll('input[data-fn]').forEach(i => initFlightNumber(i, el));
     const card = { el, id, picker, flightId: newFlightId(), done: false };
     el.querySelector('.flight-remove').addEventListener('click', () => removeCard(card));
-    el.addEventListener('input', () => clearMiss(card));
+    el.addEventListener('input', e => {
+      clearMiss(card);
+      const f = e.target.closest('.field.is-auto');
+      if (f) f.classList.remove('is-auto');
+    });
     el.addEventListener('change', e => {
       clearMiss(card);
       if (e.target.closest('[data-who]')) refreshWho(card);
+      const al = e.target.closest('[data-al]');
+      if (al) al.closest('.field').classList.remove('is-auto');
     });
     cards.push(card);
     renderWho(card);
