@@ -31,14 +31,20 @@
 
   // Airline picker: a listbox with logos (a native select can't show images). The chosen name goes
   // into a hidden input with data-k, so the CRM and Google Form still get the airline name.
+  // Airlines that operate their own scheduled passenger flights into Cancun (from data/cun-flights.json).
   const AIRLINES = [
     ['AA', 'American Airlines'], ['DL', 'Delta'], ['UA', 'United'], ['WN', 'Southwest'], ['B6', 'JetBlue'],
-    ['AS', 'Alaska Airlines'], ['NK', 'Spirit'], ['F9', 'Frontier'], ['SY', 'Sun Country'],
-    ['AM', 'Aeromexico'], ['AC', 'Air Canada'], ['AF', 'Air France'], ['TS', 'Air Transat'], ['AV', 'Avianca'],
-    ['BA', 'British Airways'], ['DE', 'Condor'], ['CM', 'Copa Airlines'], ['EK', 'Emirates'], ['IB', 'Iberia'],
-    ['KL', 'KLM'], ['LH', 'Lufthansa'], ['VS', 'Virgin Atlantic'], ['VB', 'Viva Aerobus'], ['Y4', 'Volaris'], ['WS', 'WestJet'],
+    ['AS', 'Alaska Airlines'], ['F9', 'Frontier'], ['SY', 'Sun Country'], ['MX', 'Breeze Airways'],
+    ['EI', 'Aer Lingus'], ['AR', 'Aerolineas Argentinas'], ['AM', 'Aeromexico'], ['AC', 'Air Canada'], ['TX', 'Air Caraibes'],
+    ['UX', 'Air Europa'], ['AF', 'Air France'], ['TS', 'Air Transat'], ['DM', 'Arajet'], ['AV', 'Avianca'],
+    ['BA', 'British Airways'], ['DE', 'Condor'], ['V0', 'Conviasa'], ['CM', 'Copa Airlines'], ['4Y', 'Discover Airlines'],
+    ['WK', 'Edelweiss'], ['F8', 'Flair Airlines'], ['E9', 'Iberojet'], ['KL', 'KLM'], ['LA', 'LATAM'],
+    ['LO', 'LOT Polish Airlines'], ['NO', 'Neos'], ['PD', 'Porter Airlines'], ['9N', 'Tropic Air'], ['BY', 'TUI Airways'],
+    ['OR', 'TUI fly Netherlands'], ['TK', 'Turkish Airlines'], ['VS', 'Virgin Atlantic'], ['VB', 'Viva Aerobus'],
+    ['Y4', 'Volaris'], ['WS', 'WestJet'], ['2W', 'World2Fly'],
   ];
-  const HAS_LOGO = new Set(AIRLINES.map(a => a[0])); // every listed airline has images/airlines/<code>.png
+  const NO_LOGO = new Set(['V0', '9N']); // no reliable logo found: show the code in a circle
+  const HAS_LOGO = new Set(AIRLINES.map(a => a[0]).filter(c => !NO_LOGO.has(c)));
   const logoHtml = code => HAS_LOGO.has(code)
     ? `<img src="images/airlines/${code}.png" alt="" width="28" height="28" loading="lazy">`
     : `<span class="al-dot" aria-hidden="true">${code}</span>`;
@@ -139,7 +145,7 @@
         const now = Date.now();
         typed = (now - typedAt > 700 ? '' : typed) + e.key.toLowerCase();
         typedAt = now;
-        const i = opts.findIndex(o => o.textContent.trim().toLowerCase().startsWith(typed));
+        const i = opts.findIndex(o => o.lastElementChild.textContent.trim().toLowerCase().startsWith(typed));
         if (i >= 0) setActive(i);
       }
     });
@@ -148,7 +154,7 @@
   // Flight number suggestions from data/cun-flights.json: typical flights into and out of Cancun
   // (gathered from one week of public schedules). Typing anything else still works.
   let cunFlights = null;
-  const loadCunFlights = () => cunFlights || (cunFlights = fetch('data/cun-flights.json?v=1').then(r => r.json()).catch(() => null));
+  const loadCunFlights = () => cunFlights || (cunFlights = fetch('data/cun-flights.json?v=2').then(r => r.json()).catch(() => null));
   const NAME_TO_CODE = Object.fromEntries(AIRLINES.map(([c, n]) => [n, c]));
   const fmt12 = t => { const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 
@@ -170,9 +176,11 @@
     };
     const pick = i => {
       const r = rows[i]; if (!r) return;
-      const [code, flight, , , time] = r;
+      const [code, flight, , , time, , opCode] = r;
       input.value = flight;
-      if (!airlineValue()) airlineRoot.setAirline(cunFlights_data.airlines[code] || code);
+      // a codeshare number sets the airline that actually flies it
+      const airlineCode = opCode || code;
+      if (!airlineValue()) airlineRoot.setAirline(cunFlights_data.airlines[airlineCode] || airlineCode);
       if (timeInput && !timeInput.value) timeInput.value = time;
       close();
       input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -184,15 +192,15 @@
       cunFlights_data = await loadCunFlights();
       if (!cunFlights_data || input.value.toUpperCase().replace(/\s+/g, '') !== q) return;
       const airline = airlineValue();
-      const code = NAME_TO_CODE[airline] || Object.keys(cunFlights_data.airlines).find(c => cunFlights_data.airlines[c] === airline);
+      const code = NAME_TO_CODE[airline];
       const digitsOnly = /^\d+$/.test(q);
       rows = cunFlights_data[leg === 'arr' ? 'arrivals' : 'departures'].filter(r => {
-        if (code && r[0] !== code) return false;
+        if (code && r[0] !== code && r[6] !== code) return false; // r[6]: operating airline of a codeshare
         const flat = r[1].replace(' ', '');
         return flat.startsWith(q) || (digitsOnly && r[1].split(' ')[1].startsWith(q));
       }).slice(0, 8);
       if (!rows.length) { close(); return; }
-      list.innerHTML = rows.map((r, i) => `<li role="option" id="${list.id}-${i}" aria-selected="false"><b>${r[1]}</b><span class="fn-where">${r[2]} ${r[3]}</span><span class="fn-time">${fmt12(r[4])}</span></li>`).join('');
+      list.innerHTML = rows.map((r, i) => `<li role="option" id="${list.id}-${i}" aria-selected="false"><b>${r[1]}</b><span class="fn-where">${r[2]} ${r[3]}${r[6] ? ` · ${cunFlights_data.airlines[r[6]] || r[6]}` : ''}</span><span class="fn-time">${fmt12(r[4])}</span></li>`).join('');
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
       active = -1;
