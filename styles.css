@@ -2599,3 +2599,12 @@ body.home #rsvp-cta {
 .flight-card .flight-who-type[hidden] { display: none; }
 .flight-title::after { display: none; }
 .flight-add-wrap[hidden] { display: none; }
+/* Flights page details: field labels in the small sans serif, normal case */
+.flights-form .flight-details-body .field > label {
+  margin: 0 0 .45rem;
+  font: 400 .8125rem/1.3 var(--serif);
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--muted);
+}
+.flights-form .flight-details-body > .field { margin-top: 1.4rem; }
