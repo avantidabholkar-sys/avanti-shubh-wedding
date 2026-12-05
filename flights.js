@@ -126,6 +126,12 @@
       other.value = name;
       choose(opts.find(x => x.hasAttribute('data-other')), true);
     };
+    // Back to "Select airline" (used when an autofilled screenshot is removed).
+    root.clearAirline = () => {
+      opts.forEach(x => x.setAttribute('aria-selected', 'false'));
+      btn.querySelector('.al-val').innerHTML = '<span class="al-ph">Select airline</span>';
+      other.value = ''; other.hidden = true; value.value = '';
+    };
     other.addEventListener('input', () => { value.value = other.value.trim(); });
     btn.addEventListener('click', () => (list.hidden ? open() : closeSelect(true)));
     btn.addEventListener('keydown', e => {
@@ -226,10 +232,10 @@
     });
   }
 
-  // Screenshot autofill (PREVIEW): the screenshot is shrunk and sent to a small worker that reads it
+  // Screenshot autofill: the screenshot is shrunk and sent to a small worker that reads it
   // with a vision model and returns the Cancun arrival and departure legs. Only empty fields are
   // filled, each one is marked until the guest edits it, and times are checked against the schedule.
-  const READER = 'https://wedding-flight-reader-preview.avanti-shubh.workers.dev/api/read-flight';
+  const READER = `${CRM_BASE}/api/read-flight`;
   const CODE_TO_NAME = Object.fromEntries(AIRLINES);
 
   async function readOne(file) {
@@ -251,12 +257,12 @@
     return hit ? hit[1] : leg.airline || '';
   }
 
-  function fillLeg(card, key, leg, data) {
+  function fillLeg(card, key, leg, data, item) {
     if (!leg) return 0;
     const q = sel => card.el.querySelector(sel);
     const sched = data && leg.flight && data[key === 'arr' ? 'arrivals' : 'departures'].find(r => r[1] === leg.flight);
     let n = 0;
-    const mark = input => { input.closest('.field').classList.add('is-auto'); n++; };
+    const mark = input => { input.closest('.field').classList.add('is-auto'); (item.filled = item.filled || []).push(input); n++; };
     const airlineInput = q(`input[data-k="${key}Airline"]`);
     const name = airlineName(leg, sched);
     if (name && !airlineInput.value) { airlineInput.closest('[data-al]').setAirline(name); mark(airlineInput); }
@@ -265,6 +271,20 @@
     set('Date', leg.date);
     set('Time', leg.time || (sched && sched[4]));
     return n;
+  }
+
+  // Removing a screenshot clears the fields it filled, unless the guest has edited them since.
+  function unfill(card, item) {
+    (item.filled || []).forEach(input => {
+      const field = input.closest('.field');
+      if (!field.classList.contains('is-auto')) return;
+      field.classList.remove('is-auto');
+      const al = input.closest('[data-al]');
+      if (al) al.clearAirline(); else input.value = '';
+    });
+    item.filled = [];
+    if (!card.el.querySelector('.field.is-auto')) card.el.querySelector('[data-auto-note]').hidden = true;
+    if (!card.picker.items.length) card.el.querySelector('[data-read-note]').hidden = true;
   }
 
   async function readScreenshots(card, added) {
@@ -280,13 +300,16 @@
     drop.removeAttribute('aria-busy');
     card.picker.render();
     if (!card.el.isConnected) return;
-    const pickLeg = k => (results.find(r => r && r[k]) || {})[k];
-    const filled = fillLeg(card, 'arr', pickLeg('arrival'), data) + fillLeg(card, 'dep', pickLeg('departure'), data);
+    const live = added.map((p, i) => [p, results[i]]).filter(([p]) => !p.removed);
+    const pickLeg = k => live.find(([, r]) => r && r[k]) || [];
+    const fill = (key, k) => { const [p, r] = pickLeg(k); return p ? fillLeg(card, key, r[k], data, p) : 0; };
+    const filled = fill('arr', 'arrival') + fill('dep', 'departure');
+    if (!live.length) return;
     if (filled) {
       card.el.querySelector('[data-auto-note]').hidden = false;
       card.el.querySelector('.flight-details').open = true;
       clearMiss(card);
-    } else if (!results.some(r => r && (r.arrival || r.departure))) {
+    } else if (!live.some(([, r]) => r && (r.arrival || r.departure))) {
       note.textContent = 'We couldn’t read the flight details from that screenshot. It’s still attached, so you can send it as is or add the details below.';
       note.hidden = false;
     }
@@ -348,7 +371,7 @@
       nameEl: drop.querySelector('.rsvp-photo-name'),
       actionEl: drop.querySelector('.rsvp-photo-action'),
       errorEl: el.querySelector('.rsvp-photo-error'),
-    }, { addLabel: 'Upload a screenshot', moreLabel: 'Add another screenshot', noun: 'screenshot', onAdd: added => readScreenshots(card, added) });
+    }, { addLabel: 'Upload a screenshot', moreLabel: 'Add another screenshot', noun: 'screenshot', onAdd: added => readScreenshots(card, added), onRemove: item => unfill(card, item) });
     el.querySelectorAll('[data-al]').forEach(initAirline);
     el.querySelectorAll('input[data-fn]').forEach(i => initFlightNumber(i, el));
     const card = { el, id, picker, flightId: newFlightId(), done: false };

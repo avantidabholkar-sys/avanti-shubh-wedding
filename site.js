@@ -821,7 +821,7 @@ const isPhotoFile = f => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp
 
 // A photo picker: thumbnails right away (object URLs), a remove button on each, and a list of
 // { file, url, sent } items to upload later. Used by the RSVP form and by each flight card.
-// els: { input, thumbs, nameEl, actionEl, errorEl }, opts: { addLabel, moreLabel, noun, limit, onAdd(newItems) }
+// els: { input, thumbs, nameEl, actionEl, errorEl }, opts: { addLabel, moreLabel, noun, limit, onAdd(newItems), onRemove(item) }
 function makePhotoPicker(els, opts = {}) {
   const { input, thumbs, nameEl, actionEl, errorEl } = els;
   const limit = opts.limit || RSVP_PHOTO_LIMIT;
@@ -858,8 +858,10 @@ function makePhotoPicker(els, opts = {}) {
       x.addEventListener('click', () => {
         URL.revokeObjectURL(p.url);
         items.splice(items.indexOf(p), 1);
+        p.removed = true;
         showError('');
         render();
+        if (opts.onRemove) opts.onRemove(p);
       });
       li.append(img, x);
       return li;
