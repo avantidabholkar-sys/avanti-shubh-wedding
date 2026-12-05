@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=80">
+  <link rel="stylesheet" href="styles.css?v=81">
 </head>
 <body>
 
@@ -68,13 +68,15 @@
     </div>
 
     <div class="rsvp-photo">
-      <p class="eyebrow">Photo</p>
-      <p>If you’d like, share a favorite photo with one or both of us, from now or from when we were kids.</p>
+      <p class="eyebrow">Photos</p>
+      <p>If you’d like, share a favorite photo or two with one or both of us, from now or from when we were kids.</p>
       <label class="rsvp-photo-drop">
-        <input id="rsvp-photo" type="file" accept="image/*">
-        <span class="rsvp-photo-action">Add a photo</span>
+        <input id="rsvp-photo" type="file" accept="image/*,.heic,.heif" multiple>
+        <span class="rsvp-photo-action">Add photos</span>
         <span class="rsvp-photo-name" hidden></span>
       </label>
+      <ul class="rsvp-photo-thumbs" id="rsvp-photo-thumbs" aria-label="Photos you’ve added" hidden></ul>
+      <p class="rsvp-photo-error" role="alert" hidden></p>
     </div>
 
     <p class="form-error" hidden>Please fill in the highlighted fields.</p>
@@ -89,6 +91,6 @@
   </div>
 </main>
 
-<script src="site.js?v=23"></script>
+<script src="site.js?v=24"></script>
 </body>
 </html>

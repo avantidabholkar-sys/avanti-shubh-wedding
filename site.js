@@ -462,6 +462,18 @@ document.querySelectorAll('.rsvp-form').forEach(rsvp => {
     }
     button.disabled = true;
     button.textContent = 'Sending…';
+    if (rsvp.querySelector('#rsvp-photo') && rsvpPhotos.some(p => !p.sent)) {
+      showPhotoError('');
+      // Photos go first, so a failed upload never leaves a reply sent without the photos the guest meant to include.
+      const problem = await sendRsvpPhotos(rsvp, (i, total) => { button.textContent = total > 1 ? `Sending photo ${i} of ${total}…` : 'Sending photo…'; });
+      if (problem) {
+        showPhotoError(problem);
+        photoError.scrollIntoView({ block: 'center' });
+        button.disabled = false;
+        button.textContent = original;
+        return;
+      }
+    }
     try {
       // ponytail: Google Forms answers with an opaque no-cors response, so a resolved fetch counts as sent.
       await fetch(rsvp.action, { method: 'POST', mode: 'no-cors', body: new FormData(rsvp) });
@@ -800,20 +812,154 @@ function initCarousels() {
 
 initCarousels();
 
+// RSVP photos: thumbnails right away (object URLs), shrunk in the browser, then sent to the guest CRM on submit.
+const CRM_BASE = 'https://wedding-guest-crm.avanti-shubh.workers.dev';
+const RSVP_PHOTO_LIMIT = 6;
+const rsvpPhotos = []; // { id, file, url, sent }
 const photoInput = document.getElementById('rsvp-photo');
+const photoThumbs = document.getElementById('rsvp-photo-thumbs');
+const photoError = document.querySelector('.rsvp-photo-error');
+
+const isPhotoFile = f => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp|gif)$/i.test(f.name);
+
+function showPhotoError(msg) {
+  if (!photoError) return;
+  photoError.textContent = msg || '';
+  photoError.hidden = !msg;
+}
+
+function renderPhotoThumbs() {
+  if (!photoInput || !photoThumbs) return;
+  const label = photoInput.closest('.rsvp-photo-drop');
+  const name = label?.querySelector('.rsvp-photo-name');
+  const action = label?.querySelector('.rsvp-photo-action');
+  photoThumbs.hidden = rsvpPhotos.length === 0;
+  photoThumbs.replaceChildren(...rsvpPhotos.map(p => {
+    const li = document.createElement('li');
+    li.className = 'rsvp-thumb';
+    const img = document.createElement('img');
+    img.alt = '';
+    img.decoding = 'async';
+    img.src = p.url;
+    // Browsers that can't draw this format (HEIC outside Safari) show a tile with the file name instead.
+    img.addEventListener('error', () => {
+      const tile = document.createElement('span');
+      tile.className = 'rsvp-thumb-ph';
+      tile.textContent = p.file.name;
+      img.replaceWith(tile);
+    });
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'rsvp-thumb-x';
+    x.setAttribute('aria-label', `Remove ${p.file.name}`);
+    x.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>';
+    x.addEventListener('click', () => {
+      URL.revokeObjectURL(p.url);
+      rsvpPhotos.splice(rsvpPhotos.indexOf(p), 1);
+      showPhotoError('');
+      renderPhotoThumbs();
+    });
+    li.append(img, x);
+    return li;
+  }));
+  if (name) {
+    name.hidden = rsvpPhotos.length === 0;
+    name.textContent = rsvpPhotos.length === 1 ? '1 photo added' : `${rsvpPhotos.length} photos added`;
+  }
+  if (action) action.textContent = rsvpPhotos.length ? 'Add more photos' : 'Add photos';
+}
+
 if (photoInput) {
   photoInput.addEventListener('change', () => {
-    const name = photoInput.closest('.rsvp-photo-drop')?.querySelector('.rsvp-photo-name');
-    const file = photoInput.files && photoInput.files[0];
-    if (!name) return;
-    if (file) {
-      name.hidden = false;
-      name.textContent = file.name;
-    } else {
-      name.hidden = true;
-      name.textContent = '';
+    showPhotoError('');
+    let skipped = 0;
+    for (const file of [...photoInput.files]) {
+      if (!isPhotoFile(file)) { skipped++; continue; }
+      if (rsvpPhotos.some(p => p.file.name === file.name && p.file.size === file.size && p.file.lastModified === file.lastModified)) continue;
+      if (rsvpPhotos.length >= RSVP_PHOTO_LIMIT) { skipped++; continue; }
+      rsvpPhotos.push({ id: Math.random().toString(36).slice(2), file, url: URL.createObjectURL(file), sent: false });
     }
+    photoInput.value = ''; // so the same file can be picked again after removing it
+    if (skipped) showPhotoError(`You can add up to ${RSVP_PHOTO_LIMIT} photos, and only pictures.`);
+    renderPhotoThumbs();
   });
+}
+
+// Shrink to about 2000px on the long side as a JPEG. Falls back to the original when the browser
+// can't decode it (HEIC outside Safari), which the CRM accepts as is.
+async function shrinkPhoto(file) {
+  const MAX = 2000;
+  let bmp;
+  try {
+    bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  } catch {
+    try {
+      bmp = await new Promise((ok, no) => {
+        const img = new Image();
+        const u = URL.createObjectURL(file);
+        img.onload = () => { URL.revokeObjectURL(u); ok(img); };
+        img.onerror = () => { URL.revokeObjectURL(u); no(); };
+        img.src = u;
+      });
+    } catch { return file; }
+  }
+  const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+  const scale = Math.min(1, MAX / Math.max(w, h));
+  if (scale === 1 && file.type === 'image/jpeg' && file.size <= 1.5 * 1024 * 1024) return file;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(w * scale));
+  canvas.height = Math.max(1, Math.round(h * scale));
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  if (bmp.close) bmp.close();
+  const blob = await new Promise(ok => canvas.toBlob(ok, 'image/jpeg', 0.85));
+  if (!blob || (scale === 1 && blob.size >= file.size)) return file;
+  return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+}
+
+// Sends one image to the guest CRM (shrunk first). Shared by the RSVP photos and, later, flight screenshots.
+// opts: { code (household code), names, kind: 'rsvp' | 'flight', flightId }.
+// Returns '' when it went through, otherwise a message to show the guest.
+async function uploadGuestPhoto(file, opts = {}) {
+  try {
+    const upload = await shrinkPhoto(file);
+    if (upload.size > 7.5 * 1024 * 1024) return `${file.name} is too large to send. Please remove it or pick a smaller one.`;
+    const body = new FormData();
+    body.append('code', opts.code || '');
+    body.append('names', opts.names || '');
+    body.append('kind', opts.kind || 'rsvp');
+    if (opts.flightId) body.append('flightId', opts.flightId);
+    body.append('photo', upload, upload.name);
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 90000);
+    let res;
+    try { res = await fetch(`${CRM_BASE}/api/photos`, { method: 'POST', body, signal: ctl.signal }); }
+    finally { clearTimeout(timer); }
+    if (res.ok) return '';
+    if (res.status === 415) return `${file.name} doesn’t look like a photo we can accept. Please remove it.`;
+    if (res.status === 413) return `${file.name} is too large to send. Please remove it or pick a smaller one.`;
+    throw new Error(String(res.status));
+  } catch {
+    return 'Your photos didn’t send. Please check your connection and try again, or remove them to send your reply without photos.';
+  }
+}
+
+// Sends each not-yet-sent RSVP photo. Returns an error message, or '' when all went through.
+async function sendRsvpPhotos(rsvp, onProgress) {
+  const code = rsvp.querySelector('input[data-code]')?.value || localStorage.getItem('g') || '';
+  const names = document.getElementById('rsvp-name')?.value || '';
+  const todo = rsvpPhotos.filter(p => !p.sent);
+  let n = 0;
+  for (const p of todo) {
+    n++;
+    onProgress?.(n, todo.length);
+    const problem = await uploadGuestPhoto(p.file, { code, names, kind: 'rsvp' });
+    if (problem) return problem;
+    p.sent = true;
+  }
+  return '';
 }
 
 // Phones have no hover, so each "Best year of our lives" photo turns from black and white to color

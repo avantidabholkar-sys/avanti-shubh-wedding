@@ -2280,6 +2280,66 @@ body.home #rsvp-cta {
   outline-offset: 3px;
 }
 
+.rsvp-form .rsvp-photo-drop { display: flex; }
+.rsvp-photo-thumbs {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: .7rem;
+}
+.rsvp-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #faf3e9;
+  border: 1px solid rgb(121 115 77 / .35);
+}
+.rsvp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rsvp-thumb-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem;
+  text-align: center;
+  font: 400 .85rem/1.25 var(--serif);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.rsvp-thumb-x {
+  position: absolute;
+  top: .3rem;
+  right: .3rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(46 38 34 / .72);
+  color: #fff;
+  cursor: pointer;
+}
+.rsvp-thumb-x:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 2px;
+}
+.rsvp-photo-error {
+  margin: .9rem 0 0;
+  font: 400 1.125rem/1.4 var(--serif);
+  color: #8a2f1f;
+}
+
 /* Phone fixes (Dec 4, 2026 preview)
    1. Panels use the large viewport (lvh) so they fill the screen once the browser bars tuck away;
       svh left a strip of the next panel showing under every panel on iPhone.
