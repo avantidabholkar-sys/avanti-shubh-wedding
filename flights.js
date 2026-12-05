@@ -11,10 +11,10 @@
   let counter = 0;
 
   const DETAIL_FIELDS = [
-    ['arrDate', 'Date', 'date', 'arr'], ['arrTime', 'Time', 'time', 'arr'],
     ['arrAirline', 'Airline', 'text', 'arr'], ['arrFlight', 'Flight number', 'text', 'arr'],
-    ['depDate', 'Date', 'date', 'dep'], ['depTime', 'Time', 'time', 'dep'],
+    ['arrDate', 'Date', 'date', 'arr'], ['arrTime', 'Time', 'time', 'arr'],
     ['depAirline', 'Airline', 'text', 'dep'], ['depFlight', 'Flight number', 'text', 'dep'],
+    ['depDate', 'Date', 'date', 'dep'], ['depTime', 'Time', 'time', 'dep'],
   ];
 
   const fieldHtml = (id, key, label, type) => `
@@ -37,6 +37,7 @@
       <div class="rsvp-card-section">
         <p class="eyebrow">Who’s on this flight</p>
         <div class="pills" data-who></div>
+        <p class="flight-who-none" data-who-none hidden>Everyone is already on a flight.</p>
         <div class="field flight-who-type" hidden>
           <label for="${id}-names">Names</label>
           <input id="${id}-names" type="text" data-typed autocomplete="off" placeholder="Separate names with commas">
@@ -81,9 +82,12 @@
     const card = { el, id, picker, flightId: newFlightId(), done: false };
     el.querySelector('.flight-remove').addEventListener('click', () => removeCard(card));
     el.addEventListener('input', () => clearMiss(card));
-    el.addEventListener('change', () => clearMiss(card));
-    renderWho(card);
+    el.addEventListener('change', e => {
+      clearMiss(card);
+      if (e.target.closest('[data-who]')) refreshWho(card);
+    });
     cards.push(card);
+    renderWho(card);
     host.appendChild(el);
     retitle();
     return card;
@@ -103,32 +107,44 @@
     cards.splice(cards.indexOf(card), 1);
     card.el.remove();
     retitle();
+    refreshWho();
   }
 
   function clearMiss(card) {
     card.el.querySelectorAll('[data-miss-who], [data-miss-content]').forEach(p => { p.hidden = true; });
   }
 
+  // A person can be on one flight only: chips checked on one card are left off every other card.
+  const checkedOn = card => [...card.el.querySelectorAll('[data-who] input:checked')].map(i => i.value);
+
   function renderWho(card) {
     const pills = card.el.querySelector('[data-who]');
     const typed = card.el.querySelector('.flight-who-type');
-    const checked = new Set([...pills.querySelectorAll('input:checked')].map(i => i.value));
+    const none = card.el.querySelector('[data-who-none]');
+    const checked = new Set(checkedOn(card));
+    const taken = new Set(cards.filter(c => c !== card).flatMap(checkedOn));
     pills.replaceChildren();
+    none.hidden = true;
     if (household && household.length) {
       typed.hidden = true;
-      household.forEach(name => {
+      const open = household.filter(name => !taken.has(name));
+      open.forEach(name => {
         const label = document.createElement('label');
         const box = document.createElement('input');
         box.type = 'checkbox';
         box.value = name;
-        box.checked = checked.has(name) || household.length === 1;
+        box.checked = checked.has(name) || (household.length === 1 && !card.preselected);
         const span = document.createElement('span');
         span.textContent = name;
         label.append(box, span);
         pills.appendChild(label);
       });
+      if (household.length === 1) card.preselected = true;
+      none.hidden = open.length > 0;
     }
   }
+
+  const refreshWho = except => cards.forEach(c => { if (c !== except) renderWho(c); });
 
   const namesOf = card => {
     const boxes = [...card.el.querySelectorAll('[data-who] input:checked')].map(i => i.value);
@@ -160,7 +176,7 @@
 
   document.addEventListener('guest-ready', e => {
     household = (e.detail.g.guests || []).filter(Boolean);
-    cards.forEach(renderWho);
+    cards.forEach(c => renderWho(c));
   });
   if (window.__guestInfo) household = (window.__guestInfo.g.guests || []).filter(Boolean);
 

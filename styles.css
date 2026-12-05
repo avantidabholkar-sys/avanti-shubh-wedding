@@ -2598,3 +2598,4 @@ body.home #rsvp-cta {
 .flight-who-type { margin: 1rem 0 0; }
 .flight-card .flight-who-type[hidden] { display: none; }
 .flight-title::after { display: none; }
+.flight-who-none { margin: 0; font: 400 1.125rem/1.4 var(--serif); color: var(--muted); }
