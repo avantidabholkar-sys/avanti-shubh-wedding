@@ -1,0 +1,16 @@
+{
+  "household": "Srinivas",
+  "guests": [
+    "Nandini aunty",
+    "Srini uncle"
+  ],
+  "memory": "",
+  "photo": "",
+  "events": [
+    "welcome",
+    "ceremony",
+    "reception",
+    "afterparty"
+  ],
+  "note": ""
+}
