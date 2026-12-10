@@ -73,9 +73,9 @@
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   height: auto; filter: grayscale(1); pointer-events: none; z-index: 1;
 }
-.threes-a2 .a-med.mango img.ill { width: 60%; }
-.threes-a2 .a-med.aster img.ill { width: 52%; }
-.threes-a2 .a-med.birds img.ill { width: 66%; }
+.threes-a2 .a-med.mango img.ill { width: 47%; }
+.threes-a2 .a-med.aster img.ill { width: 41%; }
+.threes-a2 .a-med.birds img.ill { width: 52%; }
 
 /* Desktop: keep the whole panel (title, medallions, captions, note) inside one screen height.
    The medallions and their art shrink with the window height; on tall windows they stay full size. */
