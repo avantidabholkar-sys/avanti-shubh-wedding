@@ -692,6 +692,7 @@ h3 {
 .event-medallion .ill-ceiba { width: 78%; height: auto; }
 .event-medallion .ill-coupe { height: 74%; width: auto; }
 .event-medallion .ill-peacock { width: 62%; height: auto; }
+.event-medallion .ill-hibiscus { width: 70%; height: auto; }
 
 
 /* olive RSVP band at the bottom of the homepage */
@@ -1467,6 +1468,7 @@ dialog.note form { margin: 0; }
 .event-panel.ev-ceremony .event-copy { background: #615f2d; }   /* lighter olive */
 .event-panel.ev-reception .event-copy { background: #be8044; }  /* orange */
 .event-panel.ev-after .event-copy { background: #443f1d; }      /* darker olive */
+.event-panel.ev-brunch .event-copy { background: #9ab0b2; }     /* blue, same as Welcome Dinner */
 /* cream text on the greens */
 .event-panel .event-copy,
 .event-panel .event-copy h3,
@@ -1480,7 +1482,11 @@ dialog.note form { margin: 0; }
 .event-panel.ev-reception .event-copy,
 .event-panel.ev-reception .event-copy h3,
 .event-panel.ev-reception .event-date,
-.event-panel.ev-reception .event-meta { color: #2e2622; }
+.event-panel.ev-reception .event-meta,
+.event-panel.ev-brunch .event-copy,
+.event-panel.ev-brunch .event-copy h3,
+.event-panel.ev-brunch .event-date,
+.event-panel.ev-brunch .event-meta { color: #2e2622; }
 
 /* Every content panel fills the screen (Dec 3, 2026) */
 .welcome-panel,
@@ -1633,6 +1639,7 @@ dialog.note form { margin: 0; }
   .event-panel.ev-ceremony { background: #615f2d; }
   .event-panel.ev-reception { background: #be8044; }
   .event-panel.ev-after { background: #443f1d; }
+  .event-panel.ev-brunch { background: #9ab0b2; }
 
   .event-art {
     order: 0;
