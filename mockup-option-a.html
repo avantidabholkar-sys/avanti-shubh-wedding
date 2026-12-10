@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1814">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Avanti &amp; Shubh</title>
+  <meta name="description" content="Avanti and Shubh are getting married at The St. Regis Kanai Resort, Riviera Maya, Mexico.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=92">
+  <link rel="stylesheet" href="threes.css">
+  <link rel="stylesheet" href="home-photo-mockup.css?v=6">
+  <!-- decide before first paint: the Welcome gate shows on every load -->
+  <script>document.documentElement.classList.add("gate");</script>
+</head>
+<body class="home photo-hero-home" id="top">
+
+<!-- Welcome gate: shown until the guest is identified (or arrives on a ?g= link). Removed by site.js. -->
+<section class="welcome">
+  <div class="welcome-art" aria-hidden="true"></div>
+  <div class="welcome-shade" aria-hidden="true"></div>
+  <div class="welcome-frame" aria-hidden="true"></div>
+  <div class="welcome-card">
+    <h1 class="welcome-title"><span class="line">Avanti</span> <span class="line"><span class="amp">&amp;</span> Shubh</span></h1>
+
+    <div class="welcome-lookup">
+      <form class="welcome-form">
+        <label class="sr-only" for="welcome-name">Your name</label>
+        <input id="welcome-name" type="text" autocomplete="off" placeholder="Enter your name" required>
+        <button type="submit" aria-label="Continue"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+      </form>
+      <div class="welcome-dropdown" hidden role="listbox" aria-label="Matching guests"></div>
+    </div>
+
+    <div class="welcome-pick" hidden>
+      <p class="welcome-q"></p>
+      <div class="pills welcome-options"></div>
+      <p class="welcome-back"><a href="#">Try another name</a></p>
+    </div>
+
+    <div class="welcome-confirm" hidden>
+      <p class="welcome-q"></p>
+      <div class="welcome-actions">
+        <button class="btn btn-dark welcome-yes" type="button">Yes, that’s us</button>
+        <button class="btn btn-light welcome-no" type="button">Not me</button>
+      </div>
+    </div>
+
+    <p class="welcome-miss" hidden>We couldn’t find that name. Try your full name as it appears on your invitation, or text us at [[PHONE]] and we’ll sort it out.</p>
+  </div>
+  <div class="welcome-meta">
+    <p class="welcome-date">April 2 - 4, 2027</p>
+  </div>
+</section>
+
+<nav class="nav mock-nav nav-over-hero nav-on-dark" aria-label="Site">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <svg class="ico-open" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
+    <svg class="ico-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l18 18M19 1L1 19"/></svg>
+  </button>
+  <div class="nav-links" id="menu">
+  <a href="#events">Schedule</a>
+  <a href="#story">Our Story</a>
+  <a href="#travel">Travel</a>
+  <a href="#stay">Stay</a>
+  <a href="#registry">Registry</a>
+  <a class="nav-faq" href="faq.html">FAQ</a>
+  </div>
+  <a class="nav-rsvp" href="rsvp.html">RSVP</a>
+</nav>
+
+<!--
+  Previous illustrated mangrove hero. To restore it: uncomment this block,
+  remove the photo-hero <header> below, drop the photo-hero-home class on <body>,
+  and take nav-over-hero / nav-on-dark / mock-nav off the <nav>.
+  Assets kept: images/mangrove-hero-v4.jpg (and earlier mangrove-hero-v*.jpg).
+<header class="hero">
+  <div class="hero-head">
+    <div>
+      <p class="eyebrow">The wedding of</p>
+      <h1><span class="line">Avanti</span> <span class="line"><span class="amp">&amp;</span> Shubh</span></h1>
+    </div>
+    <p class="hero-when">April 2 - 4<br>Riviera Maya, MX</p>
+  </div>
+  <img class="hero-art" src="images/mangrove-hero-v4.jpg" width="2048" height="907"
+       alt="Painting of the St. Regis Kanai, with mangroves, winding boardwalks, a ceiba tree, resort buildings and the sea">
+</header>
+-->
+
+<header class="mock-hero">
+  <div class="mock-hero-photo" role="img" aria-label="Avanti and Shubh reaching toward each other, her engagement ring visible against tropical leaves"></div>
+  <div class="mock-hero-shade" aria-hidden="true"></div>
+  <div class="mock-hero-frame" aria-hidden="true"></div>
+  <div class="mock-hero-copy">
+    <h1><span class="line">Avanti</span> <span class="line"><span class="amp">&amp;</span> Shubh</span></h1>
+    <p class="mock-hero-married">are getting married</p>
+    <p class="mock-hero-meta">
+      <span class="mock-date">April 2 - 4, 2027</span>
+      <span class="mock-place">Riviera Maya, Mexico</span>
+    </p>
+  </div>
+</header>
+
+<main>
+  <section class="band band-forest story welcome-panel" aria-label="Welcome">
+    <div class="welcome-layout">
+      <div class="welcome-copy">
+        <h2 class="welcome-title">Cheers!</h2>
+        <div class="prose">
+          <p>You might have noticed: Avanti is Dabsolutely in love, and Shubh feels all Varm and fuzzy. We can’t wait to celebrate all our love with the people we love most.</p>
+        </div>
+      </div>
+      <figure class="welcome-arch">
+        <picture>
+          <source type="image/webp" srcset="images/bands/cheers-toast.webp">
+          <img src="images/carousel/cheers-toast.jpg" width="1052" height="1326" alt="Avanti and Shubh toasting with champagne on a wooden mangrove boardwalk" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+
+  <section class="wedding-intro" aria-label="Schedule">
+    <h2 class="wedding-intro-title">Schedule</h2>
+  </section>
+
+
+  <section id="events" class="events">
+    <div class="event-panels">
+      <article class="event-panel ev-welcome">
+        <div class="event-copy">
+          <div class="event-copy-inner">
+            <h3>Welcome Dinner</h3>
+            <p class="event-date">Friday, April 2</p>
+            <p class="event-meta">Riviera Lounge Sand Area</p>
+            <p class="event-meta">7–11 pm</p>
+            <p class="event-meta">Fiesta colour attire</p>
+          </div>
+        </div>
+        <div class="event-art">
+          <div class="event-medallion">
+            <svg class="event-beads" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.55"/>
+            <circle cx="188.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="188.50" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="11.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="11.50" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="193.35" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="94.76" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="193.35" cy="94.76" r="1.15" fill="currentColor"/>
+          </svg>
+            <img class="ill ill-palm" src="images/event-art/palm.webp" alt="Painted palm">
+          </div>
+        </div>
+      </article>
+
+      <article class="event-panel ev-ceremony event-panel-flip">
+        <div class="event-art">
+          <div class="event-medallion">
+            <svg class="event-beads" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.55"/>
+            <circle cx="188.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="188.50" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="11.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="11.50" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="193.35" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="94.76" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="193.35" cy="94.76" r="1.15" fill="currentColor"/>
+          </svg>
+            <img class="ill ill-ceiba" src="images/event-art/ceiba-nosteps.webp" alt="Painted banyan tree">
+          </div>
+        </div>
+        <div class="event-copy">
+          <div class="event-copy-inner">
+            <h3>Baraat &amp; Ceremony</h3>
+            <p class="event-date">Saturday, April 3</p>
+            <p class="event-meta">Motor Lobby</p>
+            <p class="event-meta">Baraat 3 pm</p>
+            <p class="event-meta event-gap" aria-hidden="true">&nbsp;</p>
+            <p class="event-meta">La Ceiba</p>
+            <p class="event-meta">Ceremony 4 pm</p>
+            <p class="event-meta">Indian formal</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="event-panel ev-reception">
+        <div class="event-copy">
+          <div class="event-copy-inner">
+            <h3>Cocktails &amp; Dinner</h3>
+            <p class="event-date">Saturday, April 3</p>
+            <p class="event-meta">Grand Garden Lawn</p>
+            <p class="event-meta">Cocktails 6–7 pm</p>
+            <p class="event-meta event-gap" aria-hidden="true">&nbsp;</p>
+            <p class="event-meta">The Beach</p>
+            <p class="event-meta">Reception 7 pm – 2 am</p>
+            <p class="event-meta">Black tie or Indian formal</p>
+          </div>
+        </div>
+        <div class="event-art">
+          <div class="event-medallion">
+            <svg class="event-beads" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.55"/>
+            <circle cx="188.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="188.50" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="11.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="11.50" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="193.35" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="94.76" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="193.35" cy="94.76" r="1.15" fill="currentColor"/>
+          </svg>
+            <img class="ill ill-coupe" src="images/event-art/coupe.webp" alt="Painted coupe">
+          </div>
+        </div>
+      </article>
+
+      <article class="event-panel ev-after event-panel-flip">
+        <div class="event-art">
+          <div class="event-medallion">
+            <svg class="event-beads" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.55"/>
+            <circle cx="188.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="188.50" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="11.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="11.50" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="193.35" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="94.76" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="193.35" cy="94.76" r="1.15" fill="currentColor"/>
+          </svg>
+            <img class="ill ill-peacock" src="images/event-art/peacock-clean.webp" alt="Painted peacock with spread feathers">
+          </div>
+        </div>
+        <div class="event-copy">
+          <div class="event-copy-inner">
+            <h3>After Party</h3>
+            <p class="event-date">Saturday, April 3</p>
+            <p class="event-meta">Grand Lawn Garden</p>
+            <p class="event-meta">11:30 pm – late</p>
+            <p class="event-meta">Keep the glam</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="event-panel ev-brunch">
+        <div class="event-copy">
+          <div class="event-copy-inner">
+            <h3>Farewell Brunch</h3>
+            <p class="event-date">Sunday, April 4</p>
+            <p class="event-meta">Location to come</p>
+            <p class="event-meta">Morning</p>
+          </div>
+        </div>
+        <div class="event-art">
+          <div class="event-medallion">
+            <svg class="event-beads" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.55"/>
+            <circle cx="188.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="188.50" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="187.94" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="186.28" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="183.53" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="179.74" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="174.94" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="169.19" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="162.58" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="155.18" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="147.08" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="138.40" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="129.23" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="119.69" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="109.91" r="1.55" fill="currentColor"/>
+            <circle cx="11.50" cy="100.00" r="1.55" fill="currentColor"/>
+            <circle cx="12.06" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="13.72" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="16.47" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="20.26" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="25.06" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="30.81" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="37.42" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="44.82" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="52.92" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="61.60" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="70.77" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="80.31" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="90.09" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="100.00" cy="11.50" r="1.55" fill="currentColor"/>
+            <circle cx="109.91" cy="12.06" r="1.55" fill="currentColor"/>
+            <circle cx="119.69" cy="13.72" r="1.55" fill="currentColor"/>
+            <circle cx="129.23" cy="16.47" r="1.55" fill="currentColor"/>
+            <circle cx="138.40" cy="20.26" r="1.55" fill="currentColor"/>
+            <circle cx="147.08" cy="25.06" r="1.55" fill="currentColor"/>
+            <circle cx="155.18" cy="30.81" r="1.55" fill="currentColor"/>
+            <circle cx="162.58" cy="37.42" r="1.55" fill="currentColor"/>
+            <circle cx="169.19" cy="44.82" r="1.55" fill="currentColor"/>
+            <circle cx="174.94" cy="52.92" r="1.55" fill="currentColor"/>
+            <circle cx="179.74" cy="61.60" r="1.55" fill="currentColor"/>
+            <circle cx="183.53" cy="70.77" r="1.55" fill="currentColor"/>
+            <circle cx="186.28" cy="80.31" r="1.55" fill="currentColor"/>
+            <circle cx="187.94" cy="90.09" r="1.55" fill="currentColor"/>
+            <circle cx="193.35" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="193.35" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="192.18" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="189.85" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="186.38" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="181.83" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="176.25" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="169.72" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="162.30" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="154.11" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="145.23" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="135.78" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="125.88" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="115.66" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="105.24" r="1.15" fill="currentColor"/>
+            <circle cx="6.65" cy="94.76" r="1.15" fill="currentColor"/>
+            <circle cx="7.82" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="10.15" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="13.62" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="18.17" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="23.75" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="30.28" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="37.70" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="45.89" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="54.77" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="64.22" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="74.12" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="84.34" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="94.76" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="105.24" cy="6.65" r="1.15" fill="currentColor"/>
+            <circle cx="115.66" cy="7.82" r="1.15" fill="currentColor"/>
+            <circle cx="125.88" cy="10.15" r="1.15" fill="currentColor"/>
+            <circle cx="135.78" cy="13.62" r="1.15" fill="currentColor"/>
+            <circle cx="145.23" cy="18.17" r="1.15" fill="currentColor"/>
+            <circle cx="154.11" cy="23.75" r="1.15" fill="currentColor"/>
+            <circle cx="162.30" cy="30.28" r="1.15" fill="currentColor"/>
+            <circle cx="169.72" cy="37.70" r="1.15" fill="currentColor"/>
+            <circle cx="176.25" cy="45.89" r="1.15" fill="currentColor"/>
+            <circle cx="181.83" cy="54.77" r="1.15" fill="currentColor"/>
+            <circle cx="186.38" cy="64.22" r="1.15" fill="currentColor"/>
+            <circle cx="189.85" cy="74.12" r="1.15" fill="currentColor"/>
+            <circle cx="192.18" cy="84.34" r="1.15" fill="currentColor"/>
+            <circle cx="193.35" cy="94.76" r="1.15" fill="currentColor"/>
+          </svg>
+            <img class="ill ill-hibiscus" src="images/event-art/hibiscus.webp" alt="Painted hibiscus flowers">
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <figure class="photo-band photo-band-2">
+    <picture>
+      <source type="image/webp" srcset="images/bands/boat-laughing.webp">
+      <img src="images/bands/boat-laughing.jpg" width="2400" height="1601" alt="Black-and-white photo of Avanti and Shubh laughing on a boat, Avanti running her hands through her hair" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+
+  <section id="story" class="band story" aria-label="Best year of our lives">
+    <h2 class="story-title">BEST YEAR<br>OF OUR LIVES</h2>
+    <div class="story-track">
+      <ol class="story-list">
+        <li class="story-item">
+          <time class="story-month">Jan</time>
+          <figure class="story-shot"><img src="images/timeline/first-date-drinks.webp" alt="Drinks on the table at Avanti and Shubh’s blind first date" decoding="async"></figure>
+          <p class="story-caption"><span>Our blind</span><span>first date</span></p>
+        </li>
+        <li class="story-item">
+          <time class="story-month">Mar</time>
+          <figure class="story-shot"><picture><source media="(max-width: 900px)" srcset="images/timeline/m/acl-post.webp"><img src="images/timeline/acl-post.webp" alt="Avanti and Shubh outdoors after her ACL surgery" decoding="async"></picture></figure>
+          <p class="story-caption">Post ACL surgery</p>
+        </li>
+        <li class="story-item">
+          <time class="story-month">May</time>
+          <figure class="story-shot"><img src="images/timeline/miami-car.webp" alt="Avanti and Shubh beside a vintage white convertible in Miami" decoding="async"></figure>
+          <p class="story-caption"><span>First trip</span><span>to Miami</span></p>
+        </li>
+        <li class="story-item">
+          <time class="story-month">Jul</time>
+          <figure class="story-shot"><img src="images/timeline/iceland-lagoon.webp" alt="Avanti and Shubh in the Blue Lagoon for Shubh’s 35th birthday" decoding="async"></figure>
+          <p class="story-caption"><span>Shubh’s 35th bday</span><span>in Iceland</span></p>
+        </li>
+        <li class="story-item">
+          <time class="story-month">Sep</time>
+          <figure class="story-shot"><picture><source media="(max-width: 900px)" srcset="images/timeline/m/costa-beach-selfie.webp"><img src="images/timeline/costa-beach-selfie.webp" alt="Avanti and Shubh on the beach in Costa Rica for Avanti’s birthday" decoding="async"></picture></figure>
+          <p class="story-caption"><span>Avanti’s bday</span><span>in Costa Rica</span></p>
+        </li>
+        <li class="story-item">
+          <time class="story-month">Oct</time>
+          <figure class="story-shot"><img src="images/timeline/movein-keys-up.webp" alt="Avanti and Shubh together in their new apartment" decoding="async"></figure>
+          <p class="story-caption"><span>Move in</span><span>together</span></p>
+        </li>
+        <li class="story-item story-prop">
+          <time class="story-month">Oct</time>
+          <figure class="story-shot"><img src="images/timeline/proposal-deck.webp" alt="Shubh proposing to Avanti on a deck in the Riviera Maya" decoding="async"></figure>
+          <p class="story-caption"><span>Proposal in</span><span>Riviera Maya</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <section id="travel" class="band band-tan travel">
+    <h2>Travel</h2>
+    <div class="col">
+      <h3>Cancún International (CUN)</h3>
+      <p>The drive to The St. Regis Kanai Resort is about 27 miles, or roughly 35 minutes.</p>
+      <p>We’ll coordinate transportation from the airport, so please let us know when your flight lands as soon as you book it.</p>
+      <a class="btn btn-dark" href="flights.html">Share your flight details</a>
+    </div>
+  </section>
+
+
+  <section id="stay" class="stay">
+    <h2>Stay</h2>
+    <div class="col">
+      <p>The wedding weekend is at The St. Regis Kanai, Riviera Maya, and we’ll share room block details once they’re ready.</p>
+
+      <p class="eyebrow">The hotel</p>
+      <h3>St.Regis Kanai</h3>
+      <p>Home to the wedding weekend, on a mangrove reserve along the Caribbean coast.</p>
+      <p class="events-invite">Room block: Link coming soon</p>
+    </div>
+  </section>
+
+
+  <section id="threes" class="threes threes-a" aria-label="Good things come in threes">
+    <h2 class="threes-title">Good things come in threes</h2>
+    <div class="a-row">
+      <svg class="a-line h" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="solid" d="M0 50 C 100 8, 170 94, 260 50 S 420 4, 500 50 S 680 96, 760 50 S 900 6, 1000 50" vector-effect="non-scaling-stroke"/><path d="M0 55 C 110 95, 180 14, 270 56 S 430 90, 510 56 S 690 12, 770 54 S 910 92, 1000 54" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="a-line v" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path class="solid" d="M50 0 C 8 120, 92 220, 50 330 S 8 520, 50 640 S 92 800, 50 1000" vector-effect="non-scaling-stroke"/><path d="M54 0 C 96 130, 14 230, 54 340 S 96 530, 54 650 S 14 810, 54 1000" vector-effect="non-scaling-stroke"/></svg>
+      <figure class="a-med sun"><div class="a-disc"><img src="images/threes/threes-sun.webp" alt=""><span class="a-num" aria-hidden="true">3</span></div><figcaption><b>July 3</b><small>Shubh’s birthday</small></figcaption></figure>
+      <figure class="a-med bloom"><div class="a-disc"><img src="images/story/ranunculus-cut.webp" alt=""><span class="a-num" aria-hidden="true">3</span></div><figcaption><b>September 3</b><small>Avanti’s birthday</small></figcaption></figure>
+      <figure class="a-med tree"><div class="a-disc"><img src="images/event-art/ceiba-nosteps.webp" alt=""><span class="a-num" aria-hidden="true">3</span></div><figcaption><b>April 3</b><small>Our wedding day</small></figcaption></figure>
+    </div>
+    <p class="threes-copy">Shubh’s birthday, Avanti’s birthday and our wedding day all land on the 3rd. Pure coincidence! We planned this on short notice and never got to pick a date, so we’re calling it a happy sign.</p>
+  </section>
+
+
+
+  <section id="rsvp-cta" class="rsvp-band" aria-label="RSVP">
+    <h2 class="rsvp-band-title">Rsvp Here</h2>
+    <p class="rsvp-script">We hope you can join us</p>
+    <p class="rsvp-when">April 2 - 4, 2027</p>
+    <a class="rsvp-oval" href="rsvp.html">Rsvp</a>
+  </section>
+
+</main>
+
+<script src="site.js?v=27"></script>
+</body>
+</html>

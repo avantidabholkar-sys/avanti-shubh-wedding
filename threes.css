@@ -1,0 +1,129 @@
+/* "Good things come in threes" section (mockup options A, B, C). Replaces the Gifts section slot. */
+.threes {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem;
+  text-align: center;
+  scroll-snap-align: start;
+}
+.threes h2.threes-title {
+  font: 400 clamp(2.6rem, 5vw, 4.4rem)/.95 var(--display);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.threes h2.threes-title::after { display: none; }
+.threes-copy {
+  max-width: 34rem;
+  margin: 1.6rem auto 0;
+  font: 400 1.15rem/1.5 var(--serif);
+}
+.threes-copy + .threes-copy { margin-top: .8rem; }
+.threes img { display: block; max-width: none; }
+
+/* ============ A: three painted medallions on olive ============ */
+.threes-a { background: var(--olive); color: #ece6d6; --d: clamp(210px, 22vw, 310px); --g: clamp(4rem, 9vw, 9.5rem); }
+.threes-a .threes-title { color: #f4ecd9; }
+.threes-a .a-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--g);
+  margin: 4.2rem 0 3.4rem;
+}
+.threes-a .a-line {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  width: calc(var(--d) * 3 + var(--g) * 2); height: var(--d); overflow: visible; pointer-events: none;
+}
+.threes-a .a-line path { fill: none; stroke: #ecd9ae; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1 6; }
+.threes-a .a-line path.solid { stroke-dasharray: none; stroke-width: 1.2; opacity: .85; }
+.threes-a .a-line.v { display: none; }
+.threes-a .a-med { position: relative; z-index: 1; margin: 0; width: var(--d); }
+.threes-a .a-disc {
+  position: relative; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffaf0 0%, #f6ecd9 70%, #efe0c4 100%);
+  box-shadow: 0 0 0 7px var(--olive), 0 0 0 8px rgb(236 217 174 / .8);
+}
+.threes-a .a-disc::after { content: ""; position: absolute; inset: 12px; border-radius: 50%; border: 1px solid rgb(188 117 97 / .4); }
+.threes-a .a-disc img { position: absolute; }
+.threes-a .a-med.sun img { width: 40%; left: 30%; top: 12%; }
+.threes-a .a-med.bloom img { width: 44%; left: 28%; top: 10%; }
+.threes-a .a-med.tree img { width: 50%; left: 25%; top: 13%; }
+.threes-a .a-num {
+  position: absolute; left: 0; right: 0; bottom: 6%; z-index: 2;
+  font: 400 calc(var(--d) * .42)/1 var(--script); color: var(--clay);
+}
+.threes-a figcaption { margin-top: 2.1rem; }
+.threes-a figcaption b { display: block; font: 400 clamp(1.7rem, 2.4vw, 2.2rem)/1 var(--display); letter-spacing: .02em; color: #f4ecd9; }
+.threes-a figcaption small { display: block; margin-top: .55rem; font: 400 .78rem/1 var(--serif); letter-spacing: .28em; text-transform: uppercase; color: #d9cfae; }
+.threes-a .threes-copy { color: #ece6d6; }
+@media (max-width: 760px) {
+  .threes { padding: 4.5rem 1.25rem; }
+  .threes-a { --d: 210px; }
+  .threes-a .a-row { flex-direction: column; align-items: center; gap: 3.6rem; margin: 2.8rem 0 2rem; }
+  .threes-a .a-line.h { display: none; }
+  .threes-a .a-line.v { display: block; width: 200px; height: 100%; }
+  .threes-a figcaption { margin-top: 1.5rem; }
+  .threes-a figcaption { background: var(--olive); padding: .5rem .9rem; position: relative; display: inline-block; }
+}
+
+/* ============ B: editorial, oversized script 3 ============ */
+.threes-b { background: var(--paper); color: var(--ink); }
+.threes-b .b-wrap {
+  position: relative; width: 100%; max-width: 1080px;
+  display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 2rem 4rem; text-align: left;
+}
+.threes-b .b-art { position: relative; height: clamp(360px, 42vw, 560px); }
+.threes-b .b-three {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  font: 400 clamp(34rem, 46vw, 46rem)/.8 var(--script); color: var(--clay); opacity: .8; white-space: nowrap; margin-left: -4%;
+}
+.threes-b .b-branch { position: absolute; width: 74%; right: -6%; bottom: -4%; }
+.threes-b .threes-title { color: var(--heading, #2d1612); text-align: left; font-size: clamp(2.4rem, 4.2vw, 3.8rem); }
+.threes-b .b-dates { list-style: none; margin: 2rem 0 1.6rem; padding: 0; border-top: 1px solid var(--hairline); }
+.threes-b .b-dates li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--hairline); }
+.threes-b .b-dates .d { font: 400 clamp(2rem, 3.4vw, 3rem)/1 var(--display); color: var(--clay-ink); }
+.threes-b .b-dates .w { font: 400 .78rem/1 var(--serif); letter-spacing: .28em; text-transform: uppercase; color: var(--olive); }
+.threes-b .threes-copy { margin: 0; max-width: 30rem; }
+.threes-b .threes-copy + .threes-copy { margin-top: .7rem; }
+@media (max-width: 760px) {
+  .threes-b .b-wrap { grid-template-columns: 1fr; gap: 0; }
+  .threes-b .b-art { height: 330px; order: -1; margin-bottom: 1.4rem; }
+  .threes-b .b-three { font-size: 24rem; top: 50%; margin-left: -8%; }
+  .threes-b .b-branch { width: 70%; right: -2%; bottom: -4%; }
+  .threes-b .threes-title { text-align: center; }
+}
+
+/* ============ C: three calendar pages with circled 3s ============ */
+.threes-c { background: #faf6ef; color: var(--ink); border-top: 1px solid var(--hairline); }
+.threes-c .threes-title { color: var(--heading, #2d1612); }
+.threes-c .c-row { display: flex; justify-content: center; gap: clamp(1.5rem, 4vw, 3.5rem); margin: 3.6rem 0 2.6rem; flex-wrap: nowrap; }
+.threes-c .c-cal { margin: 0; width: clamp(230px, 23vw, 300px); }
+.threes-c .c-page {
+  position: relative; background: #fffdf8; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 1px 0 rgb(46 38 34 / .06), 0 14px 28px -10px rgb(100 80 50 / .35);
+  transform: rotate(var(--tilt, 0deg));
+}
+.threes-c .c-page::before, .threes-c .c-page::after { content: ""; position: absolute; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: #faf6ef; box-shadow: inset 0 1px 2px rgb(0 0 0 / .3); z-index: 2; }
+.threes-c .c-page::before { left: 28%; } .threes-c .c-page::after { right: 28%; }
+.threes-c .c-head { background: var(--c, var(--olive)); color: #f6efdc; padding: 1.6rem 0 .8rem; font: 400 1.7rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; }
+.threes-c .c-head small { display: block; margin-top: .35rem; font: 400 .68rem/1 var(--serif); letter-spacing: .3em; opacity: .8; }
+.threes-c .c-grid { display: grid; grid-template-columns: repeat(7, 1fr); padding: .7rem .8rem 1rem; row-gap: .1rem; }
+.threes-c .c-grid i { font: 400 .62rem/1.9 var(--serif); font-style: normal; letter-spacing: .1em; color: var(--olive); }
+.threes-c .c-grid span { position: relative; font: 400 .78rem/2.1rem var(--serif); color: #5b4d44; height: 2.1rem; }
+.threes-c .c-grid span.on { color: var(--clay-ink); font: 400 1.5rem/2.1rem var(--display); }
+.threes-c .c-grid span.on img { position: absolute; width: 2.6rem; left: 50%; top: 50%; transform: translate(-50%, -46%) rotate(var(--r, 0deg)); pointer-events: none; }
+.threes-c figcaption { margin-top: 1.5rem; font: 400 1.9rem/1 var(--script); color: var(--clay-ink); }
+.threes-c .threes-copy { max-width: 32rem; }
+@media (max-width: 900px) {
+  .threes-c .c-row { flex-direction: column; align-items: center; gap: 2.4rem; margin: 2.6rem 0 2rem; }
+  .threes-c .c-cal { width: min(300px, 82vw); }
+  .threes-c .c-page { transform: rotate(calc(var(--tilt, 0deg) * .6)); }
+}
