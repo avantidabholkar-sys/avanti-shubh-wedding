@@ -51,7 +51,17 @@ C = f'''<section id="threes" class="threes threes-c" aria-label="Good things com
     <p class="threes-copy">Shubh’s birthday, Avanti’s birthday and our wedding day all land on the 3rd. We planned this in a hurry and never got to choose a date, so we’ll call it a happy coincidence.</p>
   </section>'''
 
-for k, s in (("a", A), ("b", B), ("c", C)):
+
+BEADS = open("threes-beads.svg", encoding="utf-8").read().strip()
+def med(cls, img, alt, date, label):
+    return f'''<figure class="a-med {cls}"><div class="a-disc">{BEADS}<img class="ill" src="images/threes/{img}" alt="{alt}"></div><figcaption><b>{date}</b><small>{label}</small></figcaption></figure>'''
+A2 = A.replace("threes threes-a", "threes threes-a threes-a2")
+import re as _re
+A2 = _re.sub(r'<figure class="a-med sun">.*?</figure>', lambda m: med("mango", "v2-mango.webp", "Painted mango branch", "July 3", "Shubh’s birthday"), A2, flags=_re.S)
+A2 = _re.sub(r'<figure class="a-med bloom">.*?</figure>', lambda m: med("aster", "v2-aster.webp", "Painted asters", "September 3", "Avanti’s birthday"), A2, flags=_re.S)
+A2 = _re.sub(r'<figure class="a-med tree">.*?</figure>', lambda m: med("birds", "v2-hummingbirds.webp", "Painted hummingbirds over plumeria", "April 3", "Our wedding day"), A2, flags=_re.S)
+
+for k, s in (("a", A), ("b", B), ("c", C), ("a-v2", A2)):
     out = src[:start] + s + src[end:]
     out = out.replace('<link rel="stylesheet" href="styles.css', '<link rel="stylesheet" href="threes.css">\n  <link rel="stylesheet" href="styles.css', 1) if False else out
     out = re.sub(r'(<link[^>]*href="styles\.css[^"]*"[^>]*>)', r'\1\n  <link rel="stylesheet" href="threes.css">', out, count=1)

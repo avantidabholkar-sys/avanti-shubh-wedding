@@ -127,3 +127,19 @@
   .threes-c .c-cal { width: min(300px, 82vw); }
   .threes-c .c-page { transform: rotate(calc(var(--tilt, 0deg) * .6)); }
 }
+
+/* ============ A v2: no numerals, site-style black and white art in beaded dotted medallions ============ */
+.threes-a2 .a-disc {
+  background: radial-gradient(circle at 50% 46%, #f7eee0 0 58%, #faf3e9 74%);
+  box-shadow: inset 0 1px 2px rgb(255 255 255 / .65), 0 0 0 7px var(--olive), 0 0 0 8px rgb(236 217 174 / .7);
+  color: rgb(100 103 64 / .55);
+}
+.threes-a2 .a-disc::after { display: none; }
+.threes-a2 .a-beads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.threes-a2 .a-disc img.ill {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  height: auto; filter: grayscale(1); pointer-events: none; z-index: 1;
+}
+.threes-a2 .a-med.mango img.ill { width: 60%; }
+.threes-a2 .a-med.aster img.ill { width: 52%; }
+.threes-a2 .a-med.birds img.ill { width: 66%; }
