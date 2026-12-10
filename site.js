@@ -201,6 +201,9 @@ const RSVP_EVENTS = [
   { key: 'ceremony', date: 'Sat, Apr 3', name: 'Baraat & Ceremony' },
   { key: 'reception', date: 'Sat, Apr 3', name: 'Reception' },
 ];
+// Overall attending answer, asked once per person before the event list. Alternate pairs:
+//   Count me in! / Celebrating from afar; Ready to party! / Sending love from home; Bags are packed! / Cheering from afar
+const RSVP_OVERALL = { yes: 'Wouldn’t miss it!', no: 'Sadly, can’t make it' };
 const RSVP_DIETS = ['Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain', 'Gluten free', 'Dairy free'];
 const RSVP_MEALS = ['Chicken', 'Fish', 'Steak', 'Indian'];
 
@@ -230,6 +233,27 @@ function mealPills(slug) {
     </fieldset>`;
 }
 
+// Yes shows the events and food steps. No collapses the card and records every invited event as
+// "Not attending" so the Google Form payload keeps its usual shape. Earlier event picks are
+// remembered and restored if the guest switches back to Yes.
+function setOverall(person, yes) {
+  person.querySelector('.rsvp-yes-steps').hidden = !yes;
+  person.querySelector('.rsvp-no-note').hidden = yes;
+  person.querySelectorAll('[data-event]').forEach(row => {
+    if (row.hidden) return;
+    const radios = [...row.querySelectorAll('input[type=radio]')];
+    if (yes) {
+      if ('prev' in row.dataset) {
+        radios.forEach(r => { r.checked = r.value === row.dataset.prev; });
+        delete row.dataset.prev;
+      }
+    } else {
+      if (!('prev' in row.dataset)) row.dataset.prev = radios.find(r => r.checked)?.value || '';
+      radios.forEach(r => { r.checked = r.value === 'Not attending'; });
+    }
+  });
+}
+
 function buildPersonForm(name, i) {
   const slug = personSlug(name, i);
   const section = document.createElement('section');
@@ -237,8 +261,19 @@ function buildPersonForm(name, i) {
   section.dataset.person = name;
   section.dataset.slug = slug;
   section.innerHTML = `<p class="rsvp-person-name"></p>
+    <div class="rsvp-card-section rsvp-overall">
+      <fieldset class="field" data-overall>
+        <legend>Are you joining us in Mexico?</legend>
+        <div class="pills">
+          <label><input type="radio" name="rsvp-overall-${slug}" value="Yes" required><span>${RSVP_OVERALL.yes}</span></label>
+          <label><input type="radio" name="rsvp-overall-${slug}" value="No"><span>${RSVP_OVERALL.no}</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="rsvp-no-note" hidden>We’ll miss you!</p>
+    <div class="rsvp-yes-steps" hidden>
     <div class="rsvp-card-section">
-      <p class="eyebrow">Event RSVP</p>
+      <p class="eyebrow">Which events can you make?</p>
       ${RSVP_EVENTS.map(ev => eventPills(slug, ev)).join('')}
     </div>
     <div class="rsvp-card-section">
@@ -250,8 +285,12 @@ function buildPersonForm(name, i) {
         </div>
       </fieldset>
       ${mealPills(slug)}
+    </div>
     </div>`;
   section.querySelector('.rsvp-person-name').textContent = name;
+  section.addEventListener('change', e => {
+    if (e.target.name === `rsvp-overall-${slug}`) setOverall(section, e.target.value === 'Yes');
+  });
   const invited = window.__rsvpInvited;
   if (invited) {
     section.querySelectorAll('[data-event]').forEach(fs => {
@@ -315,8 +354,9 @@ function mapPersonRsvp(rsvp) {
     if (val('baraat') === 'Attending') baraat = true;
     if (val('ceremony') === 'Attending') ceremony = true;
     if (val('reception') === 'Attending') reception = true;
-    const diet = [...person.querySelectorAll(`[name="rsvp-diet-${slug}"]:checked`)].map(el => el.value).join(', ');
-    const meal = person.querySelector(`[name="rsvp-meal-${slug}"]:checked`)?.value || '';
+    const out = val('overall') === 'No';
+    const diet = out ? '' : [...person.querySelectorAll(`[name="rsvp-diet-${slug}"]:checked`)].map(el => el.value).join(', ');
+    const meal = out ? '' : (person.querySelector(`[name="rsvp-meal-${slug}"]:checked`)?.value || '');
     blocks.push([
       person.dataset.person,
       `Event RSVP: ${events.join('; ')}`,
