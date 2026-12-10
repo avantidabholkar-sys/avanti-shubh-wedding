@@ -2227,8 +2227,8 @@ body.home #rsvp-cta {
   margin-bottom: 0;
 }
 
-/* Match the gap under Food preferences beneath the Event RSVP label */
-.rsvp-person > .rsvp-card-section:first-of-type > .eyebrow {
+/* Match the gap under Food preferences beneath "Which events can you make?" */
+.rsvp-person .rsvp-yes-steps > .rsvp-card-section:first-child > .eyebrow {
   margin-bottom: 2.1rem;
 }
 .rsvp-form .pills label:has(input:checked) span,
