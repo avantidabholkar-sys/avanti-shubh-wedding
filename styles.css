@@ -2776,3 +2776,49 @@ body.home #rsvp-cta {
 @media (min-width: 521px) { .rsvp-person [data-overall] .pills span { font-size: 1.125rem; padding: .55rem 1.1rem; } }
 .rsvp-person .rsvp-yes-steps[hidden],
 .rsvp-person .rsvp-no-note[hidden] { display: none !important; }
+
+/* Welcome screen: pure white text and fields, lighter shadow (Dec 10).
+   Title shadow was 0 1px 6px rgb(0 0 0 / .18); top/bottom shade and side frame are about half as dark as before. */
+.welcome { color: #fff; }
+.welcome .welcome-title,
+.welcome .welcome-title .amp { color: #fff; }
+.welcome .welcome-title { text-shadow: 0 1px 3px rgb(0 0 0 / .09); }
+.welcome-shade {
+  background:
+    linear-gradient(to bottom, rgb(20 18 14 / .2) 0%, rgb(20 18 14 / .06) 22%, transparent 38%, transparent 72%, rgb(20 18 14 / .25) 100%);
+}
+.welcome-frame {
+  background:
+    linear-gradient(to right, rgb(12 10 8 / .16), transparent 16%, transparent 84%, rgb(12 10 8 / .16)),
+    radial-gradient(120% 80% at 50% 50%, transparent 52%, rgb(12 10 8 / .13) 100%);
+}
+.welcome-form { border-color: #fff; }
+.welcome-form:focus-within { border-color: #fff; }
+.welcome-form input { color: #fff; }
+.welcome-form input::placeholder { color: #fff; opacity: 1; }
+.welcome-form button,
+.welcome-form button:hover,
+.welcome-form button:focus-visible,
+.welcome-form button:disabled:hover,
+.welcome-form button:disabled:focus-visible { color: #fff; }
+.welcome-form button:hover,
+.welcome-form button:focus-visible { opacity: .75; }
+.welcome-form button:disabled,
+.welcome-form button:disabled:hover { opacity: .35; }
+.welcome-q,
+.welcome-back,
+.welcome-back a,
+.welcome-miss,
+.welcome-miss a,
+.welcome-date,
+.welcome-place { color: #fff; }
+.welcome-dropdown { border-color: #fff; }
+.welcome-dropdown button { color: #fff; border-bottom-color: rgb(255 255 255 / .18); }
+.welcome-dropdown button:hover,
+.welcome-dropdown button:focus-visible,
+.welcome-dropdown button.is-selected { background: rgb(255 255 255 / .16); }
+.welcome .btn-light { color: #fff; border-color: #fff; }
+.welcome-options button,
+.welcome .welcome-yes.btn-dark { background: #fff; border-color: #fff; }
+.welcome-options button:hover,
+.welcome-options button:focus-visible { color: #fff; }
