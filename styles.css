@@ -2826,3 +2826,23 @@ body.home #rsvp-cta {
 .welcome .welcome-yes.btn-dark { background: #fff; border-color: #fff; }
 .welcome-options button:hover,
 .welcome-options button:focus-visible { color: #fff; }
+
+/* Household code gate: the rest of the site stays hidden until this device has entered its code. */
+html.gate body > :not(.welcome) { visibility: hidden; }
+html.pw-lock body { display: none; }
+.welcome-codestep .welcome-who { margin: 0 0 1.25rem; font-size: 1.1rem; letter-spacing: .02em; }
+.welcome-codestep .welcome-form { margin-top: 0; width: 100%; }
+.welcome-badcode { margin: 1rem 0 0; font-size: 1rem; line-height: 1.5; }
+.welcome-badcode .welcome-sms {
+  display: block;
+  margin-top: .35rem;
+  font-size: .8rem;
+  letter-spacing: .02em;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.welcome-codestep .welcome-back { margin-top: 1.1rem; font-size: .9rem; }
+.welcome-codestep .welcome-back a { color: #fff; }
+.welcome-form input::placeholder { text-transform: none; }
+.welcome-codestep .welcome-back a { border-bottom-color: #fff; text-decoration-color: #fff; }

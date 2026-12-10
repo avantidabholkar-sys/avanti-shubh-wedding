@@ -617,7 +617,22 @@ function matchName(input, index) {
   return byFirst.length ? byFirst : people.filter(p => near(first(q), first(p.n)));
 }
 
-function gate(onResolved) {
+// Guests type their name, then the access code for their household. The code is checked by the guest
+// worker, which returns the household's data (and a token to remember) only on a match.
+const WELCOME_API = 'https://wedding-guest-crm.avanti-shubh.workers.dev';
+const SMS_NUMBER = '+16095582901'; // "Can't find your code? Text Avanti" (Avanti's number from the guest list)
+const smsHref = () => `sms:${SMS_NUMBER}`;
+const clearGuest = () => { localStorage.removeItem('g'); localStorage.removeItem('gt'); };
+
+async function unlockWithCode(code, pw) {
+  const res = await fetch(`${WELCOME_API}/welcome/unlock`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, pw }), cache: 'no-store',
+  });
+  if (res.ok) { const d = await res.json(); return { ok: true, token: d.token, household: d.household }; }
+  return { ok: false, limited: res.status === 429 };
+}
+
+function gate(onUnlocked, linkCode) {
   const w = document.querySelector('.welcome');
   if (!w) return;
   const form = w.querySelector('.welcome-form');
@@ -632,6 +647,49 @@ function gate(onResolved) {
   let selected = null;
   let matches = [];
   const submitBtn = form.querySelector('button[type="submit"]');
+  const nameStep = w.querySelector('.welcome-lookup:not(.welcome-codestep)');
+  const codeStep = w.querySelector('.welcome-codestep');
+  const codeForm = codeStep.querySelector('form');
+  const codeInput = codeForm.querySelector('input');
+  const codeBtn = codeForm.querySelector('button');
+  const codeWho = codeStep.querySelector('.welcome-who');
+  const codeBad = codeStep.querySelector('.welcome-badcode');
+  const codeBadText = codeBad.querySelector('.welcome-badtext');
+  codeBad.querySelector('a').href = smsHref();
+  let pending = null;
+
+  const showCodeStep = (hcode, who) => {
+    pending = hcode;
+    codeWho.textContent = who ? `Welcome, ${who}` : 'Welcome';
+    codeInput.value = '';
+    codeBad.hidden = true;
+    nameStep.hidden = true;
+    miss.hidden = true;
+    codeStep.hidden = false;
+    codeInput.focus();
+  };
+  const showNameStep = () => {
+    pending = null;
+    codeStep.hidden = true;
+    nameStep.hidden = false;
+    input.focus();
+  };
+  codeStep.querySelector('.welcome-back a').addEventListener('click', e => { e.preventDefault(); showNameStep(); });
+  codeForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!pending || !codeInput.value.trim()) return;
+    codeBtn.disabled = true;
+    codeBad.hidden = true;
+    let r;
+    try { r = await unlockWithCode(pending, codeInput.value); } catch { r = { ok: false, error: true }; }
+    codeBtn.disabled = false;
+    if (r.ok) return onUnlocked(pending, r.token, r.household);
+    codeBadText.textContent = r.limited ? 'Too many tries. Please wait a little and try again.'
+      : r.error ? 'We couldn’t check that just now. Please try again.' : 'That’s not quite right.';
+    codeBad.hidden = false;
+    codeInput.focus();
+    codeInput.select();
+  });
 
   const syncArrow = () => {
     const needsPick = matches.length > 1 && !selected;
@@ -719,8 +777,9 @@ function gate(onResolved) {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     await refresh();
-    if (selected) return onResolved(selected.code);
-    if (matches.length === 1) return onResolved(matches[0].household.code);
+    const nameFor = hcode => { const p = matches.find(m => m.household.code === hcode); const n = p ? p.name : input.value; return (n || '').trim().split(/\s+/)[0]; };
+    if (selected) return showCodeStep(selected.code, nameFor(selected.code));
+    if (matches.length === 1) return showCodeStep(matches[0].household.code, nameFor(matches[0].household.code));
     const unique = matches;
     if (!unique.length) {
       miss.hidden = false;
@@ -729,6 +788,14 @@ function gate(onResolved) {
     }
     renderDropdown(unique);
   });
+
+  // A personal ?g= link: skip the name step and ask for that household's code.
+  if (linkCode) {
+    loadIndex().then(data => {
+      const h = data.find(x => x.code === linkCode);
+      if (h) showCodeStep(linkCode, (h.names[0] || '').split(/\s+/)[0]);
+    }).catch(() => {});
+  }
 }
 
 // Pages with the welcome screen never restore an old scroll position.
@@ -746,41 +813,47 @@ if (document.querySelector('.welcome') && 'scrollRestoration' in history) histor
 
 (async () => {
   const params = new URLSearchParams(location.search);
-  if (params.has('g') && !params.get('g')) { localStorage.removeItem('g'); document.documentElement.classList.add('gate'); } // "?g=" = not you? start over
-  const code = params.get('g') || localStorage.getItem('g');
+  const hasGate = !!document.querySelector('.welcome-codestep');
+  const root = document.documentElement;
+  if (params.has('g') && !params.get('g')) clearGuest(); // "?g=" = not you? start over
+  const linkCode = params.get('g') || '';
+  const g = localStorage.getItem('g'), t = localStorage.getItem('gt');
 
-  async function load(c) {
-    const res = await fetch(`https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/${encodeURIComponent(c)}.json`, { cache: 'no-store' });
-    if (!res.ok) throw 0;
-    localStorage.setItem('g', c);
-    const fromWelcome = !!document.querySelector('.welcome');
-    // Clicking through the welcome screen always lands at the top, on the hero (no #section jump).
-    history.replaceState(null, '', `${location.pathname}?g=${c}${fromWelcome ? '' : location.hash}`);
-    document.documentElement.classList.remove('gate');
-    personalize(await res.json(), c);
-    if (fromWelcome) toTop();
-  }
-
-  // Every load of a page with the welcome screen shows it, even if the guest is already known
-  // from a ?g= link or localStorage. A known code still personalizes the page underneath.
-  if (code && document.querySelector('.welcome')) {
+  // Already unlocked on this device (and a personal link, if any, is for the same household).
+  if (g && t && (!linkCode || linkCode === g)) {
+    let data = null, bad = false;
     try {
-      const res = await fetch(`https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/${encodeURIComponent(code)}.json`, { cache: 'no-store' });
-      if (!res.ok) throw 0;
-      localStorage.setItem('g', code);
-      personalize(await res.json(), code);
-    } catch { localStorage.removeItem('g'); }
-    document.documentElement.classList.add('gate');
-  } else if (code) {
-    try { await load(code); return; }
-    catch { localStorage.removeItem('g'); }
+      const res = await fetch(`${WELCOME_API}/welcome/unlock`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: g, token: t }), cache: 'no-store',
+      });
+      if (res.ok) data = (await res.json()).household; else bad = true;
+    } catch { /* offline or worker down: stay in without personalizing */ }
+    if (!bad) {
+      history.replaceState(null, '', `${location.pathname}?g=${g}${hasGate ? '' : location.hash}`);
+      root.classList.remove('gate');
+      if (data) personalize(data, g);
+      return;
+    }
+    clearGuest(); // the household's code changed or the saved token is no longer good
   }
-  gate(c => load(c).catch(() => { document.querySelector('.welcome-miss').hidden = false; }));
+
+  // Not unlocked: the pages other than the homepage send guests back to the Welcome screen.
+  if (!hasGate) { location.replace(`index.html${linkCode ? `?g=${encodeURIComponent(linkCode)}` : ''}`); return; }
+  root.classList.add('gate');
+  gate((hcode, token, household) => {
+    localStorage.setItem('g', hcode);
+    localStorage.setItem('gt', token);
+    // Clicking through the welcome screen always lands at the top, on the hero (no #section jump).
+    history.replaceState(null, '', `${location.pathname}?g=${hcode}`);
+    root.classList.remove('gate');
+    personalize(household, hcode);
+    toTop();
+  }, linkCode);
 })();
 
-// Back/forward cache can restore the homepage after the guest already passed the welcome screen.
+// Back/forward cache can restore a page after the saved code was cleared.
 window.addEventListener('pageshow', e => {
-  if (e.persisted && document.querySelector('.welcome')) { document.documentElement.classList.add('gate'); toTop(); }
+  if (e.persisted && !localStorage.getItem('gt')) location.reload();
 });
 
 function initCarousels() {
