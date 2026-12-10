@@ -76,3 +76,16 @@
 .threes-a2 .a-med.mango img.ill { width: 60%; }
 .threes-a2 .a-med.aster img.ill { width: 52%; }
 .threes-a2 .a-med.birds img.ill { width: 66%; }
+
+/* Desktop: keep the whole panel (title, medallions, captions, note) inside one screen height.
+   The medallions and their art shrink with the window height; on tall windows they stay full size. */
+@media (min-width: 761px) {
+  .threes { padding-top: clamp(4.5rem, 10vh, 6rem); padding-bottom: clamp(4.5rem, 10vh, 6rem); }
+  .threes-a .a-row { margin: clamp(2.4rem, 5.5vh, 4.2rem) 0 clamp(2rem, 4.5vh, 3.4rem); }
+  .threes-a { --d: min(clamp(210px, 22vw, 310px), calc(100vh - 32rem)); }
+  @supports (height: 100svh) {
+    .threes { padding-top: clamp(4.5rem, 10svh, 6rem); padding-bottom: clamp(4.5rem, 10svh, 6rem); }
+    .threes-a .a-row { margin: clamp(2.4rem, 5.5svh, 4.2rem) 0 clamp(2rem, 4.5svh, 3.4rem); }
+    .threes-a { --d: min(clamp(210px, 22vw, 310px), calc(100svh - 32rem)); }
+  }
+}
