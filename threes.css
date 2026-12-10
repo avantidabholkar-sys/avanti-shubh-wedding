@@ -1,0 +1,81 @@
+/* "Good things come in threes" section (Option A v2): beaded medallions with black-and-white painted art on the olive band. */
+.threes {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem;
+  text-align: center;
+  scroll-snap-align: start;
+}
+.threes h2.threes-title {
+  font: 400 clamp(2.6rem, 5vw, 4.4rem)/.95 var(--display);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.threes h2.threes-title::after { display: none; }
+.threes-copy {
+  max-width: 34rem;
+  margin: 1.6rem auto 0;
+  font: 400 1.15rem/1.5 var(--serif);
+}
+.threes-copy + .threes-copy { margin-top: .8rem; }
+.threes img { display: block; max-width: none; }
+
+/* ============ A: three painted medallions on olive ============ */
+.threes-a { background: var(--olive); color: #ece6d6; --d: clamp(210px, 22vw, 310px); --g: clamp(4rem, 9vw, 9.5rem); }
+.threes-a .threes-title { color: #f4ecd9; }
+.threes-a .a-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--g);
+  margin: 4.2rem 0 3.4rem;
+}
+.threes-a .a-line {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  width: calc(var(--d) * 3 + var(--g) * 2); height: var(--d); overflow: visible; pointer-events: none;
+}
+.threes-a .a-line path { fill: none; stroke: #ecd9ae; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1 6; }
+.threes-a .a-line path.solid { stroke-dasharray: none; stroke-width: 1.2; opacity: .85; }
+.threes-a .a-line.v { display: none; }
+.threes-a .a-med { position: relative; z-index: 1; margin: 0; width: var(--d); }
+.threes-a .a-disc {
+  position: relative; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffaf0 0%, #f6ecd9 70%, #efe0c4 100%);
+  box-shadow: 0 0 0 7px var(--olive), 0 0 0 8px rgb(236 217 174 / .8);
+}
+.threes-a figcaption { margin-top: 2.1rem; }
+.threes-a figcaption b { display: block; font: 400 clamp(1.7rem, 2.4vw, 2.2rem)/1 var(--display); letter-spacing: .02em; color: #f4ecd9; }
+.threes-a figcaption small { display: block; margin-top: .55rem; font: 400 .78rem/1 var(--serif); letter-spacing: .28em; text-transform: uppercase; color: #d9cfae; }
+.threes-a .threes-copy { color: #ece6d6; }
+@media (max-width: 760px) {
+  .threes { padding: 4.5rem 1.25rem; }
+  .threes-a { --d: 210px; }
+  .threes-a .a-row { flex-direction: column; align-items: center; gap: 3.6rem; margin: 2.8rem 0 2rem; }
+  .threes-a .a-line.h { display: none; }
+  .threes-a .a-line.v { display: block; width: 200px; height: 100%; }
+  .threes-a figcaption { margin-top: 1.5rem; }
+  .threes-a figcaption { background: var(--olive); padding: .5rem .9rem; position: relative; display: inline-block; }
+}
+
+/* ============ A v2: no numerals, site-style black and white art in beaded dotted medallions ============ */
+.threes-a2 .a-disc {
+  background: radial-gradient(circle at 50% 46%, #f7eee0 0 58%, #faf3e9 74%);
+  box-shadow: inset 0 1px 2px rgb(255 255 255 / .65), 0 0 0 7px var(--olive), 0 0 0 8px rgb(236 217 174 / .7);
+  color: rgb(100 103 64 / .55);
+}
+.threes-a2 .a-beads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.threes-a2 .a-disc img.ill {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  height: auto; filter: grayscale(1); pointer-events: none; z-index: 1;
+}
+.threes-a2 .a-med.mango img.ill { width: 60%; }
+.threes-a2 .a-med.aster img.ill { width: 52%; }
+.threes-a2 .a-med.birds img.ill { width: 66%; }
