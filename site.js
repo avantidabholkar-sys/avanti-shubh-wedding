@@ -200,6 +200,7 @@ const RSVP_EVENTS = [
   { key: 'welcome', date: 'Fri, Apr 2', name: 'Welcome Dinner' },
   { key: 'ceremony', date: 'Sat, Apr 3', name: 'Baraat & Ceremony' },
   { key: 'reception', date: 'Sat, Apr 3', name: 'Reception' },
+  { key: 'brunch', date: 'Sun, Apr 4', name: 'Farewell Brunch' },
 ];
 // Overall attending answer, asked once per person before the event list. Alternate pairs:
 //   Count me in! / Celebrating from afar; Ready to party! / Sending love from home; Bags are packed! / Cheering from afar
@@ -342,19 +343,25 @@ function addPersonChoice(rsvp, name, checked = false) {
 function mapPersonRsvp(rsvp) {
   const people = [...rsvp.querySelectorAll('.rsvp-person')];
   const blocks = [];
-  let anyComing = false;
-  let welcome = false, baraat = false, ceremony = false, reception = false;
+  const coming = [];
+  let welcome = false, baraat = false, ceremony = false, reception = false, brunch = false;
   people.forEach(person => {
     const slug = person.dataset.slug;
     const val = (key) => person.querySelector(`[name="rsvp-${key}-${slug}"]:checked`)?.value || '';
     const events = RSVP_EVENTS
       .filter(ev => !person.querySelector(`[data-event="${ev.key}"]`)?.hidden)
       .map(ev => `${ev.name}: ${val(ev.key)}`);
+    // Only the original four events have a checkbox in the Google Form's combined events field.
+    // The Farewell Brunch is recorded in this per-person text block instead, so the form never
+    // sees an option it does not know.
     if (val('welcome') === 'Attending') welcome = true;
     if (val('baraat') === 'Attending') baraat = true;
     if (val('ceremony') === 'Attending') ceremony = true;
     if (val('reception') === 'Attending') reception = true;
+    if (val('brunch') === 'Attending') brunch = true;
     const out = val('overall') === 'No';
+    const personComing = !out && ['welcome', 'baraat', 'ceremony', 'reception', 'brunch'].some(k => val(k) === 'Attending');
+    if (personComing) coming.push(person.dataset.person);
     const diet = out ? '' : [...person.querySelectorAll(`[name="rsvp-diet-${slug}"]:checked`)].map(el => el.value).join(', ');
     const meal = out ? '' : (person.querySelector(`[name="rsvp-meal-${slug}"]:checked`)?.value || '');
     blocks.push([
@@ -364,7 +371,7 @@ function mapPersonRsvp(rsvp) {
       meal && `Reception meal choice: ${meal}`,
     ].filter(Boolean).join('\n'));
   });
-  anyComing = welcome || baraat || ceremony || reception;
+  const anyComing = welcome || baraat || ceremony || reception || brunch;
   const accepts = document.getElementById('rsvp-accepts');
   if (accepts) accepts.value = anyComing ? 'Joyfully accepts' : 'Regretfully declines';
   const toggle = (id, on) => { const el = document.getElementById(id); if (el) el.disabled = !on; };
@@ -372,12 +379,16 @@ function mapPersonRsvp(rsvp) {
   toggle('rsvp-ev-ceremony', baraat || ceremony);
   toggle('rsvp-ev-reception', reception);
   const names = people.map(p => p.dataset.person);
+  // Full name stays the whole household. "Names of everyone attending" and the guest count list only
+  // the people who are coming, so the CRM import does not mark someone who said No as attending.
+  // If nobody is coming, they keep listing the whole party, as before.
+  const attending = coming.length ? coming : names;
   const nameField = document.getElementById('rsvp-name');
   if (nameField) nameField.value = names.join(', ');
   const guests = document.getElementById('rsvp-guests');
-  if (guests) guests.value = names.join('\n');
+  if (guests) guests.value = attending.join('\n');
   const count = document.getElementById('rsvp-count');
-  if (count) count.value = String(names.length || '');
+  if (count) count.value = String(attending.length || '');
   const dietEntry = document.getElementById('rsvp-diet-entry');
   if (dietEntry) dietEntry.value = blocks.join('\n\n');
 }
