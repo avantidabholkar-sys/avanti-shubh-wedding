@@ -1781,9 +1781,7 @@ html.amenity-lock body { overflow: hidden; }
   background: #e7d3b0;
 }
 #story .story-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#story .story-shot img { filter: grayscale(1); transition: filter .35s ease; }
-#story .story-shot:hover img,
-#story .story-item:hover .story-shot img { filter: grayscale(0); }
+#story .story-shot img { filter: none; } /* timeline photos always in full color */
 #story .story-prop img { object-position: center 72%; }
 #story .story-caption {
   margin: 1.05rem 0 0;
@@ -2578,24 +2576,9 @@ body.home #rsvp-cta {
     scroll-snap-align: center;
     scroll-snap-stop: normal;
   }
-  /* timeline photos turn to color as each one reaches the middle of the screen (site.js).
-     Phones used to animate filter: grayscale() on the big photos, which iOS repaints every frame.
-     Now the color photo sits underneath and a black-and-white copy on top fades out (opacity only,
-     which runs on the GPU). site.js adds .has-bw and the .story-bw copy; no filter is animated. */
-  #story .story-shot.has-bw img:not(.story-bw) { filter: none; transition: none; }
-  #story .story-shot img.story-bw {
-    position: absolute;
-    inset: 0;
-    filter: none;
-    opacity: 1;
-    transition: opacity .9s ease;
-  }
-  #story .story-item.is-current .story-shot img.story-bw { opacity: 0; }
-  #story .story-item.is-near .story-shot img.story-bw { will-change: opacity; } /* layer only while within a screen */
+  /* timeline photos stay in full color on phones too (no black-and-white overlay) */
 }
-@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-  #story .story-shot img.story-bw { transition: none; }
-}
+#story .story-shot img.story-bw { display: none; }
 
 /* <picture> wrapper around the two biggest timeline photos must not change the layout */
 #story .story-shot picture { display: block; width: 100%; height: 100%; }
