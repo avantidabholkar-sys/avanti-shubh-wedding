@@ -206,7 +206,6 @@ const RSVP_EVENTS = [
 //   Count me in! / Celebrating from afar; Ready to party! / Sending love from home; Bags are packed! / Cheering from afar
 const RSVP_OVERALL = { yes: 'Wouldn’t miss it!', no: 'Sadly, can’t make it' };
 const RSVP_DIETS = ['Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain', 'Gluten free', 'Dairy free'];
-const RSVP_MEALS = ['Chicken', 'Fish', 'Steak', 'Indian'];
 
 function personSlug(name, i) {
   return `${i}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'guest'}`;
@@ -223,15 +222,6 @@ function eventPills(slug, ev) {
       </div>
       </div>
     </div>`;
-}
-
-function mealPills(slug) {
-  return `<fieldset class="field" data-meal>
-      <legend>Reception meal choice</legend>
-      <div class="pills">
-        ${RSVP_MEALS.map(m => `<label><input type="radio" name="rsvp-meal-${slug}" value="${m}"><span>${m}</span></label>`).join('')}
-      </div>
-    </fieldset>`;
 }
 
 // Yes shows the events and food steps. No collapses the card and records every invited event as
@@ -285,7 +275,6 @@ function buildPersonForm(name, i) {
           ${RSVP_DIETS.map(d => `<label><input type="checkbox" name="rsvp-diet-${slug}" value="${d}"><span>${d}</span></label>`).join('')}
         </div>
       </fieldset>
-      ${mealPills(slug)}
     </div>
     </div>`;
   section.querySelector('.rsvp-person-name').textContent = name;
@@ -363,12 +352,10 @@ function mapPersonRsvp(rsvp) {
     const personComing = !out && ['welcome', 'baraat', 'ceremony', 'reception', 'brunch'].some(k => val(k) === 'Attending');
     if (personComing) coming.push(person.dataset.person);
     const diet = out ? '' : [...person.querySelectorAll(`[name="rsvp-diet-${slug}"]:checked`)].map(el => el.value).join(', ');
-    const meal = out ? '' : (person.querySelector(`[name="rsvp-meal-${slug}"]:checked`)?.value || '');
     blocks.push([
       person.dataset.person,
       `Event RSVP: ${events.join('; ')}`,
       diet && `Dietary restrictions: ${diet}`,
-      meal && `Reception meal choice: ${meal}`,
     ].filter(Boolean).join('\n'));
   });
   const anyComing = welcome || baraat || ceremony || reception || brunch;
