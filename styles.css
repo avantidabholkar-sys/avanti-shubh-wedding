@@ -1564,7 +1564,7 @@ dialog.note form { margin: 0; }
   color: var(--text, #231a14);
 }
 .stay-panel .stay-intro { margin: 0 0 .8rem; }
-#stay .stay-panel .stay-intro + .eyebrow { margin-top: .55rem; }
+#stay .stay-panel .stay-intro + .eyebrow { margin-top: 3.25rem; }
 #stay .stay-panel .eyebrow { margin: 0 0 .55rem; padding-left: .35em; }
 #stay .stay-panel h3 {
   margin: 0 0 .35rem;
