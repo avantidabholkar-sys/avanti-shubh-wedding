@@ -1537,6 +1537,8 @@ dialog.note form { margin: 0; }
 #travel .col,
 #stay .col { max-width: 527px; }
 #travel .col h3 { margin-top: 0; }
+/* Travel paragraph: same visual width as the Stay intro (~400px balanced block) */
+#travel .col p { max-width: 25rem; margin-left: auto; margin-right: auto; text-wrap: balance; }
 #travel .btn { margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) {
   #travel h2 { margin-bottom: 2rem; }
