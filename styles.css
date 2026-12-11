@@ -1563,7 +1563,7 @@ dialog.note form { margin: 0; }
   font: 400 1.0625rem/1.45 var(--serif);
   color: var(--text, #231a14);
 }
-.stay-panel .stay-intro { margin: 0 0 .8rem; }
+.stay-panel .stay-intro { margin: 0 0 .8rem; text-wrap: balance; }
 #stay .stay-panel .stay-intro + .eyebrow { margin-top: 3.25rem; }
 #stay .stay-panel .eyebrow { margin: 0 0 .55rem; padding-left: .35em; }
 #stay .stay-panel h3 {
