@@ -26,7 +26,7 @@
 .threes img { display: block; max-width: none; }
 
 /* ============ A: three painted medallions on olive ============ */
-.threes-a { background: var(--olive); color: #ece6d6; --d: clamp(210px, 22vw, 310px); --g: clamp(4rem, 9vw, 9.5rem); }
+.threes-a { background: var(--olive); color: #ece6d6; --d: clamp(150px, 15.4vw, 217px); --g: clamp(3rem, 6.5vw, 7rem); }
 .threes-a .threes-title { color: #f4ecd9; }
 .threes-a .a-row {
   position: relative;
@@ -54,10 +54,12 @@
 .threes-a .threes-copy { color: #ece6d6; }
 @media (max-width: 760px) {
   .threes { padding: 4.5rem 1.25rem; }
-  .threes-a { --d: 210px; }
-  .threes-a .a-row { flex-direction: column; align-items: center; gap: 3.6rem; margin: 2.8rem 0 2rem; }
+  .threes-a { --d: 148px; }
+  .threes-a .a-row { flex-direction: column; align-items: center; gap: 3rem; margin: 2.8rem 0 2rem; }
   .threes-a .a-line.h { display: none; }
-  .threes-a .a-line.v { display: block; width: 200px; height: 100%; }
+  .threes-a .a-line.v { display: block; width: calc(var(--d) - 8px); height: 100%; }
+  .threes-a .a-med { width: auto; }
+  .threes-a .a-disc { width: var(--d); margin: 0 auto; }
   .threes-a figcaption { margin-top: 1.5rem; }
   .threes-a figcaption { background: var(--olive); padding: .5rem .9rem; position: relative; display: inline-block; }
 }
@@ -82,10 +84,10 @@
 @media (min-width: 761px) {
   .threes { padding-top: clamp(4.5rem, 10vh, 6rem); padding-bottom: clamp(4.5rem, 10vh, 6rem); }
   .threes-a .a-row { margin: clamp(2.4rem, 5.5vh, 4.2rem) 0 clamp(2rem, 4.5vh, 3.4rem); }
-  .threes-a { --d: min(clamp(210px, 22vw, 310px), calc(100vh - 32rem)); }
+  .threes-a { --d: min(clamp(150px, 15.4vw, 217px), calc(100vh - 32rem)); }
   @supports (height: 100svh) {
     .threes { padding-top: clamp(4.5rem, 10svh, 6rem); padding-bottom: clamp(4.5rem, 10svh, 6rem); }
     .threes-a .a-row { margin: clamp(2.4rem, 5.5svh, 4.2rem) 0 clamp(2rem, 4.5svh, 3.4rem); }
-    .threes-a { --d: min(clamp(210px, 22vw, 310px), calc(100svh - 32rem)); }
+    .threes-a { --d: min(clamp(150px, 15.4vw, 217px), calc(100svh - 32rem)); }
   }
 }
