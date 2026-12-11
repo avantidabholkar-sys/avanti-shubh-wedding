@@ -1542,37 +1542,34 @@ dialog.note form { margin: 0; }
   #travel h2 { margin-bottom: 2rem; }
 }
 
-/* Stay: copy on the left, a short amenity grid on the right. */
+/* Stay: centered column, like Travel. Amenities live in the dialog. */
 #stay {
   justify-content: safe center;
   align-items: center;
-  padding: 2.5rem 2.5rem;
-  text-align: left;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
 }
 #stay h2 {
-  width: auto;
-  margin: 0 0 .85rem;
-  text-align: left;
+  width: 100%;
+  margin: 0 0 1.15rem;
+  text-align: center;
 }
-.stay-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: 1.5rem 4rem;
-  width: min(70rem, 100%);
-  align-items: center;
+.stay-panel {
+  width: min(34rem, 100%);
+  margin: 0 auto;
 }
 .stay-panel p {
   margin: 0 0 .4rem;
   font: 400 1.0625rem/1.45 var(--serif);
   color: var(--text, #231a14);
 }
-.stay-panel .stay-intro { margin: 0 0 1.15rem; max-width: 34rem; }
-#stay .stay-panel .eyebrow { margin: 0 0 .55rem; }
+.stay-panel .stay-intro { margin: 0 0 1.35rem; }
+#stay .stay-panel .eyebrow { margin: 0 0 .55rem; padding-left: .35em; }
 #stay .stay-panel h3 {
   margin: 0 0 .35rem;
   font: 400 clamp(1.7rem, 2.1vw, 2.15rem)/1.1 var(--display);
   letter-spacing: .01em;
-  text-align: left;
+  text-align: center;
   color: var(--heading, #2d1612);
 }
 .stay-panel .stay-key {
@@ -1580,7 +1577,15 @@ dialog.note form { margin: 0; }
   font-size: .95rem;
   color: var(--muted);
 }
-.stay-block-wrap { display: inline-block; margin: .1rem 0 .75rem; cursor: not-allowed; }
+.stay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .85rem 1rem;
+  margin-top: 1.45rem;
+}
+.stay-block-wrap { display: inline-block; margin: 0; cursor: not-allowed; }
 #stay .stay-block,
 #stay .stay-all {
   height: 3.35rem;
@@ -1609,21 +1614,6 @@ dialog.note form { margin: 0; }
   line-height: 1.4;
   color: var(--muted);
 }
-.stay-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem 1.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.stay-grid li {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  min-width: 0;
-}
-.stay-grid svg,
 .amenity-card svg {
   flex: none;
   width: 1.45rem;
@@ -1635,8 +1625,6 @@ dialog.note form { margin: 0; }
   stroke-linejoin: round;
   color: var(--olive);
 }
-.stay-grid span { font: 400 1rem/1.3 var(--serif); color: var(--text, #231a14); }
-#stay .stay-all { margin-top: 1.45rem; }
 html.amenity-lock,
 html.amenity-lock body { overflow: hidden; }
 .amenity-modal {
@@ -1711,10 +1699,9 @@ html.amenity-lock body { overflow: hidden; }
   color: var(--muted);
 }
 @media (max-width: 760px) {
-  #stay { align-items: stretch; padding: 3rem 1.35rem; }
-  #stay h2 { margin-bottom: .85rem; }
-  .stay-layout { grid-template-columns: 1fr; gap: 2rem; }
-  #stay .stay-all { margin-top: 1.25rem; }
+  #stay { padding: 3rem 1.35rem; }
+  #stay h2 { margin-bottom: 1rem; }
+  .stay-actions { flex-direction: column; }
 }
 
 /* Our Story: "Best year of our lives" timeline, seven equal photos on one thin line (vertical under 900px) */
