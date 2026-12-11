@@ -1542,6 +1542,91 @@ dialog.note form { margin: 0; }
   #travel h2 { margin-bottom: 2rem; }
 }
 
+/* Stay booking facts, amenity row, and dining note */
+#stay { justify-content: safe center; }
+#stay .stay-by,
+#stay .stay-rates {
+  margin: 0 0 .9rem;
+}
+#stay .stay-by { margin-top: .15rem; }
+#stay .stay-rates {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+#stay .stay-by strong,
+#stay .stay-rates strong {
+  font-family: var(--display);
+  font-weight: 400;
+}
+.stay-amenities {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 1.35rem;
+  width: min(48rem, 100%);
+  margin: 2.6rem 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--hairline);
+}
+.stay-amenities li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .4rem;
+  min-width: 0;
+}
+.stay-amenities svg {
+  width: 2.15rem;
+  height: 2.15rem;
+  margin-bottom: .2rem;
+  color: var(--olive);
+}
+.stay-amenity-name {
+  font: 400 1.2rem/1.15 var(--display);
+  color: var(--heading, #2d1612);
+}
+.stay-amenity-note {
+  max-width: 11rem;
+  font: 400 .78rem/1.35 var(--serif);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#stay .stay-dining {
+  margin-top: 2.5rem;
+  padding: 1.45rem 1.35rem 1.25rem;
+  background: rgb(242 223 193 / .85);
+}
+#stay .stay-dining .eyebrow {
+  margin: 0 0 1.05rem;
+  font-size: .78rem;
+  letter-spacing: .28em;
+}
+#stay .stay-dining p {
+  margin: 0 0 .95rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+#stay .stay-dining p:last-child { margin-bottom: 0; }
+.stay-place {
+  font-family: var(--display);
+  font-size: 1.22em;
+  letter-spacing: .01em;
+}
+@media (max-width: 760px) {
+  .stay-amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.65rem 1rem;
+    margin-top: 2rem;
+    padding-top: 1.6rem;
+  }
+  .stay-amenity-name { font-size: 1.12rem; }
+  .stay-amenity-note { letter-spacing: .04em; }
+  #stay .stay-dining { margin-top: 1.85rem; padding: 1.2rem 1rem 1.05rem; }
+}
+
 /* Our Story: "Best year of our lives" timeline, seven equal photos on one thin line (vertical under 900px) */
 #story.story {
   position: relative;
