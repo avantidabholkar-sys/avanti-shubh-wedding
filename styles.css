@@ -1589,19 +1589,17 @@ dialog.note form { margin: 0; }
   padding: 0 1.4rem;
   font-size: 1.15rem;
 }
-#stay .stay-block {
-  border-color: rgb(121 115 77 / .38);
-  background: transparent;
-  color: var(--muted);
-  opacity: .62;
-  cursor: not-allowed;
-  pointer-events: none;
-}
+#stay .stay-block,
 #stay .stay-block:hover,
 #stay .stay-block:focus-visible,
 #stay .stay-block:disabled {
-  opacity: .62;
+  background: rgb(100 103 64 / .42);
+  border-color: rgb(100 103 64 / .22);
+  color: #4e4a38;
+  opacity: 1;
   filter: none;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 .amenity-card svg {
   flex: none;
