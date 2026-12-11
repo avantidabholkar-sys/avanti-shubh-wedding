@@ -1612,7 +1612,7 @@ dialog.note form { margin: 0; }
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  color: #26211c;
+  color: var(--olive);
 }
 html.amenity-lock,
 html.amenity-lock body { overflow: hidden; }
