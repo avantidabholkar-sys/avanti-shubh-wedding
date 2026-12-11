@@ -1569,6 +1569,11 @@ dialog.note form { margin: 0; }
   text-align: left;
   color: var(--heading, #2d1612);
 }
+.stay-panel .stay-key {
+  margin: 0 0 .9rem;
+  max-width: 34rem;
+  color: var(--muted);
+}
 .stay-block-wrap { display: inline-block; margin: .15rem 0 .9rem; cursor: not-allowed; }
 #stay .stay-block {
   height: 3.6rem;
