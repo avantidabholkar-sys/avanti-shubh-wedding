@@ -560,7 +560,7 @@ h3 {
 }
 .story-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
 .story .prose { margin-top: 3rem; }
-.home h2.welcome-title + .prose { max-width: 366px; text-align: center; } /* same measure as the heading; ~3 lines on desktop */
+.home h2.welcome-title + .prose { max-width: 34rem; text-align: center; }
 
 .prose { max-width: 525px; margin: 5.8rem auto 0; font-size: 1.2rem; line-height: 1.35; }
 .prose p { margin: 0 0 1.6rem; }
@@ -1385,12 +1385,12 @@ dialog.note form { margin: 0; }
   align-items: center;
   min-width: 0;
   width: 100%;
-  max-width: 30rem;
+  max-width: 34rem;
 }
 .welcome-panel .welcome-copy .prose {
   margin-top: 1.75rem;
   margin-bottom: 0;
-  max-width: 366px;
+  max-width: 34rem;
   text-align: center;
 }
 .welcome-panel .welcome-arch {
@@ -1530,12 +1530,12 @@ dialog.note form { margin: 0; }
   .welcome-panel { padding-block: 3rem; }
 }
 
-/* Travel and Stay: centered body under the centered title, same column width */
+/* Travel and Stay: centered body under the centered title, same column width as Cheers and .stay-panel */
 #travel h2 { margin-bottom: 3.2rem; }
 #travel .col,
 #stay .col { text-align: center; }
 #travel .col,
-#stay .col { max-width: 527px; }
+#stay .col { max-width: 34rem; }
 #travel .col h3 { margin-top: 0; }
 #travel .btn { margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) {
@@ -1628,9 +1628,9 @@ html.amenity-lock body { overflow: hidden; }
 .amenity-modal[hidden] { display: none; }
 .amenity-card {
   width: min(35rem, 100%);
-  max-height: min(40rem, calc(100svh - 3rem));
+  max-height: calc(100svh - 3rem);
   overflow: auto;
-  padding: 1.35rem 1.45rem 1.5rem;
+  padding: 2rem 2rem 2.25rem;
   border-radius: 12px;
   background: #faf6ef;
   color: var(--text, #231a14);
@@ -1640,19 +1640,22 @@ html.amenity-lock body { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: .4rem;
+  margin-bottom: 1.75rem;
 }
 #amenities .amenity-title {
   margin: 0;
-  font: 400 2rem/1.1 var(--display);
-  letter-spacing: .01em;
+  /* same type as "Good things come in threes" */
+  font: 400 clamp(1.85rem, 3.4vw, 2.85rem)/1.08 "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
+  font-style: normal;
+  letter-spacing: .1em;
+  text-transform: uppercase;
   text-align: left;
-  text-transform: none;
   color: var(--heading, #2d1612);
 }
 #amenities .amenity-title::after { display: none; }
 .amenity-close {
   appearance: none;
+  flex: none;
   border: 0;
   background: transparent;
   padding: .15rem .35rem;
@@ -1660,44 +1663,65 @@ html.amenity-lock body { overflow: hidden; }
   font: 400 1.7rem/1 var(--serif);
   cursor: pointer;
 }
-.amenity-group { margin-top: 1.15rem; }
+.amenity-group { margin: 0; }
 .amenity-group + .amenity-group {
-  margin-top: 1.2rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--hairline);
+  margin-top: 1.875rem; /* 30px between category groups */
+  padding-top: 0;
+  border-top: 0;
 }
 .amenity-group h3 {
-  margin: 0 0 .35rem;
-  font: 500 .95rem/1.3 var(--serif);
-  letter-spacing: 0;
-  color: var(--heading, #2d1612);
+  margin: 0 0 .75rem;
+  /* THE HOTEL eyebrow: uppercase Barlow, wide tracking */
+  font: 400 1.225rem/1.3 var(--serif);
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-.amenity-group ul { list-style: none; margin: 0; padding: 0; }
+.amenity-group ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
 .amenity-group li {
   display: flex;
   align-items: center;
-  gap: .7rem;
-  min-height: 2.15rem;
-  padding: .28rem 0;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
 }
-.amenity-group li > span:first-of-type {
-  font: 500 1rem/1.2 var(--serif);
-  color: var(--text, #231a14);
+.amenity-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
+  min-width: 0;
+}
+.amenity-name {
+  font: 400 1.5rem/1.25 var(--display);
+  letter-spacing: .01em;
+  color: var(--heading, #2d1612);
 }
 .amenity-badge {
-  margin-left: auto;
-  padding: .22rem .6rem;
+  margin: 0;
+  padding: .2rem .6rem;
   border: 1px solid rgb(121 115 77 / .4);
   border-radius: 999px;
   background: rgb(242 223 193 / .55);
   color: #5c5348;
-  font: 400 .75rem/1.2 var(--serif);
+  font: 400 .8125rem/1.2 var(--serif);
   white-space: nowrap;
 }
 @media (max-width: 760px) {
-  #stay { padding: 3rem 1.35rem; }
+  #stay { padding: 3rem 1.5rem; }
   #stay h2 { margin-bottom: 1rem; }
   .stay-actions { gap: .75rem; }
+  .amenity-modal { padding: 1rem; }
+  .amenity-card { padding: 1.5rem 1.25rem 1.75rem; }
+  .amenity-group h3 { font-size: .95rem; letter-spacing: .28em; }
 }
 
 /* Our Story: "Best year of our lives" timeline, seven equal photos on one thin line (vertical under 900px) */
