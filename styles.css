@@ -1563,7 +1563,6 @@ dialog.note form { margin: 0; }
   align-items: center;
 }
 .stay-copy p,
-.stay-dining p,
 .stay-amenity-name {
   font-family: var(--serif);
   font-weight: 400;
@@ -1585,12 +1584,17 @@ dialog.note form { margin: 0; }
   text-align: left;
   color: var(--heading, #2d1612);
 }
-.stay-copy p:last-child { margin-bottom: 0; }
+.stay-copy .stay-rates {
+  margin: .2rem 0 0;
+  font-size: .85rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
 .stay-amenities {
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.15rem 1.75rem;
+  grid-template-columns: 1fr;
+  gap: 1.05rem;
   width: 100%;
   margin: 0;
   padding: 0;
@@ -1615,26 +1619,13 @@ dialog.note form { margin: 0; }
   line-height: 1.35;
   color: var(--text, #231a14);
 }
-.stay-amenity-name span { color: var(--muted); }
-.stay-amenity-name span::before { content: "· "; }
-@media (min-width: 761px) {
-  .stay-amenity-name span { display: block; }
-  .stay-amenity-name span::before { content: none; }
+.stay-amenity-name span {
+  display: block;
+  margin-top: .12rem;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.35;
 }
-.stay-dining {
-  margin-top: 1.15rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--hairline);
-  background: none;
-}
-.stay-dining p {
-  margin: 0 0 .65rem;
-  font-size: 1.0625rem;
-  line-height: 1.45;
-  color: var(--text, #231a14);
-}
-.stay-dining p:last-child { margin-bottom: 0; }
-.stay-dining strong { font-weight: 500; }
 @media (max-width: 760px) {
   #stay {
     justify-content: center;
@@ -1643,8 +1634,7 @@ dialog.note form { margin: 0; }
   }
   #stay h2 { margin-bottom: 1rem; }
   .stay-layout { grid-template-columns: 1fr; gap: 2.25rem; }
-  .stay-amenities { grid-template-columns: 1fr; gap: .95rem; }
-  .stay-dining { margin-top: 1.25rem; }
+  .stay-amenities { gap: 1rem; }
 }
 
 /* Our Story: "Best year of our lives" timeline, seven equal photos on one thin line (vertical under 900px) */
