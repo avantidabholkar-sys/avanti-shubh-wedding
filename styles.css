@@ -1537,8 +1537,6 @@ dialog.note form { margin: 0; }
 #travel .col,
 #stay .col { max-width: 34rem; }
 #travel .col h3 { margin-top: 0; }
-/* Travel paragraph: same visual width as the Stay intro (~400px balanced block) */
-#travel .col p { max-width: 25rem; margin-left: auto; margin-right: auto; text-wrap: balance; }
 #travel .btn { margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) {
   #travel h2 { margin-bottom: 2rem; }
@@ -3033,3 +3031,19 @@ html.pw-lock body { display: none; }
 .welcome-codestep .welcome-back a { color: #fff; }
 .welcome-form input::placeholder { text-transform: none; }
 .welcome-codestep .welcome-back a { border-bottom-color: #fff; text-decoration-color: #fff; }
+
+/* Cheers, Travel and Stay body paragraphs: one shared width, type and size (the Stay intro's
+   17px Barlow at a ~400px measure). Each keeps its own color for its band. */
+.welcome-panel .welcome-copy .prose p,
+#travel .col p,
+#stay .stay-panel .stay-intro {
+  width: 100%;
+  max-width: 25rem;
+  margin-left: auto;
+  margin-right: auto;
+  font: 400 1.0625rem/1.45 var(--serif);
+  font-style: normal;
+  letter-spacing: normal;
+  text-align: center;
+  text-wrap: pretty;
+}
