@@ -1542,6 +1542,164 @@ dialog.note form { margin: 0; }
   #travel h2 { margin-bottom: 2rem; }
 }
 
+/* Stay: centered column, like Travel. Amenities live in the dialog. */
+#stay {
+  justify-content: safe center;
+  align-items: center;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+#stay h2 {
+  width: 100%;
+  margin: 0 0 1.15rem;
+  text-align: center;
+}
+.stay-panel {
+  width: min(34rem, 100%);
+  margin: 0 auto;
+}
+.stay-panel p {
+  margin: 0 0 .4rem;
+  font: 400 1.0625rem/1.45 var(--serif);
+  color: var(--text, #231a14);
+}
+.stay-panel .stay-intro { margin: 0 0 .8rem; text-wrap: balance; }
+#stay .stay-panel .stay-intro + .eyebrow { margin-top: 3.25rem; }
+#stay .stay-panel .eyebrow { margin: 0 0 .55rem; padding-left: .35em; }
+#stay .stay-panel h3 {
+  margin: 0 0 .35rem;
+  font: 400 clamp(1.7rem, 2.1vw, 2.15rem)/1.1 var(--display);
+  letter-spacing: .01em;
+  text-align: center;
+  color: var(--heading, #2d1612);
+}
+.stay-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .85rem;
+  margin-top: 1.45rem;
+}
+.stay-block-wrap { display: inline-block; margin: 0; cursor: not-allowed; }
+#stay .stay-block,
+#stay .stay-all {
+  height: 3.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0 1.4rem;
+  font-size: 1.15rem;
+}
+#stay .stay-block {
+  border-color: rgb(121 115 77 / .38);
+  background: transparent;
+  color: var(--muted);
+  opacity: .62;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+#stay .stay-block:hover,
+#stay .stay-block:focus-visible,
+#stay .stay-block:disabled {
+  opacity: .62;
+  filter: none;
+}
+.amenity-card svg {
+  flex: none;
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--olive);
+}
+html.amenity-lock,
+html.amenity-lock body { overflow: hidden; }
+.amenity-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(35 26 20 / .42);
+}
+.amenity-modal[hidden] { display: none; }
+.amenity-card {
+  width: min(35rem, 100%);
+  max-height: min(40rem, calc(100svh - 3rem));
+  overflow: auto;
+  padding: 1.35rem 1.45rem 1.5rem;
+  border-radius: 12px;
+  background: #faf6ef;
+  color: var(--text, #231a14);
+}
+.amenity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .4rem;
+}
+#amenities .amenity-title {
+  margin: 0;
+  font: 400 2rem/1.1 var(--display);
+  letter-spacing: .01em;
+  text-align: left;
+  text-transform: none;
+  color: var(--heading, #2d1612);
+}
+#amenities .amenity-title::after { display: none; }
+.amenity-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: .15rem .35rem;
+  color: var(--heading, #2d1612);
+  font: 400 1.7rem/1 var(--serif);
+  cursor: pointer;
+}
+.amenity-group { margin-top: 1.15rem; }
+.amenity-group + .amenity-group {
+  margin-top: 1.2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--hairline);
+}
+.amenity-group h3 {
+  margin: 0 0 .35rem;
+  font: 500 .95rem/1.3 var(--serif);
+  letter-spacing: 0;
+  color: var(--heading, #2d1612);
+}
+.amenity-group ul { list-style: none; margin: 0; padding: 0; }
+.amenity-group li {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.15rem;
+  padding: .28rem 0;
+}
+.amenity-group li > span:first-of-type {
+  font: 500 1rem/1.2 var(--serif);
+  color: var(--text, #231a14);
+}
+.amenity-badge {
+  margin-left: auto;
+  padding: .22rem .6rem;
+  border: 1px solid rgb(121 115 77 / .4);
+  border-radius: 999px;
+  background: rgb(242 223 193 / .55);
+  color: #5c5348;
+  font: 400 .75rem/1.2 var(--serif);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  #stay { padding: 3rem 1.35rem; }
+  #stay h2 { margin-bottom: 1rem; }
+  .stay-actions { gap: .75rem; }
+}
+
 /* Our Story: "Best year of our lives" timeline, seven equal photos on one thin line (vertical under 900px) */
 #story.story {
   position: relative;
