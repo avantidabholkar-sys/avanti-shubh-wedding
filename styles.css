@@ -1575,10 +1575,9 @@ dialog.note form { margin: 0; }
 }
 .stay-actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  gap: .85rem 1rem;
+  gap: .85rem;
   margin-top: 1.45rem;
 }
 .stay-block-wrap { display: inline-block; margin: 0; cursor: not-allowed; }
@@ -1698,7 +1697,7 @@ html.amenity-lock body { overflow: hidden; }
 @media (max-width: 760px) {
   #stay { padding: 3rem 1.35rem; }
   #stay h2 { margin-bottom: 1rem; }
-  .stay-actions { flex-direction: column; }
+  .stay-actions { gap: .75rem; }
 }
 
 /* Our Story: "Best year of our lives" timeline, seven equal photos on one thin line (vertical under 900px) */
