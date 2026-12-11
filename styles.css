@@ -1572,11 +1572,6 @@ dialog.note form { margin: 0; }
   text-align: center;
   color: var(--heading, #2d1612);
 }
-.stay-panel .stay-key {
-  margin: 0 0 .85rem;
-  font-size: .95rem;
-  color: var(--muted);
-}
 .stay-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1607,12 +1602,6 @@ dialog.note form { margin: 0; }
 #stay .stay-block:disabled {
   opacity: .62;
   filter: none;
-}
-.stay-panel .stay-rates {
-  margin: .15rem 0 0;
-  font-size: .85rem;
-  line-height: 1.4;
-  color: var(--muted);
 }
 .amenity-card svg {
   flex: none;
