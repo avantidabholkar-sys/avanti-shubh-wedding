@@ -2343,6 +2343,7 @@ body.home #rsvp-cta {
 .rsvp-person [data-meal] {
   margin-bottom: 0;
 }
+.rsvp-person [data-diet]:last-child { margin-bottom: 0; }
 @media (max-width: 520px) {
   .rsvp-person [data-event] {
     flex-direction: column;
