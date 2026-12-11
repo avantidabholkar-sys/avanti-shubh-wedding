@@ -1593,9 +1593,9 @@ dialog.note form { margin: 0; }
 #stay .stay-block:hover,
 #stay .stay-block:focus-visible,
 #stay .stay-block:disabled {
-  background: rgb(100 103 64 / .42);
-  border-color: rgb(100 103 64 / .22);
-  color: #4e4a38;
+  background: rgba(110, 101, 89, .11);
+  border-color: transparent;
+  color: rgba(60, 56, 50, .42);
   opacity: 1;
   filter: none;
   cursor: not-allowed;
@@ -1603,19 +1603,16 @@ dialog.note form { margin: 0; }
 }
 .amenity-card svg {
   flex: none;
-  width: 17px;
-  height: 17px;
-  margin-top: 1.5px; /* center on the 16px/1.25 first line */
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: -2px; /* center the 24px icon on the 16px/1.25 first line */
   fill: none;
   stroke: currentColor;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  color: #6e6559;
-}
-/* viewBox is 32, so 2.8 user units paints as a 1.5px stroke at 17px */
-.amenity-card svg,
-.amenity-card svg * {
-  stroke-width: 2.8;
+  color: #26211c;
 }
 html.amenity-lock,
 html.amenity-lock body { overflow: hidden; }
@@ -1692,7 +1689,7 @@ html.amenity-lock body { overflow: hidden; }
 .amenity-group li {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 12px;
   margin: 0;
   min-width: 0;
   padding: 0;
