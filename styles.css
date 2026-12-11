@@ -1660,32 +1660,39 @@ html.amenity-lock body { overflow: hidden; }
   font: 400 1.7rem/1 var(--serif);
   cursor: pointer;
 }
-.amenity-group { margin-top: 1.25rem; }
+.amenity-group { margin-top: 1.15rem; }
+.amenity-group + .amenity-group {
+  margin-top: 1.2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--hairline);
+}
 .amenity-group h3 {
-  margin: 0 0 .15rem;
-  font: 500 1rem/1.3 var(--serif);
+  margin: 0 0 .35rem;
+  font: 500 .95rem/1.3 var(--serif);
   letter-spacing: 0;
   color: var(--heading, #2d1612);
 }
 .amenity-group ul { list-style: none; margin: 0; padding: 0; }
 .amenity-group li {
-  display: grid;
-  grid-template-columns: 1.45rem 1fr;
-  gap: .8rem;
-  align-items: start;
-  padding: .8rem 0;
-  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.15rem;
+  padding: .28rem 0;
 }
-.amenity-group strong {
-  display: block;
-  font-weight: 500;
-  font-size: 1rem;
-  line-height: 1.3;
+.amenity-group li > span:first-of-type {
+  font: 500 1rem/1.2 var(--serif);
+  color: var(--text, #231a14);
 }
-.amenity-group p {
-  margin: .12rem 0 0;
-  font: 400 .9rem/1.4 var(--serif);
-  color: var(--muted);
+.amenity-badge {
+  margin-left: auto;
+  padding: .22rem .6rem;
+  border: 1px solid rgb(121 115 77 / .4);
+  border-radius: 999px;
+  background: rgb(242 223 193 / .55);
+  color: #5c5348;
+  font: 400 .75rem/1.2 var(--serif);
+  white-space: nowrap;
 }
 @media (max-width: 760px) {
   #stay { padding: 3rem 1.35rem; }
