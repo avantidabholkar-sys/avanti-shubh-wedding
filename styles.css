@@ -1600,6 +1600,7 @@ dialog.note form { margin: 0; }
   line-height: 1.4;
   color: var(--muted);
 }
+.stay-panel .stay-perks { margin: .7rem 0 0; }
 .stay-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
