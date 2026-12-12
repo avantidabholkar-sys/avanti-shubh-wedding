@@ -3123,7 +3123,7 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
 }
 .dress-title::after,
 .home .dress-title::after { display: none; }
-.dress-photo { margin: 0 0 1.1rem; }
+.dress-photo { margin: 0 0 32px; }
 .dress-photo img { display: block; width: 100%; height: auto; }
 .dress-notes {
   display: grid;
@@ -3168,6 +3168,6 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
   .dress-scroll { padding: 2.3rem .95rem 1.1rem; }
   .dress-event { letter-spacing: .18em; padding: 0 1.4rem; }
   .home .dress-title { font-size: 1.65rem; }
-  .dress-notes { gap: 16px; }
+  .dress-notes { grid-template-columns: 1fr; gap: 20px; }
   .dress-list { font-size: .88rem; padding-left: .95rem; }
 }
