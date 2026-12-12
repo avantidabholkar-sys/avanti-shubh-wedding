@@ -2039,6 +2039,80 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
 /* Travel: Welcome Dinner light blue */
 #travel.band-tan { background: #9ab0b2; }
 
+/* Early April weather: a quiet strip under the flight note, same ink and type as the band */
+#travel.travel:has(.weather) {
+  padding-block: clamp(2.5rem, 5.5vh, 4rem);
+}
+#travel.travel:has(.weather) > h2 {
+  margin-bottom: clamp(1.35rem, 3.2vh, 2.15rem);
+}
+#travel .weather {
+  width: min(42rem, 100%);
+  margin: clamp(1.6rem, 3.6vh, 2.4rem) 0 0;
+  padding: 1.35rem 0 0;
+  border-top: 1px solid rgb(45 22 18 / .28);
+  color: #2d1612;
+  text-align: center;
+}
+#travel .weather-kicker,
+#travel .weather-foot {
+  margin: 0;
+  font: 400 .72rem/1.4 var(--serif);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  padding-left: .28em;
+}
+#travel .weather-foot {
+  margin-top: 1.15rem;
+  letter-spacing: .04em;
+  text-transform: none;
+  padding-left: 0;
+  font-size: .9rem;
+}
+#travel .weather-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem 1.1rem;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+#travel .weather-stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+#travel .weather-ico {
+  width: 2.15rem;
+  height: 2.15rem;
+  margin: 0 0 .65rem;
+}
+#travel .weather-label {
+  margin: 0 0 .3rem;
+  font: 400 .68rem/1.2 var(--serif);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding-left: .18em;
+}
+#travel .weather-temp {
+  margin: 0;
+  font: 400 clamp(1.05rem, 2.1vw, 1.4rem)/1.1 var(--display);
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+#travel .weather-note {
+  margin: .35rem 0 0;
+  max-width: 9.5rem;
+  font: 400 .85rem/1.35 var(--serif);
+  letter-spacing: .01em;
+}
+@media (max-width: 420px) {
+  #travel .weather-label { letter-spacing: .1em; padding-left: .1em; font-size: .62rem; }
+  #travel .weather-note { font-size: .78rem; max-width: 7.2rem; }
+  #travel .weather-kicker { letter-spacing: .18em; padding-left: .18em; }
+}
+
 /* Welcome lookup: type a name, pick a match from the dropdown, then use the arrow */
 .welcome-lookup {
   position: relative;
