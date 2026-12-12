@@ -1092,3 +1092,194 @@ async function sendRsvpPhotos(rsvp, onProgress) {
 }
 
 // "Best year of our lives" photos are always shown in full color (no black-and-white overlay).
+
+// One cream modal for every schedule dress code. The link under each event points here by data-dress.
+const DRESS_BOARDS = [
+  {
+    id: 'welcome',
+    event: 'Welcome Dinner',
+    code: 'Fiesta colour attire',
+    wear: [
+      'Barefoot coastal cocktail or breezy Indo-Western',
+      'Olive, terracotta, butter yellow, dusty blue, warm neutrals',
+      'Sleek midis, jumpsuits, light sarees, or relaxed linen suits',
+    ],
+    skip: [
+      'Shoes on the sand',
+      'Heavy or puffy lehengas and long sleeves',
+      'Head-to-toe black or formal black tie',
+    ],
+    alt: 'Welcome Dinner mood board of barefoot coastal cocktail and breezy Indo-Western outfits in olive, terracotta, butter yellow, dusty blue, and warm neutrals.',
+  },
+  {
+    id: 'ceremony',
+    event: 'Baraat & Ceremony',
+    code: 'Indian formal',
+    wear: [
+      'Light Indian formal in pastels, silks, or jewel tones',
+      'Sleeveless, short-sleeved, or strapless lehengas, sarees, and shararas',
+      'Kurtas with Nehru jackets or bandhgalas',
+    ],
+    skip: [
+      'Heavy velvet or long sleeves in the afternoon heat',
+      'Head-to-toe black or neon',
+      'Thin stilettos on garden paths',
+    ],
+    alt: 'Baraat and Ceremony mood board of light Indian formal looks in festive pastels, silks, and jewel tones.',
+  },
+  {
+    id: 'reception',
+    event: 'Cocktails & Dinner',
+    code: 'Black tie or Indian formal',
+    wear: [
+      'Floor-length sleeveless or strapless gowns and draped saree-gowns',
+      'Rich jewel tones and metallics',
+      'Navy or grey suits, tuxedos, or formal Indo-Western jackets',
+    ],
+    skip: [
+      'Head-to-toe white',
+      'Short cocktail dresses',
+      'Heavy velvet or long sleeves',
+    ],
+    alt: 'Cocktails and Dinner mood board of floor-length gowns, draped saree-gowns, and formal suits in jewel tones and metallics.',
+  },
+  {
+    id: 'afterparty',
+    event: 'After Party',
+    code: 'Keep the glam',
+    wear: [
+      'Sequins, metallics, feathers, and sleek dark tailoring',
+      'Sleeveless party minis, sequin sarees, or open-collar silk shirts',
+      'Shoes you can dance in',
+    ],
+    skip: [
+      'Heavy layers',
+      'Anything uncomfortable to dance in past midnight',
+    ],
+    alt: 'After Party mood board of sequins, metallics, feathers, and sleek dark tailoring.',
+  },
+  {
+    id: 'brunch',
+    event: 'Farewell Brunch',
+    code: 'Resort casual',
+    wear: [
+      'Resort casual in white, ivory, yellow, sand, sage, or powder blue',
+      'Sundresses, silk or linen co-ords, and airy wrap midis',
+      'Linen shirts with tailored shorts or trousers',
+    ],
+    skip: [
+      'Formalwear or heavy embellishment',
+      'Slippery heels on the pool deck',
+    ],
+    alt: 'Farewell Brunch mood board of breezy resort casual looks in white, ivory, butter yellow, sand, sage, and powder blue.',
+  },
+];
+console.assert(
+  DRESS_BOARDS.length === 5 && DRESS_BOARDS.every(d => d.wear.length && d.skip.length && !/\u2014/.test(JSON.stringify(d))),
+  'dress boards'
+);
+
+function initDressBoards() {
+  const links = [...document.querySelectorAll('.dress-link')];
+  if (!links.length) return;
+  links.forEach(a => console.assert(DRESS_BOARDS.some(d => d.id === a.dataset.dress), 'dress link ' + a.dataset.dress));
+
+  const dlg = document.createElement('div');
+  dlg.id = 'dress-modal';
+  dlg.className = 'dress-modal';
+  dlg.hidden = true;
+  dlg.setAttribute('role', 'dialog');
+  dlg.setAttribute('aria-modal', 'true');
+  dlg.setAttribute('aria-labelledby', 'dress-event dress-title');
+  dlg.innerHTML = `<div class="dress-card">
+      <button type="button" class="dress-close" aria-label="Close">×</button>
+      <div class="dress-scroll">
+        <p class="dress-event" id="dress-event"></p>
+        <h2 class="dress-title" id="dress-title"></h2>
+        <div class="dress-photo"></div>
+        <div class="dress-notes">
+          <div class="dress-note">
+            <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
+            <div><p class="dress-kicker">What to wear</p><ul class="dress-list dress-wear"></ul></div>
+          </div>
+          <div class="dress-note">
+            <span class="dress-mark dress-mark-no" aria-hidden="true">✕</span>
+            <div><p class="dress-kicker">What to skip</p><ul class="dress-list dress-skip"></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(dlg);
+
+  const scroller = dlg.querySelector('.dress-scroll');
+  const closeBtn = dlg.querySelector('.dress-close');
+  const eventEl = dlg.querySelector('.dress-event');
+  const titleEl = dlg.querySelector('.dress-title');
+  const photo = dlg.querySelector('.dress-photo');
+  const wearEl = dlg.querySelector('.dress-wear');
+  const skipEl = dlg.querySelector('.dress-skip');
+  let last = null;
+
+  const focusables = () => [...dlg.querySelectorAll('button, a, [href], [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && !el.hidden);
+
+  function bullets(list, items) {
+    list.replaceChildren(...items.map(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
+  }
+
+  function fill(board) {
+    eventEl.textContent = board.event;
+    titleEl.textContent = board.code;
+    bullets(wearEl, board.wear);
+    bullets(skipEl, board.skip);
+    const pic = document.createElement('picture');
+    const source = document.createElement('source');
+    source.media = '(max-width: 640px)';
+    source.srcset = `images/dress-code/${board.id}-mobile.jpg`;
+    const img = document.createElement('img');
+    img.src = `images/dress-code/${board.id}-desktop.jpg`;
+    img.alt = board.alt;
+    pic.append(source, img);
+    photo.replaceChildren(pic);
+  }
+
+  function open(id, trigger) {
+    const board = DRESS_BOARDS.find(d => d.id === id);
+    if (!board) return;
+    last = trigger || document.activeElement;
+    fill(board);
+    dlg.hidden = false;
+    scroller.scrollTop = 0;
+    document.documentElement.classList.add('dress-lock');
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (dlg.hidden) return;
+    dlg.hidden = true;
+    document.documentElement.classList.remove('dress-lock');
+    if (last && last.focus) last.focus();
+  }
+
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    open(a.dataset.dress, a);
+  }));
+  closeBtn.addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  document.addEventListener('keydown', e => {
+    if (dlg.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const nodes = focusables();
+    if (!nodes.length) return;
+    const first = nodes[0], end = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
+    else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
+  });
+}
+
+initDressBoards();
