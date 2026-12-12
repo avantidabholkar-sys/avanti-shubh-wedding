@@ -2039,6 +2039,35 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
 /* Travel: Welcome Dinner light blue */
 #travel.band-tan { background: #9ab0b2; }
 
+/* Early April: one quiet line under the flight button */
+#travel .weather {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  width: fit-content;
+  margin: 1.85rem 0 0;
+  padding: .95rem 0 0;
+  border-top: 1px solid rgb(45 22 18 / .28);
+  color: #2d1612;
+  white-space: nowrap;
+}
+#travel .weather-ico {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
+#travel .weather-temp {
+  font: 400 1.15rem/1 var(--display);
+  letter-spacing: .01em;
+}
+#travel .weather-when {
+  font: 400 .62rem/1 var(--serif);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  padding-left: .26em;
+}
+
 /* Welcome lookup: type a name, pick a match from the dropdown, then use the arrow */
 .welcome-lookup {
   position: relative;
