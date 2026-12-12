@@ -1099,45 +1099,83 @@ const DRESS_BOARDS = [
     id: 'welcome',
     event: 'Welcome Dinner',
     code: 'Fiesta colour attire',
-    wear: 'Barefoot coastal cocktail and breezy Indo-Western looks in olive, terracotta, butter yellow, dusty blue, and warm neutrals. Think sleek midis, minis, jumpsuits, light pre-draped sarees or co-ords, and relaxed linen suits or open-collar shirts.',
-    skip: 'Shoes on the sand, heavy or puffy lehengas, long heavy sleeves, and head-to-toe black or formal black tie.',
+    wear: [
+      'Barefoot coastal cocktail or breezy Indo-Western',
+      'Olive, terracotta, butter yellow, dusty blue, warm neutrals',
+      'Sleek midis, jumpsuits, light sarees, or relaxed linen suits',
+    ],
+    skip: [
+      'Shoes on the sand',
+      'Heavy or puffy lehengas and long sleeves',
+      'Head-to-toe black or formal black tie',
+    ],
     alt: 'Welcome Dinner mood board of barefoot coastal cocktail and breezy Indo-Western outfits in olive, terracotta, butter yellow, dusty blue, and warm neutrals.',
   },
   {
     id: 'ceremony',
     event: 'Baraat & Ceremony',
     code: 'Indian formal',
-    wear: 'Light, breathable Indian formal in festive pastels, silks, and jewel tones. Sleeveless, short-sleeved, or strapless lehengas, sarees, and shararas in airy fabrics for the afternoon heat, plus kurtas with Nehru jackets or bandhgalas.',
-    skip: 'Heavy velvet or long-sleeved outfits that trap heat, head-to-toe black, neon, and thin stilettos on garden paths.',
+    wear: [
+      'Light Indian formal in pastels, silks, or jewel tones',
+      'Sleeveless, short-sleeved, or strapless lehengas, sarees, and shararas',
+      'Kurtas with Nehru jackets or bandhgalas',
+    ],
+    skip: [
+      'Heavy velvet or long sleeves in the afternoon heat',
+      'Head-to-toe black or neon',
+      'Thin stilettos on garden paths',
+    ],
     alt: 'Baraat and Ceremony mood board of light Indian formal looks in festive pastels, silks, and jewel tones.',
   },
   {
     id: 'reception',
     event: 'Cocktails & Dinner',
     code: 'Black tie or Indian formal',
-    wear: 'Glamorous floor-length sleeveless or strapless maxi gowns and draped saree-gowns in rich jewel tones and metallics. For men, classic navy or grey wool suits, black or midnight-navy tuxedos, or formal Indo-Western jackets.',
-    skip: 'Head-to-toe white, short cocktail dresses, and heavy long-sleeved or velvet dresses in the warm evening air.',
+    wear: [
+      'Floor-length sleeveless or strapless gowns and draped saree-gowns',
+      'Rich jewel tones and metallics',
+      'Navy or grey suits, tuxedos, or formal Indo-Western jackets',
+    ],
+    skip: [
+      'Head-to-toe white',
+      'Short cocktail dresses',
+      'Heavy velvet or long sleeves',
+    ],
     alt: 'Cocktails and Dinner mood board of floor-length gowns, draped saree-gowns, and formal suits in jewel tones and metallics.',
   },
   {
     id: 'afterparty',
     event: 'After Party',
     code: 'Keep the glam',
-    wear: 'Late-night sequins, metallics, feathers, and sleek dark tailoring. Sleeveless party minis, sequin sarees or gowns, open-collar silk shirts, and dark blazers paired with shoes you can dance in.',
-    skip: 'Heavy layers and anything you would not want to dance in past midnight.',
+    wear: [
+      'Sequins, metallics, feathers, and sleek dark tailoring',
+      'Sleeveless party minis, sequin sarees, or open-collar silk shirts',
+      'Shoes you can dance in',
+    ],
+    skip: [
+      'Heavy layers',
+      'Anything uncomfortable to dance in past midnight',
+    ],
     alt: 'After Party mood board of sequins, metallics, feathers, and sleek dark tailoring.',
   },
   {
     id: 'brunch',
     event: 'Farewell Brunch',
     code: 'Resort casual',
-    wear: 'Breezy, sunlit resort casual in white, ivory, butter yellow, sand, sage, and powder blue. Sundresses, silk or linen co-ords, airy wrap midis, and short-sleeve or rolled-sleeve linen shirts with tailored shorts or trousers.',
-    skip: 'Formalwear, heavy embellishment, and slippery heels on the pool deck.',
+    wear: [
+      'Resort casual in white, ivory, yellow, sand, sage, or powder blue',
+      'Sundresses, silk or linen co-ords, and airy wrap midis',
+      'Linen shirts with tailored shorts or trousers',
+    ],
+    skip: [
+      'Formalwear or heavy embellishment',
+      'Slippery heels on the pool deck',
+    ],
     alt: 'Farewell Brunch mood board of breezy resort casual looks in white, ivory, butter yellow, sand, sage, and powder blue.',
   },
 ];
 console.assert(
-  DRESS_BOARDS.length === 5 && DRESS_BOARDS.every(d => d.wear && d.skip && !/\u2014/.test([d.event, d.code, d.wear, d.skip, d.alt].join(' '))),
+  DRESS_BOARDS.length === 5 && DRESS_BOARDS.every(d => d.wear.length && d.skip.length && !/\u2014/.test(JSON.stringify(d))),
   'dress boards'
 );
 
@@ -1162,11 +1200,11 @@ function initDressBoards() {
         <div class="dress-notes">
           <div class="dress-note">
             <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
-            <div><p class="dress-kicker">What to wear</p><p class="dress-text dress-wear"></p></div>
+            <div><p class="dress-kicker">What to wear</p><ul class="dress-list dress-wear"></ul></div>
           </div>
           <div class="dress-note">
             <span class="dress-mark dress-mark-no" aria-hidden="true">✕</span>
-            <div><p class="dress-kicker">What to skip</p><p class="dress-text dress-skip"></p></div>
+            <div><p class="dress-kicker">What to skip</p><ul class="dress-list dress-skip"></ul></div>
           </div>
         </div>
       </div>
@@ -1184,11 +1222,19 @@ function initDressBoards() {
 
   const focusables = () => [...dlg.querySelectorAll('button, a, [href], [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && !el.hidden);
 
+  function bullets(list, items) {
+    list.replaceChildren(...items.map(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
+  }
+
   function fill(board) {
     eventEl.textContent = board.event;
     titleEl.textContent = board.code;
-    wearEl.textContent = board.wear;
-    skipEl.textContent = board.skip;
+    bullets(wearEl, board.wear);
+    bullets(skipEl, board.skip);
     const pic = document.createElement('picture');
     const source = document.createElement('source');
     source.media = '(max-width: 640px)';

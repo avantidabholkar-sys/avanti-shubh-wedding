@@ -3101,29 +3101,37 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
 .dress-close:hover { opacity: .55; }
 .dress-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .dress-event {
-  margin: 0;
+  margin: 0 0 14px;
   padding: 0 1.6rem;
   font: 500 .72rem/1.4 var(--serif);
   letter-spacing: .28em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.dress-title {
-  margin: .4rem 0 1rem;
-  font: 400 clamp(2rem, 4vw, 3.05rem)/1.08 var(--display);
-  letter-spacing: 0;
-  text-transform: none;
+/* .home h2 is a much larger uppercase display style; this has to outrank it. */
+.home .dress-title {
+  margin: 0 0 24px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: .01em;
+  text-transform: uppercase;
   text-align: center;
   color: var(--ink);
 }
-.dress-title::after { display: none; }
+.dress-title::after,
+.home .dress-title::after { display: none; }
 .dress-photo { margin: 0 0 1.1rem; }
 .dress-photo img { display: block; width: 100%; height: auto; }
 .dress-notes {
   display: grid;
-  gap: .95rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
   margin: 0;
   text-align: left;
+  align-items: start;
 }
 .dress-note {
   display: flex;
@@ -3141,22 +3149,25 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
 .dress-mark-yes { color: #146c43; }
 .dress-mark-no { color: #9f1d1d; }
 .dress-kicker {
-  margin: 0 0 .15rem;
+  margin: 0 0 .2rem;
   font: 500 .78rem/1.3 var(--serif);
   letter-spacing: .02em;
   color: var(--ink);
 }
-.dress-text {
+.dress-list {
   margin: 0;
-  font: 400 .98rem/1.5 var(--serif);
+  padding: 0 0 0 1.05rem;
+  font: 400 .95rem/1.4 var(--serif);
   color: var(--ink);
 }
+.dress-list li + li { margin-top: .28rem; }
 @media (max-width: 640px) {
   .dress-modal { padding: .5rem; }
   .dress-card,
   .dress-scroll { max-height: calc(100svh - 1rem); }
   .dress-scroll { padding: 2.3rem .95rem 1.1rem; }
   .dress-event { letter-spacing: .18em; padding: 0 1.4rem; }
-  .dress-title { margin-bottom: .8rem; font-size: 1.9rem; }
-  .dress-text { font-size: .95rem; }
+  .home .dress-title { font-size: 1.65rem; }
+  .dress-notes { gap: 16px; }
+  .dress-list { font-size: .88rem; padding-left: .95rem; }
 }
