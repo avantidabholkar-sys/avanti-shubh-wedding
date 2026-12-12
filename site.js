@@ -1100,9 +1100,9 @@ const DRESS_BOARDS = [
     event: 'Welcome Dinner',
     code: 'Beachy Cocktail Attire',
     wear: [
-      'Barefoot coastal cocktail or breezy Indo-Western',
-      'Olive, terracotta, butter yellow, dusty blue, warm neutrals',
-      'Sleek midis, jumpsuits, light sarees, or relaxed linen suits',
+      'Barefoot on the sand (or easy slip-off sandals)',
+      'Ladies: flowy midi or maxi dresses, breezy skirts, or elevated resort sets',
+      'Men: linen shirts, lightweight button-downs, and relaxed trousers or chinos',
     ],
     skip: [
       'Shoes on the sand',
@@ -1138,6 +1138,7 @@ const DRESS_BOARDS = [
     ],
     skip: [
       'Head-to-toe white',
+      'Black for women',
       'Short cocktail dresses',
       'Heavy velvet or long sleeves',
     ],
@@ -1177,6 +1178,9 @@ const DRESS_BOARDS = [
 console.assert(
   DRESS_BOARDS.length === 5
   && DRESS_BOARDS[0].id === 'welcome' && DRESS_BOARDS[0].code === 'Beachy Cocktail Attire'
+  && DRESS_BOARDS[0].wear.length === 3
+  && !/\b(olive|terracotta|yellow|blue|neutrals?|black|white|navy|greys?|grays?|sage|ivory|gold|pink|red|green|pastel|jewel|metallic)\b/i.test(DRESS_BOARDS[0].wear.join('\n'))
+  && DRESS_BOARDS.find(d => d.id === 'reception').skip.includes('Black for women')
   && DRESS_BOARDS.every(d => d.wear.length && d.skip.length && !/\u2014/.test(JSON.stringify(d))),
   'dress boards'
 );
