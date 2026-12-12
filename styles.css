@@ -3030,3 +3030,144 @@ html.pw-lock body { display: none; }
   text-align: center;
   text-wrap: pretty;
 }
+
+/* Dress code mood board: a text link under each schedule dress code, and the cream modal it opens. */
+.event-dress { margin: .85rem 0 0; }
+.dress-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 .95rem/1.4 var(--serif);
+  letter-spacing: .01em;
+  text-transform: none;
+  text-decoration: underline dotted currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+  cursor: pointer;
+}
+.dress-link:hover { text-decoration-style: solid; opacity: .72; }
+.dress-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  opacity: 1;
+}
+
+html.dress-lock,
+html.dress-lock body { overflow: hidden; }
+html.dress-lock:has(body.home) { scroll-snap-type: none; }
+
+.dress-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: max(.75rem, env(safe-area-inset-top)) .75rem max(.75rem, env(safe-area-inset-bottom));
+  background: rgb(35 26 20 / .46);
+  overflow: hidden;
+}
+.dress-modal[hidden] { display: none; }
+.dress-card {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: calc(100svh - 1.5rem);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #faf6ef;
+  color: var(--ink);
+  text-align: center;
+}
+.dress-scroll {
+  max-height: calc(100svh - 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2.35rem 1.85rem 1.45rem;
+}
+.dress-close {
+  appearance: none;
+  position: absolute;
+  top: .4rem;
+  right: .5rem;
+  z-index: 1;
+  border: 0;
+  background: #faf6ef;
+  padding: .15rem .4rem;
+  color: var(--ink);
+  font: 400 1.7rem/1 var(--serif);
+  cursor: pointer;
+}
+.dress-close:hover { opacity: .55; }
+.dress-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.dress-event {
+  margin: 0 0 14px;
+  padding: 0 1.6rem;
+  font: 500 .72rem/1.4 var(--serif);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* .home h2 is a much larger uppercase display style; this has to outrank it. */
+.home .dress-title {
+  margin: 0 0 24px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+}
+.dress-title::after,
+.home .dress-title::after { display: none; }
+.dress-photo { margin: 0 0 32px; }
+.dress-photo img { display: block; width: 100%; height: auto; }
+.dress-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 0;
+  text-align: left;
+  align-items: start;
+}
+.dress-note {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  margin: 0;
+}
+.dress-mark {
+  flex: none;
+  width: 1.15rem;
+  margin-top: .08rem;
+  font: 600 1.05rem/1.3 Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+.dress-mark-yes { color: #146c43; }
+.dress-mark-no { color: #9f1d1d; }
+.dress-kicker {
+  margin: 0 0 .2rem;
+  font: 500 .78rem/1.3 var(--serif);
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+.dress-list {
+  margin: 0;
+  padding: 0 0 0 1.05rem;
+  font: 400 .95rem/1.4 var(--serif);
+  color: var(--ink);
+}
+.dress-list li + li { margin-top: .28rem; }
+@media (max-width: 640px) {
+  .dress-modal { padding: .5rem; }
+  .dress-card,
+  .dress-scroll { max-height: calc(100svh - 1rem); }
+  .dress-scroll { padding: 2.3rem .95rem 1.1rem; }
+  .dress-event { letter-spacing: .18em; padding: 0 1.4rem; }
+  .home .dress-title { font-size: 1.65rem; }
+  .dress-notes { grid-template-columns: 1fr; gap: 20px; }
+  .dress-list { font-size: .88rem; padding-left: .95rem; }
+}
