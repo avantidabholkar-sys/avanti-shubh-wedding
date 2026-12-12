@@ -1245,7 +1245,7 @@ function initDressBoards() {
     const source = document.createElement('source');
     source.media = '(max-width: 640px)';
     // After Party art is unchanged, so its URL stays put. The other boards were replaced in place.
-    const v = board.id === 'afterparty' ? '' : '?v=2';
+    const v = board.id === 'afterparty' ? '' : '?v=3';
     source.srcset = `images/dress-code/${board.id}-mobile.jpg${v}`;
     const img = document.createElement('img');
     img.src = `images/dress-code/${board.id}-desktop.jpg${v}`;
