@@ -1244,9 +1244,11 @@ function initDressBoards() {
     const pic = document.createElement('picture');
     const source = document.createElement('source');
     source.media = '(max-width: 640px)';
-    source.srcset = `images/dress-code/${board.id}-mobile.jpg`;
+    // After Party art is unchanged, so its URL stays put. The other boards were replaced in place.
+    const v = board.id === 'afterparty' ? '' : '?v=2';
+    source.srcset = `images/dress-code/${board.id}-mobile.jpg${v}`;
     const img = document.createElement('img');
-    img.src = `images/dress-code/${board.id}-desktop.jpg`;
+    img.src = `images/dress-code/${board.id}-desktop.jpg${v}`;
     img.alt = board.alt;
     pic.append(source, img);
     photo.replaceChildren(pic);
