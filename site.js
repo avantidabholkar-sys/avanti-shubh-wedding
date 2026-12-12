@@ -1098,7 +1098,7 @@ const DRESS_BOARDS = [
   {
     id: 'welcome',
     event: 'Welcome Dinner',
-    code: 'Fiesta colour attire',
+    code: 'Beachy Cocktail Attire',
     wear: [
       'Barefoot coastal cocktail or breezy Indo-Western',
       'Olive, terracotta, butter yellow, dusty blue, warm neutrals',
@@ -1175,7 +1175,9 @@ const DRESS_BOARDS = [
   },
 ];
 console.assert(
-  DRESS_BOARDS.length === 5 && DRESS_BOARDS.every(d => d.wear.length && d.skip.length && !/\u2014/.test(JSON.stringify(d))),
+  DRESS_BOARDS.length === 5
+  && DRESS_BOARDS[0].id === 'welcome' && DRESS_BOARDS[0].code === 'Beachy Cocktail Attire'
+  && DRESS_BOARDS.every(d => d.wear.length && d.skip.length && !/\u2014/.test(JSON.stringify(d))),
   'dress boards'
 );
 
