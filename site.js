@@ -1264,9 +1264,9 @@ function initDressBoards() {
     const pic = document.createElement('picture');
     const source = document.createElement('source');
     source.media = '(max-width: 640px)';
-    // Mobile files are unchanged. Desktop boards were cropped, so only those URLs move.
-    const mobileV = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : board.id === 'welcome' ? '?v=7' : '?v=5';
-    const desktopV = board.id === 'afterparty' ? '?v=1' : board.id === 'brunch' ? '?v=5' : board.id === 'welcome' ? '?v=8' : '?v=6';
+    // Reception images moved. Other boards keep their versions.
+    const mobileV = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : board.id === 'welcome' ? '?v=7' : board.id === 'reception' ? '?v=6' : '?v=5';
+    const desktopV = board.id === 'afterparty' ? '?v=1' : board.id === 'brunch' ? '?v=5' : board.id === 'welcome' ? '?v=8' : board.id === 'reception' ? '?v=7' : '?v=6';
     source.srcset = `images/dress-code/${board.id}-mobile.jpg${mobileV}`;
     const img = document.createElement('img');
     img.src = `images/dress-code/${board.id}-desktop.jpg${desktopV}`;
