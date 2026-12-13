@@ -1104,7 +1104,7 @@ const DRESS_BOARDS = [
     girls: 'Flowy midi or maxi, a skirt, or a two-piece set.',
     guys: 'Linen or a light button-down with relaxed pants.',
     note: 'Barefoot, or sandals you can slip off.',
-    avoid: ['Heavy lehengas or long sleeves', 'Shoes on the sand', 'Black tie', 'Head-to-toe black'],
+    avoid: ['Heavy lehengas or long sleeves', 'Shoes on the sand', 'Black tie', 'Head-to-toe black', 'White, for women'],
     alt: 'Welcome Dinner mood board of barefoot beach looks: flowy dresses, two-piece sets, linen shirts, and relaxed pants.',
   },
   {
@@ -1114,7 +1114,7 @@ const DRESS_BOARDS = [
     temp: 'Highs around 83°F',
     girls: 'Lehenga, saree, or sharara. Sleeveless, short sleeves, or strapless.',
     guys: 'Kurta with a Nehru jacket or bandhgala.',
-    avoid: ['Heavy velvet (it\'s hot)', 'Thin heels (it\'s a garden path)', 'Head-to-toe black', 'Neon'],
+    avoid: ['Heavy velvet (it\'s hot)', 'Thin heels (it\'s a garden path)', 'Head-to-toe black', 'Neon', 'White, for women'],
     alt: 'Baraat and Ceremony mood board of lehengas, sarees, kurtas, and Nehru jackets.',
   },
   {
@@ -1158,8 +1158,8 @@ console.assert(
   && DRESS_BOARDS[0].id === 'welcome' && DRESS_BOARDS[0].code === 'Beachy Cocktail Attire'
   && /barefoot/i.test(DRESS_BOARDS[0].note)
   && !/shoes on the sand|black tie|lehenga/i.test(dressStyle(DRESS_BOARDS[0]))
-  && DRESS_BOARDS[0].avoid.join('|') === 'Heavy lehengas or long sleeves|Shoes on the sand|Black tie|Head-to-toe black'
-  && dressBoard('ceremony').avoid.join('|') === 'Heavy velvet (it\'s hot)|Thin heels (it\'s a garden path)|Head-to-toe black|Neon'
+  && DRESS_BOARDS[0].avoid.join('|') === 'Heavy lehengas or long sleeves|Shoes on the sand|Black tie|Head-to-toe black|White, for women'
+  && dressBoard('ceremony').avoid.join('|') === 'Heavy velvet (it\'s hot)|Thin heels (it\'s a garden path)|Head-to-toe black|Neon|White, for women'
   && dressBoard('reception').code === 'Black tie optional'
   && dressBoard('reception').avoid.join('|') === 'Heavy velvet|Head-to-toe white|Black, for women'
   && dressBoard('brunch').avoid.join('|') === 'Formal or heavily embroidered outfits|Suits|Heels (they slip on the deck)'
@@ -1169,6 +1169,7 @@ console.assert(
   && DRESS_BOARDS.every(d => d.girls && d.guys && d.avoid.length && d.avoid.every(s => !/^(no|not)\b/i.test(s)) && !d.wear && !d.skip && !d.warn && !d.note?.includes('No ') && !DRESS_STYLE_COLOR.test(dressStyle(d)))
   && DRESS_BOARDS.every(d => !/\u2014|\bkindly\b|\b(think|opt for|embrace|elevat\w*|effortless|festive|vibrant)\b/i.test(JSON.stringify(d)))
   && dressBoard('reception').avoid.some(s => /black/i.test(s) && /women/i.test(s))
+  && ['welcome', 'ceremony'].every(id => dressBoard(id).avoid.includes('White, for women'))
   && ['welcome', 'reception', 'afterparty'].every(id => dressBoard(id).temp === 'Evenings around 75°F')
   && ['ceremony', 'brunch'].every(id => dressBoard(id).temp === 'Highs around 83°F'),
   'dress boards'
