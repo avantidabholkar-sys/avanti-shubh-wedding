@@ -1100,7 +1100,7 @@ const DRESS_BOARDS = [
     id: 'welcome',
     event: 'Welcome Dinner',
     code: 'Beachy Cocktail Attire',
-    temp: 'Evenings feel like about 80°F with the humidity',
+    temp: 'Evenings around 75°F',
     girls: 'Flowy midi or maxi, a skirt, or a two-piece set. No heavy lehengas or long sleeves.',
     guys: 'Linen or a light button-down with relaxed pants.',
     note: 'Barefoot, or sandals you can slip off. No shoes on the sand, and not black tie.',
@@ -1111,7 +1111,7 @@ const DRESS_BOARDS = [
     id: 'ceremony',
     event: 'Baraat & Ceremony',
     code: 'Indian formal',
-    temp: 'Feels like the low 90s with the humidity',
+    temp: 'Highs around 83°F',
     girls: 'Lehenga, saree, or sharara. Sleeveless, short sleeves, or strapless. No heavy velvet, it\'s hot.',
     guys: 'Kurta with a Nehru jacket or bandhgala.',
     note: 'Skip thin heels. It\'s a garden path.',
@@ -1122,7 +1122,7 @@ const DRESS_BOARDS = [
     id: 'reception',
     event: 'Cocktails & Dinner',
     code: 'Black tie or Indian formal',
-    temp: 'Evenings feel like about 80°F with the humidity',
+    temp: 'Evenings around 75°F',
     girls: 'Floor-length gown or saree-gown. Sleeveless or strapless. No short dresses, heavy velvet, or long sleeves.',
     guys: 'Suit, tux, or a formal Indo-Western jacket.',
     avoid: ['Head-to-toe white', 'Black, for women'],
@@ -1132,7 +1132,7 @@ const DRESS_BOARDS = [
     id: 'afterparty',
     event: 'After Party',
     code: 'Party clothes',
-    temp: 'Evenings feel like about 80°F with the humidity',
+    temp: 'Evenings around 75°F',
     girls: 'Party mini, sequin saree, or feathers.',
     guys: 'Open-collar silk shirt, or stay in your suit.',
     note: 'Shoes you can dance in. Nothing heavy.',
@@ -1142,7 +1142,7 @@ const DRESS_BOARDS = [
     id: 'brunch',
     event: 'Farewell Brunch',
     code: 'Resort casual',
-    temp: 'Feels like the low 90s with the humidity',
+    temp: 'Highs around 83°F',
     girls: 'Sundress, linen or silk set, or a midi. Nothing formal or heavily embroidered.',
     guys: 'Linen shirt with shorts or trousers. Not a suit.',
     note: 'Flats or sandals. Heels slip on the deck.',
@@ -1160,8 +1160,8 @@ console.assert(
   && DRESS_BOARDS.find(d => d.id === 'reception').avoid.some(s => /black/i.test(s) && /women/i.test(s))
   && ['welcome', 'ceremony', 'reception'].every(id => DRESS_BOARDS.find(d => d.id === id).avoid.length)
   && ['afterparty', 'brunch'].every(id => !(DRESS_BOARDS.find(d => d.id === id).avoid || []).length)
-  && ['welcome', 'reception', 'afterparty'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Evenings feel like about 80°F with the humidity')
-  && ['ceremony', 'brunch'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Feels like the low 90s with the humidity'),
+  && ['welcome', 'reception', 'afterparty'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Evenings around 75°F')
+  && ['ceremony', 'brunch'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Highs around 83°F'),
   'dress boards'
 );
 
