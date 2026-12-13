@@ -3165,10 +3165,41 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
 .dress-notes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  column-gap: 40px;
   margin: 0;
   text-align: left;
   align-items: start;
+  background-image: linear-gradient(var(--hairline), var(--hairline));
+  background-size: 1px 100%;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+.dress-notes:not(:has(.dress-avoid-col:not([hidden]))) {
+  grid-template-columns: 1fr;
+  background-image: none;
+}
+.dress-col { min-width: 0; }
+.dress-col-title,
+.home .dress-col-title {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-style: normal;
+  font-size: .95rem;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  text-transform: none;
+  text-align: left;
+}
+.dress-wear .dress-col-title { color: #146c43; }
+.dress-avoid-col .dress-col-title { color: #9f1d1d; }
+.dress-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .dress-note {
   display: flex;
@@ -3191,20 +3222,11 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
   letter-spacing: .02em;
   color: var(--ink);
 }
-.dress-list {
-  margin: 0;
-  padding: 0 0 0 1.05rem;
-  font: 400 .95rem/1.4 var(--serif);
-  color: var(--ink);
-}
 .dress-line {
   margin: 0;
   font: 400 .95rem/1.4 var(--serif);
   color: var(--ink);
 }
-.dress-list li + li { margin-top: .28rem; }
-.dress-extra,
-.dress-avoid-note { grid-column: 1 / -1; }
 @media (max-width: 640px) {
   .dress-modal { padding: .5rem; }
   .dress-card,
@@ -3213,8 +3235,16 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
   .dress-event { letter-spacing: .18em; padding: 0 1.4rem; }
   .dress-title,
   .home .dress-title { font-size: 1.65rem; }
-  .dress-notes { grid-template-columns: 1fr; gap: 20px; }
-  .dress-list { font-size: .88rem; padding-left: .95rem; }
+  .dress-notes {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+    background-image: none;
+  }
+  .dress-avoid-col {
+    padding-top: 22px;
+    border-top: 1px solid var(--hairline);
+  }
+  .dress-rows { gap: 20px; }
   .dress-line,
   .dress-temp { font-size: .88rem; }
 }
