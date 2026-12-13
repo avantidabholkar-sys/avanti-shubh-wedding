@@ -1190,11 +1190,11 @@ function initDressBoards() {
         <div class="dress-notes">
           <div class="dress-note">
             <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
-            <div><p class="dress-kicker">Girls</p><p class="dress-line dress-girls"></p></div>
+            <div><p class="dress-kicker">For her</p><p class="dress-line dress-girls"></p></div>
           </div>
           <div class="dress-note">
             <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
-            <div><p class="dress-kicker">Guys</p><p class="dress-line dress-guys"></p></div>
+            <div><p class="dress-kicker">For him</p><p class="dress-line dress-guys"></p></div>
           </div>
           <div class="dress-note dress-extra" hidden>
             <span class="dress-mark dress-extra-mark" aria-hidden="true"></span>
