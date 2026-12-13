@@ -1115,6 +1115,7 @@ const DRESS_BOARDS = [
     girls: 'Lehenga, saree, or sharara. Sleeveless, short sleeves, or strapless. No heavy velvet, it\'s hot.',
     guys: 'Kurta with a Nehru jacket or bandhgala.',
     note: 'Skip thin heels. It\'s a garden path.',
+    warn: true,
     avoid: ['Head-to-toe black', 'Neon'],
     alt: 'Baraat and Ceremony mood board of lehengas, sarees, kurtas, and Nehru jackets.',
   },
@@ -1161,7 +1162,9 @@ console.assert(
   && ['welcome', 'ceremony', 'reception'].every(id => DRESS_BOARDS.find(d => d.id === id).avoid.length)
   && ['afterparty', 'brunch'].every(id => !(DRESS_BOARDS.find(d => d.id === id).avoid || []).length)
   && ['welcome', 'reception', 'afterparty'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Evenings around 75°F')
-  && ['ceremony', 'brunch'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Highs around 83°F'),
+  && ['ceremony', 'brunch'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Highs around 83°F')
+  && DRESS_BOARDS.find(d => d.id === 'ceremony').warn === true
+  && ['welcome', 'afterparty', 'brunch'].every(id => !DRESS_BOARDS.find(d => d.id === id).warn),
   'dress boards'
 );
 
@@ -1193,7 +1196,10 @@ function initDressBoards() {
             <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
             <div><p class="dress-kicker">Guys</p><p class="dress-line dress-guys"></p></div>
           </div>
-          <p class="dress-foot" hidden></p>
+          <div class="dress-note dress-extra" hidden>
+            <span class="dress-mark dress-extra-mark" aria-hidden="true"></span>
+            <p class="dress-line dress-extra-text"></p>
+          </div>
           <div class="dress-note dress-avoid-note" hidden>
             <span class="dress-mark dress-mark-no" aria-hidden="true">✕</span>
             <div><p class="dress-kicker">Colors to avoid</p><ul class="dress-list dress-avoid"></ul></div>
@@ -1211,7 +1217,9 @@ function initDressBoards() {
   const photo = dlg.querySelector('.dress-photo');
   const girlsEl = dlg.querySelector('.dress-girls');
   const guysEl = dlg.querySelector('.dress-guys');
-  const footEl = dlg.querySelector('.dress-foot');
+  const extraEl = dlg.querySelector('.dress-extra');
+  const extraMark = dlg.querySelector('.dress-extra-mark');
+  const extraText = dlg.querySelector('.dress-extra-text');
   const avoidNote = dlg.querySelector('.dress-avoid-note');
   const avoidEl = dlg.querySelector('.dress-avoid');
   let last = null;
@@ -1232,8 +1240,12 @@ function initDressBoards() {
     tempEl.textContent = board.temp;
     girlsEl.textContent = board.girls;
     guysEl.textContent = board.guys;
-    footEl.hidden = !board.note;
-    footEl.textContent = board.note || '';
+    extraEl.hidden = !board.note;
+    extraText.textContent = board.note || '';
+    const yes = !board.warn;
+    extraMark.textContent = yes ? '✓' : '✕';
+    extraMark.classList.toggle('dress-mark-yes', yes);
+    extraMark.classList.toggle('dress-mark-no', !yes);
     const colors = board.avoid || [];
     avoidNote.hidden = !colors.length;
     bullets(avoidEl, colors);
