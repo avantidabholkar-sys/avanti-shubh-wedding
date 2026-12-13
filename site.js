@@ -1104,7 +1104,7 @@ const DRESS_BOARDS = [
     girls: 'Flowy midi or maxi, a skirt, or a two-piece set.',
     guys: 'Linen or a light button-down with relaxed pants.',
     note: 'Barefoot, or sandals you can slip off.',
-    avoid: ['No heavy lehengas or long sleeves.', 'No shoes on the sand, and not black tie.', 'Head-to-toe black'],
+    avoid: ['Heavy lehengas or long sleeves', 'Shoes on the sand', 'Black tie', 'Head-to-toe black'],
     alt: 'Welcome Dinner mood board of barefoot beach looks: flowy dresses, two-piece sets, linen shirts, and relaxed pants.',
   },
   {
@@ -1114,7 +1114,7 @@ const DRESS_BOARDS = [
     temp: 'Highs around 83°F',
     girls: 'Lehenga, saree, or sharara. Sleeveless, short sleeves, or strapless.',
     guys: 'Kurta with a Nehru jacket or bandhgala.',
-    avoid: ['No heavy velvet, it\'s hot.', 'Skip thin heels. It\'s a garden path.', 'Head-to-toe black', 'Neon'],
+    avoid: ['Heavy velvet (it\'s hot)', 'Thin heels (it\'s a garden path)', 'Head-to-toe black', 'Neon'],
     alt: 'Baraat and Ceremony mood board of lehengas, sarees, kurtas, and Nehru jackets.',
   },
   {
@@ -1124,7 +1124,7 @@ const DRESS_BOARDS = [
     temp: 'Evenings around 75°F',
     girls: 'Floor-length gown or saree-gown. Sleeveless or strapless.',
     guys: 'Suit, tux, or a formal Indo-Western jacket.',
-    avoid: ['No heavy velvet.', 'Head-to-toe white', 'Black, for women'],
+    avoid: ['Heavy velvet', 'Head-to-toe white', 'Black, for women'],
     alt: 'Cocktails and Dinner mood board of floor-length gowns, saree-gowns, suits, and tuxedos.',
   },
   {
@@ -1135,7 +1135,7 @@ const DRESS_BOARDS = [
     girls: 'Party mini, sequin saree, or feathers.',
     guys: 'Open-collar silk shirt, or stay in your suit.',
     note: 'Shoes you can dance in.',
-    avoid: ['Nothing heavy.'],
+    avoid: ['Anything heavy'],
     alt: 'After Party mood board of party minis, sequin sarees, feathers, and shirts you can dance in.',
   },
   {
@@ -1146,7 +1146,7 @@ const DRESS_BOARDS = [
     girls: 'Sundress, linen or silk set, or a midi.',
     guys: 'Linen shirt with shorts or trousers.',
     note: 'Flats or sandals.',
-    avoid: ['Nothing formal or heavily embroidered.', 'Not a suit.', 'Heels slip on the deck.'],
+    avoid: ['Formal or heavily embroidered outfits', 'Suits', 'Heels (they slip on the deck)'],
     alt: 'Farewell Brunch mood board of sundresses, linen sets, and shirts with shorts or trousers.',
   },
 ];
@@ -1158,12 +1158,14 @@ console.assert(
   && DRESS_BOARDS[0].id === 'welcome' && DRESS_BOARDS[0].code === 'Beachy Cocktail Attire'
   && /barefoot/i.test(DRESS_BOARDS[0].note)
   && !/shoes on the sand|black tie|lehenga/i.test(dressStyle(DRESS_BOARDS[0]))
-  && DRESS_BOARDS[0].avoid[1] === 'No shoes on the sand, and not black tie.'
-  && dressBoard('ceremony').avoid[1] === 'Skip thin heels. It\'s a garden path.'
+  && DRESS_BOARDS[0].avoid.join('|') === 'Heavy lehengas or long sleeves|Shoes on the sand|Black tie|Head-to-toe black'
+  && dressBoard('ceremony').avoid.join('|') === 'Heavy velvet (it\'s hot)|Thin heels (it\'s a garden path)|Head-to-toe black|Neon'
+  && dressBoard('reception').avoid.join('|') === 'Heavy velvet|Head-to-toe white|Black, for women'
+  && dressBoard('brunch').avoid.join('|') === 'Formal or heavily embroidered outfits|Suits|Heels (they slip on the deck)'
+  && dressBoard('afterparty').avoid.join('|') === 'Anything heavy'
   && !/thin heels|velvet/i.test(dressStyle(dressBoard('ceremony')))
   && !/short dresses|long sleeves|velvet/i.test(dressStyle(dressBoard('reception')))
-  && dressBoard('reception').avoid[0] === 'No heavy velvet.'
-  && DRESS_BOARDS.every(d => d.girls && d.guys && d.avoid.length && !d.wear && !d.skip && !d.warn && !d.note?.includes('No ') && !DRESS_STYLE_COLOR.test(dressStyle(d)))
+  && DRESS_BOARDS.every(d => d.girls && d.guys && d.avoid.length && d.avoid.every(s => !/^(no|not)\b/i.test(s)) && !d.wear && !d.skip && !d.warn && !d.note?.includes('No ') && !DRESS_STYLE_COLOR.test(dressStyle(d)))
   && DRESS_BOARDS.every(d => !/\u2014|\bkindly\b|\b(think|opt for|embrace|elevat\w*|effortless|festive|vibrant)\b/i.test(JSON.stringify(d)))
   && dressBoard('reception').avoid.some(s => /black/i.test(s) && /women/i.test(s))
   && ['welcome', 'reception', 'afterparty'].every(id => dressBoard(id).temp === 'Evenings around 75°F')
