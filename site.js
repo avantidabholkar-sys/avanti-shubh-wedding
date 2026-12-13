@@ -1094,17 +1094,17 @@ async function sendRsvpPhotos(rsvp, onProgress) {
 // "Best year of our lives" photos are always shown in full color (no black-and-white overlay).
 
 // One cream modal for every schedule dress code. The link under each event points here by data-dress.
-// Style only in girls/guys/note. Colors live in avoid, and only when there is something to skip.
+// Wear is girls/guys/note. Skip is avoid. Headings are Wear and Skip; the marks stay muted.
 const DRESS_BOARDS = [
   {
     id: 'welcome',
     event: 'Welcome Dinner',
     code: 'Beachy Cocktail Attire',
     temp: 'Evenings around 75°F',
-    girls: 'Flowy midi or maxi, a skirt, or a two-piece set. No heavy lehengas or long sleeves.',
+    girls: 'Flowy midi or maxi, a skirt, or a two-piece set.',
     guys: 'Linen or a light button-down with relaxed pants.',
-    note: 'Barefoot, or sandals you can slip off. No shoes on the sand, and not black tie.',
-    avoid: ['Head-to-toe black'],
+    note: 'Barefoot, or sandals you can slip off.',
+    avoid: ['Heavy lehengas or long sleeves', 'Shoes on the sand', 'Black tie', 'Head-to-toe black'],
     alt: 'Welcome Dinner mood board of barefoot beach looks: flowy dresses, two-piece sets, linen shirts, and relaxed pants.',
   },
   {
@@ -1112,21 +1112,19 @@ const DRESS_BOARDS = [
     event: 'Baraat & Ceremony',
     code: 'Indian formal',
     temp: 'Highs around 83°F',
-    girls: 'Lehenga, saree, or sharara. Sleeveless, short sleeves, or strapless. No heavy velvet, it\'s hot.',
+    girls: 'Lehenga, saree, or sharara. Sleeveless, short sleeves, or strapless.',
     guys: 'Kurta with a Nehru jacket or bandhgala.',
-    note: 'Skip thin heels. It\'s a garden path.',
-    warn: true,
-    avoid: ['Head-to-toe black', 'Neon'],
+    avoid: ['Heavy velvet (it\'s hot)', 'Thin heels (it\'s a garden path)', 'Head-to-toe black', 'Neon'],
     alt: 'Baraat and Ceremony mood board of lehengas, sarees, kurtas, and Nehru jackets.',
   },
   {
     id: 'reception',
     event: 'Cocktails & Dinner',
-    code: 'Black tie or Indian formal',
+    code: 'Black tie optional',
     temp: 'Evenings around 75°F',
-    girls: 'Floor-length gown or saree-gown. Sleeveless or strapless. No short dresses, heavy velvet, or long sleeves.',
+    girls: 'Floor-length gown or saree-gown. Sleeveless or strapless.',
     guys: 'Suit, tux, or a formal Indo-Western jacket.',
-    avoid: ['Head-to-toe white', 'Black, for women'],
+    avoid: ['Heavy velvet', 'Head-to-toe white', 'Black, for women'],
     alt: 'Cocktails and Dinner mood board of floor-length gowns, saree-gowns, suits, and tuxedos.',
   },
   {
@@ -1136,7 +1134,8 @@ const DRESS_BOARDS = [
     temp: 'Evenings around 75°F',
     girls: 'Party mini, sequin saree, or feathers.',
     guys: 'Open-collar silk shirt, or stay in your suit.',
-    note: 'Shoes you can dance in. Nothing heavy.',
+    note: 'Shoes you can dance in.',
+    avoid: ['Anything heavy'],
     alt: 'After Party mood board of party minis, sequin sarees, feathers, and shirts you can dance in.',
   },
   {
@@ -1144,27 +1143,34 @@ const DRESS_BOARDS = [
     event: 'Farewell Brunch',
     code: 'Resort casual',
     temp: 'Highs around 83°F',
-    girls: 'Sundress, linen or silk set, or a midi. Nothing formal or heavily embroidered.',
-    guys: 'Linen shirt with shorts or trousers. Not a suit.',
-    note: 'Flats or sandals. Heels slip on the deck.',
+    girls: 'Sundress, linen or silk set, or a midi.',
+    guys: 'Linen shirt with shorts or trousers.',
+    note: 'Flats or sandals.',
+    avoid: ['Formal or heavily embroidered outfits', 'Suits', 'Heels (they slip on the deck)'],
     alt: 'Farewell Brunch mood board of sundresses, linen sets, and shirts with shorts or trousers.',
   },
 ];
 const DRESS_STYLE_COLOR = /\b(olive|terracotta|yellow|blue|neutrals?|black|white|navy|greys?|grays?|sage|ivory|gold|pink|red|green|pastel|jewel|metallics?|hues?)\b/i;
 const dressStyle = d => [d.girls, d.guys, d.note || '', d.alt].join('\n').replace(/\bblack[\s-]tie\b/gi, '');
+const dressBoard = id => DRESS_BOARDS.find(d => d.id === id);
 console.assert(
   DRESS_BOARDS.length === 5
   && DRESS_BOARDS[0].id === 'welcome' && DRESS_BOARDS[0].code === 'Beachy Cocktail Attire'
   && /barefoot/i.test(DRESS_BOARDS[0].note)
-  && DRESS_BOARDS.every(d => d.girls && d.guys && !d.wear && !d.skip && !DRESS_STYLE_COLOR.test(dressStyle(d)))
+  && !/shoes on the sand|black tie|lehenga/i.test(dressStyle(DRESS_BOARDS[0]))
+  && DRESS_BOARDS[0].avoid.join('|') === 'Heavy lehengas or long sleeves|Shoes on the sand|Black tie|Head-to-toe black'
+  && dressBoard('ceremony').avoid.join('|') === 'Heavy velvet (it\'s hot)|Thin heels (it\'s a garden path)|Head-to-toe black|Neon'
+  && dressBoard('reception').code === 'Black tie optional'
+  && dressBoard('reception').avoid.join('|') === 'Heavy velvet|Head-to-toe white|Black, for women'
+  && dressBoard('brunch').avoid.join('|') === 'Formal or heavily embroidered outfits|Suits|Heels (they slip on the deck)'
+  && dressBoard('afterparty').avoid.join('|') === 'Anything heavy'
+  && !/thin heels|velvet/i.test(dressStyle(dressBoard('ceremony')))
+  && !/short dresses|long sleeves|velvet/i.test(dressStyle(dressBoard('reception')))
+  && DRESS_BOARDS.every(d => d.girls && d.guys && d.avoid.length && d.avoid.every(s => !/^(no|not)\b/i.test(s)) && !d.wear && !d.skip && !d.warn && !d.note?.includes('No ') && !DRESS_STYLE_COLOR.test(dressStyle(d)))
   && DRESS_BOARDS.every(d => !/\u2014|\bkindly\b|\b(think|opt for|embrace|elevat\w*|effortless|festive|vibrant)\b/i.test(JSON.stringify(d)))
-  && DRESS_BOARDS.find(d => d.id === 'reception').avoid.some(s => /black/i.test(s) && /women/i.test(s))
-  && ['welcome', 'ceremony', 'reception'].every(id => DRESS_BOARDS.find(d => d.id === id).avoid.length)
-  && ['afterparty', 'brunch'].every(id => !(DRESS_BOARDS.find(d => d.id === id).avoid || []).length)
-  && ['welcome', 'reception', 'afterparty'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Evenings around 75°F')
-  && ['ceremony', 'brunch'].every(id => DRESS_BOARDS.find(d => d.id === id).temp === 'Highs around 83°F')
-  && DRESS_BOARDS.find(d => d.id === 'ceremony').warn === true
-  && ['welcome', 'afterparty', 'brunch'].every(id => !DRESS_BOARDS.find(d => d.id === id).warn),
+  && dressBoard('reception').avoid.some(s => /black/i.test(s) && /women/i.test(s))
+  && ['welcome', 'reception', 'afterparty'].every(id => dressBoard(id).temp === 'Evenings around 75°F')
+  && ['ceremony', 'brunch'].every(id => dressBoard(id).temp === 'Highs around 83°F'),
   'dress boards'
 );
 
@@ -1188,22 +1194,27 @@ function initDressBoards() {
         <p class="dress-temp"></p>
         <div class="dress-photo"></div>
         <div class="dress-notes">
-          <div class="dress-note">
-            <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
-            <div><p class="dress-kicker">For her</p><p class="dress-line dress-girls"></p></div>
-          </div>
-          <div class="dress-note">
-            <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
-            <div><p class="dress-kicker">For him</p><p class="dress-line dress-guys"></p></div>
-          </div>
-          <div class="dress-note dress-extra" hidden>
-            <span class="dress-mark dress-extra-mark" aria-hidden="true"></span>
-            <p class="dress-line dress-extra-text"></p>
-          </div>
-          <div class="dress-note dress-avoid-note" hidden>
-            <span class="dress-mark dress-mark-no" aria-hidden="true">✕</span>
-            <div><p class="dress-kicker">Colors to avoid</p><ul class="dress-list dress-avoid"></ul></div>
-          </div>
+          <section class="dress-col dress-wear">
+            <h3 class="dress-col-title" id="dress-wear-title">Wear</h3>
+            <div class="dress-rows">
+              <div class="dress-note">
+                <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
+                <div><p class="dress-kicker">For her</p><p class="dress-line dress-girls"></p></div>
+              </div>
+              <div class="dress-note">
+                <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
+                <div><p class="dress-kicker">For him</p><p class="dress-line dress-guys"></p></div>
+              </div>
+              <div class="dress-note dress-extra" hidden>
+                <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
+                <p class="dress-line dress-extra-text"></p>
+              </div>
+            </div>
+          </section>
+          <section class="dress-col dress-avoid-col">
+            <h3 class="dress-col-title" id="dress-avoid-title">Skip</h3>
+            <ul class="dress-rows dress-avoid"></ul>
+          </section>
         </div>
       </div>
     </div>`;
@@ -1218,20 +1229,25 @@ function initDressBoards() {
   const girlsEl = dlg.querySelector('.dress-girls');
   const guysEl = dlg.querySelector('.dress-guys');
   const extraEl = dlg.querySelector('.dress-extra');
-  const extraMark = dlg.querySelector('.dress-extra-mark');
   const extraText = dlg.querySelector('.dress-extra-text');
-  const avoidNote = dlg.querySelector('.dress-avoid-note');
+  const avoidCol = dlg.querySelector('.dress-avoid-col');
   const avoidEl = dlg.querySelector('.dress-avoid');
   let last = null;
 
   const focusables = () => [...dlg.querySelectorAll('button, a, [href], [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && !el.hidden);
 
-  function bullets(list, items) {
-    list.replaceChildren(...items.map(text => {
-      const li = document.createElement('li');
-      li.textContent = text;
-      return li;
-    }));
+  function avoidRow(text) {
+    const li = document.createElement('li');
+    li.className = 'dress-note';
+    const mark = document.createElement('span');
+    mark.className = 'dress-mark dress-mark-no';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = '✕';
+    const line = document.createElement('p');
+    line.className = 'dress-line';
+    line.textContent = text;
+    li.append(mark, line);
+    return li;
   }
 
   function fill(board) {
@@ -1242,22 +1258,18 @@ function initDressBoards() {
     guysEl.textContent = board.guys;
     extraEl.hidden = !board.note;
     extraText.textContent = board.note || '';
-    const yes = !board.warn;
-    extraMark.textContent = yes ? '✓' : '✕';
-    extraMark.classList.toggle('dress-mark-yes', yes);
-    extraMark.classList.toggle('dress-mark-no', !yes);
-    const colors = board.avoid || [];
-    avoidNote.hidden = !colors.length;
-    bullets(avoidEl, colors);
+    const skipped = board.avoid || [];
+    avoidCol.hidden = !skipped.length;
+    avoidEl.replaceChildren(...skipped.map(avoidRow));
     const pic = document.createElement('picture');
     const source = document.createElement('source');
     source.media = '(max-width: 640px)';
-    // After Party has no cache buster. Brunch stays at v=4.
-    // Ceremony and reception stay at v=5. Welcome was replaced in place.
-    const v = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : board.id === 'welcome' ? '?v=7' : '?v=5';
-    source.srcset = `images/dress-code/${board.id}-mobile.jpg${v}`;
+    // Mobile files are unchanged. Desktop boards were cropped, so only those URLs move.
+    const mobileV = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : board.id === 'welcome' ? '?v=7' : '?v=5';
+    const desktopV = board.id === 'afterparty' ? '?v=1' : board.id === 'brunch' ? '?v=5' : board.id === 'welcome' ? '?v=8' : '?v=6';
+    source.srcset = `images/dress-code/${board.id}-mobile.jpg${mobileV}`;
     const img = document.createElement('img');
-    img.src = `images/dress-code/${board.id}-desktop.jpg${v}`;
+    img.src = `images/dress-code/${board.id}-desktop.jpg${desktopV}`;
     img.alt = board.alt;
     pic.append(source, img);
     photo.replaceChildren(pic);
