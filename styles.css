@@ -3203,14 +3203,8 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
   color: var(--ink);
 }
 .dress-list li + li { margin-top: .28rem; }
-.dress-foot,
+.dress-extra,
 .dress-avoid-note { grid-column: 1 / -1; }
-.dress-foot {
-  margin: 0;
-  padding-left: calc(1.15rem + .7rem);
-  font: 400 .95rem/1.4 var(--serif);
-  color: var(--ink);
-}
 @media (max-width: 640px) {
   .dress-modal { padding: .5rem; }
   .dress-card,
@@ -3222,6 +3216,5 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
   .dress-notes { grid-template-columns: 1fr; gap: 20px; }
   .dress-list { font-size: .88rem; padding-left: .95rem; }
   .dress-line,
-  .dress-foot,
   .dress-temp { font-size: .88rem; }
 }
