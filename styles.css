@@ -3142,7 +3142,7 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
    The same title styles apply on the FAQ page, which is not .home. */
 .dress-title,
 .home .dress-title {
-  margin: 0 0 24px;
+  margin: 0 0 6px;
   font-family: var(--display);
   font-weight: 400;
   font-style: normal;
@@ -3155,6 +3155,11 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
 }
 .dress-title::after,
 .home .dress-title::after { display: none; }
+.dress-temp {
+  margin: 0 0 22px;
+  font: 400 .95rem/1.4 var(--serif);
+  color: var(--muted);
+}
 .dress-photo { margin: 0 0 32px; }
 .dress-photo img { display: block; width: 100%; height: auto; }
 .dress-notes {
@@ -3192,7 +3197,20 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
   font: 400 .95rem/1.4 var(--serif);
   color: var(--ink);
 }
+.dress-line {
+  margin: 0;
+  font: 400 .95rem/1.4 var(--serif);
+  color: var(--ink);
+}
 .dress-list li + li { margin-top: .28rem; }
+.dress-foot,
+.dress-avoid-note { grid-column: 1 / -1; }
+.dress-foot {
+  margin: 0;
+  padding-left: calc(1.15rem + .7rem);
+  font: 400 .95rem/1.4 var(--serif);
+  color: var(--ink);
+}
 @media (max-width: 640px) {
   .dress-modal { padding: .5rem; }
   .dress-card,
@@ -3203,4 +3221,7 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
   .home .dress-title { font-size: 1.65rem; }
   .dress-notes { grid-template-columns: 1fr; gap: 20px; }
   .dress-list { font-size: .88rem; padding-left: .95rem; }
+  .dress-line,
+  .dress-foot,
+  .dress-temp { font-size: .88rem; }
 }
