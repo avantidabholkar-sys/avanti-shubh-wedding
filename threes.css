@@ -81,7 +81,9 @@
     align-items: stretch;
     justify-content: center;
     gap: clamp(1.15rem, 3.4svh, 1.85rem);
-    width: min(100%, 22.5rem);
+    /* Shrink to the widest row, then center that block under the heading. */
+    width: max-content;
+    max-width: 100%;
     margin: clamp(1.25rem, 3.6svh, 2.15rem) auto clamp(1.15rem, 3.2svh, 1.85rem);
   }
   .threes-a .a-line { display: none; }
@@ -90,7 +92,7 @@
     flex-direction: row;
     align-items: center;
     gap: 1.15rem;
-    width: 100%;
+    width: auto;
     text-align: left;
   }
   .threes-a .a-disc {
