@@ -1094,7 +1094,7 @@ async function sendRsvpPhotos(rsvp, onProgress) {
 // "Best year of our lives" photos are always shown in full color (no black-and-white overlay).
 
 // One cream modal for every schedule dress code. The link under each event points here by data-dress.
-// What to wear is girls/guys/note. What to avoid is avoid: shoes, fabrics, and colors, each with a red x.
+// Wear is girls/guys/note. Skip is avoid. Headings are Wear and Skip; the marks stay muted.
 const DRESS_BOARDS = [
   {
     id: 'welcome',
@@ -1194,7 +1194,7 @@ function initDressBoards() {
         <div class="dress-photo"></div>
         <div class="dress-notes">
           <section class="dress-col dress-wear">
-            <h3 class="dress-col-title" id="dress-wear-title">What to wear</h3>
+            <h3 class="dress-col-title" id="dress-wear-title">Wear</h3>
             <div class="dress-rows">
               <div class="dress-note">
                 <span class="dress-mark dress-mark-yes" aria-hidden="true">✓</span>
@@ -1211,7 +1211,7 @@ function initDressBoards() {
             </div>
           </section>
           <section class="dress-col dress-avoid-col">
-            <h3 class="dress-col-title" id="dress-avoid-title">What to avoid</h3>
+            <h3 class="dress-col-title" id="dress-avoid-title">Skip</h3>
             <ul class="dress-rows dress-avoid"></ul>
           </section>
         </div>

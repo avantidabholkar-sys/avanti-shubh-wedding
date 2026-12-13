@@ -3173,57 +3173,55 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
 .dress-notes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 40px;
+  column-gap: 52px;
   margin: 0;
   text-align: left;
   align-items: start;
-  background-image: linear-gradient(var(--hairline), var(--hairline));
-  background-size: 1px 100%;
-  background-position: center top;
-  background-repeat: no-repeat;
 }
 .dress-notes:not(:has(.dress-avoid-col:not([hidden]))) {
   grid-template-columns: 1fr;
-  background-image: none;
 }
 .dress-col { min-width: 0; }
 .dress-col-title,
 .home .dress-col-title {
-  margin: 0 0 16px;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-style: normal;
-  font-size: .95rem;
-  line-height: 1.3;
+  margin: 0 0 .35rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1.1;
   letter-spacing: .01em;
   text-transform: none;
   text-align: left;
+  color: var(--ink);
 }
-.dress-wear .dress-col-title { color: #146c43; }
-.dress-avoid-col .dress-col-title { color: #9f1d1d; }
 .dress-rows {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .dress-note {
-  display: flex;
-  align-items: flex-start;
-  gap: .7rem;
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  column-gap: 10px;
+  align-items: start;
   margin: 0;
+  padding: .72rem 0;
+  border-bottom: 1px solid var(--hairline);
 }
+.dress-rows .dress-note:first-child { border-top: 1px solid var(--hairline); }
 .dress-mark {
-  flex: none;
-  width: 1.15rem;
-  margin-top: .08rem;
-  font: 600 1.05rem/1.3 Georgia, "Times New Roman", serif;
+  margin-top: .12rem;
+  font: 400 .72rem/1.3 var(--serif);
+  color: var(--muted);
   text-align: center;
 }
-.dress-mark-yes { color: #146c43; }
-.dress-mark-no { color: #9f1d1d; }
+.dress-note:has(.dress-kicker) .dress-mark { margin-top: .08rem; }
+.dress-mark-yes,
+.dress-mark-no { color: var(--muted); }
 .dress-kicker {
   margin: 0 0 .2rem;
   font: 500 .78rem/1.3 var(--serif);
@@ -3243,16 +3241,9 @@ html.dress-lock:has(body.home) { scroll-snap-type: none; }
   .dress-event { letter-spacing: .18em; padding: 0 1.4rem; }
   .dress-title,
   .home .dress-title { font-size: 1.65rem; }
-  .dress-notes {
-    grid-template-columns: 1fr;
-    row-gap: 28px;
-    background-image: none;
-  }
-  .dress-avoid-col {
-    padding-top: 22px;
-    border-top: 1px solid var(--hairline);
-  }
-  .dress-rows { gap: 20px; }
+  .dress-notes { grid-template-columns: 1fr; row-gap: 32px; }
+  .dress-col-title,
+  .home .dress-col-title { font-size: 1.5rem; }
   .dress-line,
   .dress-temp { font-size: .88rem; }
 }
