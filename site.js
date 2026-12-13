@@ -1120,7 +1120,7 @@ const DRESS_BOARDS = [
   {
     id: 'reception',
     event: 'Cocktails & Dinner',
-    code: 'Black tie or Indian formal',
+    code: 'Black tie optional',
     temp: 'Evenings around 75°F',
     girls: 'Floor-length gown or saree-gown. Sleeveless or strapless.',
     guys: 'Suit, tux, or a formal Indo-Western jacket.',
@@ -1160,6 +1160,7 @@ console.assert(
   && !/shoes on the sand|black tie|lehenga/i.test(dressStyle(DRESS_BOARDS[0]))
   && DRESS_BOARDS[0].avoid.join('|') === 'Heavy lehengas or long sleeves|Shoes on the sand|Black tie|Head-to-toe black'
   && dressBoard('ceremony').avoid.join('|') === 'Heavy velvet (it\'s hot)|Thin heels (it\'s a garden path)|Head-to-toe black|Neon'
+  && dressBoard('reception').code === 'Black tie optional'
   && dressBoard('reception').avoid.join('|') === 'Heavy velvet|Head-to-toe white|Black, for women'
   && dressBoard('brunch').avoid.join('|') === 'Formal or heavily embroidered outfits|Suits|Heels (they slip on the deck)'
   && dressBoard('afterparty').avoid.join('|') === 'Anything heavy'
@@ -1263,12 +1264,12 @@ function initDressBoards() {
     const pic = document.createElement('picture');
     const source = document.createElement('source');
     source.media = '(max-width: 640px)';
-    // After Party has no cache buster. Brunch stays at v=4.
-    // Ceremony and reception stay at v=5. Welcome was replaced in place.
-    const v = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : board.id === 'welcome' ? '?v=7' : '?v=5';
-    source.srcset = `images/dress-code/${board.id}-mobile.jpg${v}`;
+    // Mobile files are unchanged. Desktop boards were cropped, so only those URLs move.
+    const mobileV = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : board.id === 'welcome' ? '?v=7' : '?v=5';
+    const desktopV = board.id === 'afterparty' ? '?v=1' : board.id === 'brunch' ? '?v=5' : board.id === 'welcome' ? '?v=8' : '?v=6';
+    source.srcset = `images/dress-code/${board.id}-mobile.jpg${mobileV}`;
     const img = document.createElement('img');
-    img.src = `images/dress-code/${board.id}-desktop.jpg${v}`;
+    img.src = `images/dress-code/${board.id}-desktop.jpg${desktopV}`;
     img.alt = board.alt;
     pic.append(source, img);
     photo.replaceChildren(pic);
