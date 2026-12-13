@@ -1244,8 +1244,9 @@ function initDressBoards() {
     const pic = document.createElement('picture');
     const source = document.createElement('source');
     source.media = '(max-width: 640px)';
-    // After Party art is unchanged, so its URL stays put. The other boards were replaced in place.
-    const v = board.id === 'afterparty' ? '' : '?v=4';
+    // After Party has no cache buster. Brunch stays at v=4.
+    // Welcome, ceremony, and reception were replaced in place.
+    const v = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : '?v=5';
     source.srcset = `images/dress-code/${board.id}-mobile.jpg${v}`;
     const img = document.createElement('img');
     img.src = `images/dress-code/${board.id}-desktop.jpg${v}`;
