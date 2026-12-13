@@ -55,37 +55,75 @@
 .threes-a figcaption b { display: block; font: 400 clamp(1.7rem, 2.4vw, 2.2rem)/1 var(--display); letter-spacing: .02em; color: #f4ecd9; }
 .threes-a figcaption small { display: block; margin-top: .55rem; font: 400 .78rem/1 var(--serif); letter-spacing: .28em; text-transform: uppercase; color: #d9cfae; }
 .threes-a .threes-copy { color: #ece6d6; }
+/* Phone portrait: one screen, three rows. Circle on the left, date beside it.
+   The whole band is a single snap stop, same as Stay and RSVP. */
 @media (max-width: 760px) {
-  .threes { padding: 4.5rem 1.25rem; }
-  /* Stacked medallions are taller than the phone. A mandatory snap target
-     taller than the screen sticks, then jumps, when you scroll past it
-     (same bug as the story timeline). Snap each medallion instead. */
   .threes {
-    height: auto;
+    height: 100vh;
+    max-height: 100vh;
     min-height: 0;
-    max-height: none;
-    scroll-snap-align: none;
+    padding: 4.75rem 1.5rem 2.15rem;
+    justify-content: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
+  .threes .threes-title,
   .threes .a-med,
   .threes .threes-copy {
-    scroll-snap-align: center;
-    scroll-snap-stop: normal;
+    scroll-snap-align: none;
+    scroll-margin-top: 0;
   }
-  /* Title snaps just below the fixed nav, so arriving from Stay shows the heading
-     and not the heading floating over the previous panel or hidden under the bar. */
-  .threes .threes-title {
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-    scroll-margin-top: 4.5rem;
+  .threes-a {
+    --d: clamp(64px, 10.5svh, 92px);
   }
-  .threes-a { --d: 148px; }
-  .threes-a .a-row { flex-direction: column; align-items: center; gap: 3rem; margin: 2.8rem 0 2rem; }
-  .threes-a .a-line.h { display: none; }
-  .threes-a .a-line.v { display: block; width: calc(var(--d) - 8px); height: 100%; }
-  .threes-a .a-med { width: auto; }
-  .threes-a .a-disc { width: var(--d); margin: 0 auto; }
-  .threes-a figcaption { margin-top: 1.5rem; }
-  .threes-a figcaption { background: var(--olive); padding: .5rem .9rem; position: relative; display: inline-block; }
+  .threes-a .a-row {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(1.15rem, 3.4svh, 1.85rem);
+    width: min(100%, 22.5rem);
+    margin: clamp(1.25rem, 3.6svh, 2.15rem) auto clamp(1.15rem, 3.2svh, 1.85rem);
+  }
+  .threes-a .a-line { display: none; }
+  .threes-a .a-med {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.15rem;
+    width: 100%;
+    text-align: left;
+  }
+  .threes-a .a-disc {
+    width: var(--d);
+    flex: none;
+    margin: 0;
+  }
+  .threes-a figcaption {
+    margin: 0;
+    padding: 0;
+    background: none;
+    display: block;
+    text-align: left;
+  }
+  .threes-a figcaption b { font-size: clamp(1.55rem, 6.4vw, 1.9rem); }
+  .threes-a figcaption small {
+    margin-top: .35rem;
+    font-size: .68rem;
+    letter-spacing: .22em;
+  }
+  .threes-copy {
+    max-width: 22.5rem;
+    margin-top: 0;
+    font-size: 1.02rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+}
+@supports (height: 100lvh) {
+  @media (max-width: 760px) {
+    /* Same full-screen unit as the other home panels, so the next band doesn't peek under the Safari bars. */
+    .threes { height: 100lvh; max-height: 100lvh; }
+  }
 }
 
 /* ============ A v2: no numerals, site-style black and white art in beaded dotted medallions ============ */
@@ -102,6 +140,12 @@
 .threes-a2 .a-med.mango img.ill { width: 47%; }
 .threes-a2 .a-med.aster img.ill { width: 41%; }
 .threes-a2 .a-med.birds img.ill { width: 52%; }
+/* The desktop ring is 7px, which looks heavy on a phone-sized circle. */
+@media (max-width: 760px) {
+  .threes-a2 .a-disc {
+    box-shadow: inset 0 1px 2px rgb(255 255 255 / .65), 0 0 0 4px var(--olive), 0 0 0 5px rgb(236 217 174 / .7);
+  }
+}
 
 /* Desktop: one screen, exactly, so mandatory snap has a single stop here.
    A section even a few pixels taller than the screen gets a second snap at its
