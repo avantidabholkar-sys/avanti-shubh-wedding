@@ -1254,7 +1254,7 @@ function initDressBoards() {
     source.media = '(max-width: 640px)';
     // After Party has no cache buster. Brunch stays at v=4.
     // Ceremony and reception stay at v=5. Welcome was replaced in place.
-    const v = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : board.id === 'welcome' ? '?v=6' : '?v=5';
+    const v = board.id === 'afterparty' ? '' : board.id === 'brunch' ? '?v=4' : board.id === 'welcome' ? '?v=7' : '?v=5';
     source.srcset = `images/dress-code/${board.id}-mobile.jpg${v}`;
     const img = document.createElement('img');
     img.src = `images/dress-code/${board.id}-desktop.jpg${v}`;
