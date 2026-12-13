@@ -80,9 +80,13 @@
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-    gap: clamp(1.15rem, 3.4svh, 1.85rem);
-    width: min(100%, 22.5rem);
-    margin: clamp(1.25rem, 3.6svh, 2.15rem) auto clamp(1.15rem, 3.2svh, 1.85rem);
+    gap: clamp(.95rem, 2.6svh, 1.45rem);
+    /* Shrink to the widest row, then center that block under the heading.
+       Top margin is about twice the old heading-to-first-circle gap; the
+       tighter row gap keeps the short phone on one screen. */
+    width: max-content;
+    max-width: 100%;
+    margin: clamp(2.5rem, 7.2svh, 4.3rem) auto clamp(1rem, 2.6svh, 1.5rem);
   }
   .threes-a .a-line { display: none; }
   .threes-a .a-med {
@@ -90,7 +94,7 @@
     flex-direction: row;
     align-items: center;
     gap: 1.15rem;
-    width: 100%;
+    width: auto;
     text-align: left;
   }
   .threes-a .a-disc {
