@@ -2137,6 +2137,14 @@ body.home #rsvp-cta {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+/* These two are exactly one screen, and they also had scroll-margin for the nav.
+   The margin makes the snap area taller than the viewport, so the scroll stops
+   on the margin first (a strip of the previous section, this one cut off)
+   and only reaches the section edge on the next gesture. */
+@media (min-width: 901px) {
+  body.home #story,
+  body.home #stay { scroll-margin-top: 0; }
+}
 
 
 /* Per-person RSVP: pick who you are replying for, then one form each */
