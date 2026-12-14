@@ -183,7 +183,14 @@ if (nav) {
     }
   };
   toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', e => {
+    setMenu(false);
+    if (!a.classList.contains('nav-home')) return;
+    const path = location.pathname.replace(/\/index\.html$/i, '/');
+    if (path !== '/' && path !== '') return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   addEventListener('scroll', scheduleNav, { passive: true });
