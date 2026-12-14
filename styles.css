@@ -1804,8 +1804,9 @@ html.amenity-lock body { overflow: hidden; }
 
 @media (max-width: 900px) {
   #story.story { padding: 5rem 1.4rem 4rem; justify-content: flex-start; min-height: 0; }
-  #story .story-title { margin-bottom: 2.8rem; text-align: center; }
-  #story .story-track { max-width: 26rem; margin: 0 auto; }
+  #story .story-title { margin-bottom: 1.35rem; text-align: center; }
+  #story .story-track { order: 2; max-width: 26rem; margin: 0 auto; }
+  #story .story-note { order: 1; margin: 0 auto 2.6rem; }
   #story .story-list { grid-template-columns: 1fr; gap: 2.8rem; }
   #story .story-item {
     display: grid;
@@ -1817,7 +1818,6 @@ html.amenity-lock body { overflow: hidden; }
   #story .story-caption { white-space: nowrap; }
   #story .story-caption span { display: inline; }
   #story .story-caption span + span::before { content: " "; }
-  #story .story-note { margin-top: 3rem; }
 }
 
 /* Mobile events: one full-height colored panel, cream art half removed,
