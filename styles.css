@@ -3036,7 +3036,22 @@ html.gate body > :not(.welcome) { visibility: hidden; }
 html.pw-lock body { display: none; }
 .welcome-codestep .welcome-who { margin: 0 0 1.25rem; font-size: 1.1rem; letter-spacing: .02em; }
 .welcome-codestep .welcome-form { margin-top: 0; width: 100%; }
-.welcome-badcode { margin: 1rem 0 0; font-size: 1rem; line-height: 1.5; }
+.welcome-hint {
+  margin: .7rem 0 0;
+  font: 400 .8rem/1.45 var(--serif);
+  color: rgb(255 255 255 / .9);
+  text-align: center;
+  text-wrap: pretty;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 10px rgb(0 0 0 / .4);
+}
+.welcome-hint a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.welcome-hint a:hover,
+.welcome-hint a:focus-visible { opacity: .75; outline: none; }
+.welcome-badcode { margin: .85rem 0 0; font-size: 1rem; line-height: 1.5; }
 .welcome-badcode .welcome-sms {
   display: block;
   margin-top: .35rem;

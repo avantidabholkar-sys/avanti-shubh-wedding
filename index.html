@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=138">
+  <link rel="stylesheet" href="styles.css?v=139">
   <link rel="stylesheet" href="threes.css?v=10">
   <link rel="stylesheet" href="home-photo-mockup.css?v=6">
   <!-- decide before first paint: the Welcome gate shows until this device has a household code -->
@@ -32,6 +32,7 @@
         <input id="welcome-code" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Enter your code" required>
         <button type="submit" aria-label="Continue"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
       </form>
+      <p class="welcome-hint">We emailed each family a personal two-word code. Use it to log in, and <a class="welcome-sms" href="sms:">let us know</a> if you have any trouble.</p>
       <p class="welcome-miss welcome-badcode" hidden role="alert"><span class="welcome-badtext"></span> <a class="welcome-sms" href="sms:">Can’t find your code? Text Avanti</a></p>
     </div>
 
@@ -1323,6 +1324,6 @@
   });
 })();
 </script>
-<script src="site.js?v=55"></script>
+<script src="site.js?v=56"></script>
 </body>
 </html>
