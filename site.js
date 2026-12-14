@@ -212,7 +212,7 @@ const RSVP_EVENTS = [
 // Overall attending answer, asked once per person before the event list. Alternate pairs:
 //   Count me in! / Celebrating from afar; Ready to party! / Sending love from home; Bags are packed! / Cheering from afar
 const RSVP_OVERALL = { yes: 'Wouldn’t miss it!', no: 'Sadly, can’t make it' };
-const RSVP_DIETS = ['Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain', 'Gluten free', 'Dairy free', 'None'];
+const RSVP_DIETS = ['None', 'Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain', 'Gluten free', 'Dairy free'];
 
 function personSlug(name, i) {
   return `${i}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'guest'}`;
