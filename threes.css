@@ -62,7 +62,8 @@
     height: 100vh;
     max-height: 100vh;
     min-height: 0;
-    padding: 4.75rem 1.5rem 2.15rem;
+    /* Equal padding so the heading, motifs, and note sit in the middle of the panel. */
+    padding: 1.5rem 1.5rem;
     justify-content: center;
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -86,7 +87,8 @@
        tighter row gap keeps the short phone on one screen. */
     width: max-content;
     max-width: 100%;
-    margin: clamp(2.5rem, 7.2svh, 4.3rem) auto clamp(1rem, 2.6svh, 1.5rem);
+    /* Extra room under the third motif, before the note. */
+    margin: clamp(2.5rem, 7.2svh, 4.3rem) auto clamp(2.85rem, 7.4svh, 4.1rem);
   }
   .threes-a .a-line { display: none; }
   .threes-a .a-med {
