@@ -205,7 +205,7 @@ const RSVP_EVENTS = [
 // Overall attending answer, asked once per person before the event list. Alternate pairs:
 //   Count me in! / Celebrating from afar; Ready to party! / Sending love from home; Bags are packed! / Cheering from afar
 const RSVP_OVERALL = { yes: 'Wouldn’t miss it!', no: 'Sadly, can’t make it' };
-const RSVP_DIETS = ['Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain', 'Gluten free', 'Dairy free'];
+const RSVP_DIETS = ['Vegetarian', 'Non-vegetarian', 'Vegan', 'Jain', 'Gluten free', 'Dairy free', 'None'];
 
 function personSlug(name, i) {
   return `${i}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'guest'}`;
@@ -280,6 +280,11 @@ function buildPersonForm(name, i) {
   section.querySelector('.rsvp-person-name').textContent = name;
   section.addEventListener('change', e => {
     if (e.target.name === `rsvp-overall-${slug}`) setOverall(section, e.target.value === 'Yes');
+    if (e.target.name === `rsvp-diet-${slug}` && e.target.checked) {
+      const boxes = [...section.querySelectorAll(`[name="rsvp-diet-${slug}"]`)];
+      if (e.target.value === 'None') boxes.forEach(box => { if (box !== e.target) box.checked = false; });
+      else boxes.forEach(box => { if (box.value === 'None') box.checked = false; });
+    }
   });
   const invited = window.__rsvpInvited;
   if (invited) {
