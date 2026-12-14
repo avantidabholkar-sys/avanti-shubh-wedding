@@ -637,12 +637,21 @@ function toTop() {
 }
 if (document.querySelector('.welcome') && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
 
+// /index.html and /index.html?g= are the same page as /. Keep ?g= until the household session is stored, then drop it.
+function tidyAddress(dropSearch) {
+  let path = location.pathname.replace(/\/index\.html$/i, '/');
+  if (!path) path = '/';
+  const next = path + (dropSearch ? '' : location.search) + location.hash;
+  if (location.pathname + location.search + location.hash !== next) history.replaceState(null, '', next);
+}
+
 (async () => {
   const params = new URLSearchParams(location.search);
   const hasGate = !!document.querySelector('.welcome-codestep');
   const root = document.documentElement;
   if (params.has('g') && !params.get('g')) clearGuest(); // "?g=" = not you? start over
   const linkCode = params.get('g') || '';
+  tidyAddress(false);
   const g = localStorage.getItem('g'), t = localStorage.getItem('gt');
 
   // Already unlocked on this device (and a personal link, if any, is for the same household).
@@ -655,7 +664,7 @@ if (document.querySelector('.welcome') && 'scrollRestoration' in history) histor
       if (res.ok) data = (await res.json()).household; else bad = true;
     } catch { /* offline or worker down: stay in without personalizing */ }
     if (!bad) {
-      history.replaceState(null, '', `${location.pathname}?g=${g}${hasGate ? '' : location.hash}`);
+      tidyAddress(true);
       root.classList.remove('gate');
       if (data) personalize(data, g);
       return;
@@ -664,13 +673,13 @@ if (document.querySelector('.welcome') && 'scrollRestoration' in history) histor
   }
 
   // Not unlocked: the pages other than the homepage send guests back to the Welcome screen.
-  if (!hasGate) { location.replace(`index.html${linkCode ? `?g=${encodeURIComponent(linkCode)}` : ''}`); return; }
+  if (!hasGate) { location.replace(`/${linkCode ? `?g=${encodeURIComponent(linkCode)}` : ''}`); return; }
   root.classList.add('gate');
   gate((hcode, token, household) => {
     localStorage.setItem('g', hcode);
     localStorage.setItem('gt', token);
+    tidyAddress(true);
     // Clicking through the welcome screen always lands at the top, on the hero (no #section jump).
-    history.replaceState(null, '', `${location.pathname}?g=${hcode}`);
     root.classList.remove('gate');
     personalize(household, hcode);
     toTop();
