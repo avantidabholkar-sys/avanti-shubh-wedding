@@ -611,7 +611,7 @@ function gate(onUnlocked) {
   const codeBadText = codeBad.querySelector('.welcome-badtext');
   const confirm = w.querySelector('.welcome-confirm');
   const options = confirm.querySelector('.welcome-options');
-  codeBad.querySelector('a').href = smsHref();
+  w.querySelectorAll('a.welcome-sms').forEach(a => { a.href = smsHref(); });
   confirm.hidden = true;
   let pending = null;
 
