@@ -112,9 +112,6 @@ h3 {
 
 .nav-toggle { display: none; }
 .nav-links { display: contents; }
-@media (min-width: 761px) {
-  a.nav-home { display: none; }
-}
 
 /* RSVP is a small dark pill at the right end of the bar */
 .nav .nav-rsvp {
