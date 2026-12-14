@@ -525,8 +525,17 @@ document.querySelectorAll('.rsvp-form:not(.flights-form)').forEach(rsvp => {
       }
     }
     try {
-      // ponytail: Google Forms answers with an opaque no-cors response, so a resolved fetch counts as sent.
-      await fetch(rsvp.action, { method: 'POST', mode: 'no-cors', body: new FormData(rsvp) });
+      const saved = await saveHouseholdRsvp(rsvp);
+      const editing = rsvp.dataset.editing === '1';
+      if (!saved.ok && editing) throw new Error('save');
+      // A first reply still goes to the sheet. An edit only updates the household, so it does not add a second row.
+      if (!editing) {
+        try { await fetch(rsvp.action, { method: 'POST', mode: 'no-cors', body: new FormData(rsvp) }); }
+        catch { if (!saved.ok) throw new Error('save'); }
+      }
+      const info = window.__guestInfo;
+      if (saved.ok && info && saved.rsvp) info.g.rsvp = saved.rsvp;
+      if (saved.ok) markRsvpDone();
       rsvp.hidden = true;
       const thanks = document.querySelector('.rsvp-thanks');
       thanks.hidden = false;
@@ -538,6 +547,113 @@ document.querySelectorAll('.rsvp-form:not(.flights-form)').forEach(rsvp => {
     }
   });
 });
+
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+const RSVP_CHECK = '<svg class="rsvp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg>';
+
+function markRsvpDone() {
+  document.querySelectorAll('a.nav-rsvp, a.rsvp-oval').forEach(a => {
+    if (a.classList.contains('rsvp-done')) return;
+    const label = a.textContent.trim();
+    a.classList.add('rsvp-done');
+    a.insertAdjacentHTML('beforeend', RSVP_CHECK);
+    a.setAttribute('aria-label', `${label}, sent`);
+  });
+}
+
+function collectRsvpPeople(rsvp) {
+  return [...rsvp.querySelectorAll('.rsvp-person')].map(person => {
+    const slug = person.dataset.slug;
+    const val = key => person.querySelector(`[name="rsvp-${key}-${slug}"]:checked`)?.value || '';
+    const coming = val('overall') === 'Yes';
+    const events = {};
+    RSVP_EVENTS.forEach(ev => {
+      const row = person.querySelector(`[data-event="${ev.key}"]`);
+      if (row && row.hidden) return;
+      events[ev.key] = coming && val(ev.key) === 'Attending' ? 'Attending' : 'Not attending';
+    });
+    const diet = coming ? [...person.querySelectorAll(`[name="rsvp-diet-${slug}"]:checked`)].map(el => el.value) : [];
+    return { name: person.dataset.person, coming, events, diet };
+  });
+}
+
+function summaryHtml(people) {
+  return (people || []).map(p => {
+    const events = RSVP_EVENTS
+      .filter(ev => p.events && p.events[ev.key])
+      .map(ev => `<li><span>${escHtml(ev.name)}</span><span>${p.events[ev.key] === 'Attending' ? 'Coming' : 'Not coming'}</span></li>`)
+      .join('');
+    const diet = (p.diet || []).join(', ');
+    return `<article class="rsvp-sum-person"><h3>${escHtml(p.name)}</h3><p>${p.coming ? 'Coming' : 'Can’t make it'}</p>${p.coming && events ? `<ul>${events}</ul>` : ''}${p.coming && diet ? `<p class="rsvp-sum-diet">Dietary restrictions: ${escHtml(diet)}</p>` : ''}</article>`;
+  }).join('');
+}
+
+function prefillRsvp(rsvp, people) {
+  (people || []).forEach(p => {
+    const box = [...rsvp.querySelectorAll('#rsvp-people input[type=checkbox]')].find(el => el.value === p.name);
+    if (box) box.checked = true;
+  });
+  syncPersonForms(rsvp);
+  (people || []).forEach(p => {
+    const section = [...rsvp.querySelectorAll('.rsvp-person')].find(el => el.dataset.person === p.name);
+    if (!section) return;
+    const slug = section.dataset.slug;
+    const overall = section.querySelector(`[name="rsvp-overall-${slug}"][value="${p.coming ? 'Yes' : 'No'}"]`);
+    if (overall) { overall.checked = true; setOverall(section, !!p.coming); }
+    if (!p.coming) return;
+    RSVP_EVENTS.forEach(ev => {
+      const val = p.events && p.events[ev.key];
+      if (!val) return;
+      const radio = section.querySelector(`[name="rsvp-${ev.key}-${slug}"][value="${val}"]`);
+      if (radio && !radio.disabled) radio.checked = true;
+    });
+    (p.diet || []).forEach(d => {
+      const box = [...section.querySelectorAll(`[name="rsvp-diet-${slug}"]`)].find(el => el.value === d);
+      if (box) box.checked = true;
+    });
+  });
+}
+
+function showSavedRsvp(rsvp, view, closed) {
+  const summary = document.querySelector('.rsvp-summary');
+  if (!summary || !view || !view.submitted) return;
+  summary.querySelector('.rsvp-summary-body').innerHTML = summaryHtml(view.people);
+  const edit = summary.querySelector('#rsvp-edit');
+  const note = summary.querySelector('.rsvp-summary-closed');
+  if (closed) {
+    edit.hidden = true;
+    note.hidden = false;
+    note.querySelector('a').href = smsHref();
+  } else if (!edit.dataset.bound) {
+    edit.dataset.bound = '1';
+    edit.addEventListener('click', () => {
+      rsvp.dataset.editing = '1';
+      rsvp.hidden = false;
+      summary.hidden = true;
+      prefillRsvp(rsvp, view.people);
+      const button = rsvp.querySelector('button[type=submit]');
+      if (button) { button.dataset.label = 'Update reply'; button.textContent = 'Update reply'; }
+      rsvp.scrollIntoView({ block: 'start' });
+    });
+  }
+  rsvp.hidden = true;
+  summary.hidden = false;
+}
+
+async function saveHouseholdRsvp(rsvp) {
+  const code = localStorage.getItem('g');
+  const token = localStorage.getItem('gt');
+  if (!code || !token) return { ok: false };
+  const res = await fetch(`${WELCOME_API}/welcome/rsvp`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, cache: 'no-store',
+    body: JSON.stringify({ code, token, people: collectRsvpPeople(rsvp) }),
+  });
+  if (!res.ok) return { ok: false };
+  return res.json();
+}
 
 // Personal pages. The two-word code from the guest's email unlocks one household. Names come back
 // from the worker with that check, and this device remembers the token. A ?g= link opens the same
@@ -587,7 +703,9 @@ function personalize(g, code) {
     });
     const thanks = document.querySelector('.rsvp-thanks .eyebrow');
     if (thanks) thanks.textContent = `Thank you, ${g.household}`;
+    if (g.rsvp && g.rsvp.submitted) showSavedRsvp(rsvp, g.rsvp, g.rsvpClosed);
   }
+  if (g.rsvp && g.rsvp.submitted) markRsvpDone();
 }
 
 // Guests type the two-word code from their email. The worker checks it and returns that household only.

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=142">
+  <link rel="stylesheet" href="styles.css?v=145">
   <script>(function(){try{if(!localStorage.getItem("g")||!localStorage.getItem("gt")){document.documentElement.classList.add("pw-lock");var u=new URLSearchParams(location.search).get("g");location.replace("/"+(u?"?g="+encodeURIComponent(u):""))}}catch(e){location.replace("/")}})();</script>
 </head>
 <body>
@@ -39,6 +39,13 @@
 </header>
 
 <main class="section narrow">
+  <div class="rsvp-summary" hidden>
+    <p class="eyebrow">You’re all set</p>
+    <h2>Here’s what we have</h2>
+    <div class="rsvp-summary-body"></div>
+    <button class="btn btn-dark" type="button" id="rsvp-edit">Edit RSVP</button>
+    <p class="rsvp-summary-closed" hidden>Need to change something? <a href="sms:">Text us</a>.</p>
+  </div>
   <!-- Posts to the existing Google Form. New per-event answers are mapped in site.js so they still record. -->
   <form class="rsvp-form" action="https://docs.google.com/forms/d/e/1FAIpQLScttXKaT0u5snRNCxkBL5IjLkmmkUimJ7CEJwNrCCcscQtUSA/formResponse" method="POST" novalidate>
     <input type="hidden" name="entry.1218803236" data-code>
@@ -95,6 +102,6 @@
   </div>
 </main>
 
-<script src="site.js?v=61"></script>
+<script src="site.js?v=62"></script>
 </body>
 </html>
