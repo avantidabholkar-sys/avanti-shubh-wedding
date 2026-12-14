@@ -14,7 +14,7 @@ import csv, hashlib, io, os, sys
 # ponytail: the code is a hash of the email so re-running never changes links already sent.
 # Change SECRET once, before the first send, then never again.
 SECRET = "rosewood-2027-change-me"
-SITE_URL = "https://avantidabholkar-sys.github.io/avanti-shubh-wedding"  # live GitHub Pages site
+SITE_URL = "https://avantishubh.com"  # live site (GitHub Pages custom domain)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guests")
 EVENTS = ("welcome", "ceremony", "reception", "afterparty")
 
@@ -77,7 +77,7 @@ def check():
     assert guests[code_for("test@example.com")]["events"] == list(EVENTS)  # blank = all four
     assert "email" not in g                           # index + page data stay email-free
     assert {"code": code, "household": "Priya & Raj", "names": ["Priya Mehta", "Raj Mehta"]} in index
-    assert links[0][3].endswith("?g=" + code)
+    assert links[0][3] == "https://avantishubh.com/?g=" + code
     print("ok")
 
 if __name__ == "__main__":
