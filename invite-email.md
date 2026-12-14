@@ -25,7 +25,7 @@ Avanti & Shubh
 
 ## How to send it
 
-1. Open the guest Sheet, **Guests** tab. Make sure every row has `household`, `email` and `link` filled (run `python3 build_guests.py guests.csv` after exporting the tab as CSV; paste the `link` column from `guest-links.csv`, or use the formula below). Links point at the live site (`https://avantidabholkar-sys.github.io/avanti-shubh-wedding`).
+1. Open the guest Sheet, **Guests** tab. Make sure every row has `household`, `email` and `link` filled (use the formula below for `link`). Links point at the live site (`https://avantidabholkar-sys.github.io/avanti-shubh-wedding`). The site does not publish the guest list, so don't put names or `guest-links.csv` in the site repo.
 2. Gmail → **Compose** → click the **mail merge** icon (people with a "+" at the right of the To field) → **Add from a spreadsheet** → pick the Sheet and the Guests tab → map `email` as the recipient.
 3. Paste the subject and body above. Type `@` to insert merge tags: `@household`, `@link` (Gmail shows them as `{{household}}` / `{{link}}`).
 4. **Send preview** to yourself first, then **Continue → Send all**.

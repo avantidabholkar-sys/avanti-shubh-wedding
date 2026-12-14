@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Turn the Guests tab of the guest-list Sheet into per-household JSON for the site.
+"""Check the Guests tab of the guest-list Sheet without publishing names on the site.
 
     python3 build_guests.py guests.csv      # File > Download > CSV from the "Guests" tab
     python3 build_guests.py --check         # self-test on a built-in sample
 
 Reads columns: household, guests, email, side, memory, photo (optional: events, note — blank means all four events, no callout).
-Writes guests/<code>.json (one per household), guests/index.json (public list of
-{code, household, names} the Welcome screen matches names against) and guest-links.csv (household, email, code, link) to paste
-back into the Sheet for the mail merge.
+Does not write guest names onto the site. The welcome screen asks for the household
+code, and the guest worker returns that household's names only after the code checks out.
+Running this still checks the sheet and deletes any leftover guests/*.json name files.
 """
-import csv, hashlib, io, json, os, sys
+import csv, hashlib, io, os, sys
 
 # ponytail: the code is a hash of the email so re-running never changes links already sent.
 # Change SECRET once, before the first send, then never again.
@@ -48,20 +48,14 @@ def build(rows):
     return guests, index, links
 
 def write(guests, index, links):
+    # Names stay behind the household code. Drop any name files an older run left in the site.
     os.makedirs(OUT, exist_ok=True)
-    for f in os.listdir(OUT):  # drop households removed from the sheet
-        if f.endswith(".json") and f[:-5] not in guests and f != "index.json":
+    removed = 0
+    for f in os.listdir(OUT):
+        if f.endswith(".json"):
             os.remove(os.path.join(OUT, f))
-    for code, g in guests.items():
-        with open(os.path.join(OUT, code + ".json"), "w") as fh:
-            json.dump(g, fh, ensure_ascii=False, indent=2)
-    with open(os.path.join(OUT, "index.json"), "w") as fh:
-        json.dump(index, fh, indent=2)
-    with open(os.path.join(os.path.dirname(OUT), "guest-links.csv"), "w", newline="") as fh:
-        w = csv.writer(fh)
-        w.writerow(["household", "email", "code", "link"])
-        w.writerows(links)
-    print(f"wrote {len(guests)} households to {OUT}/ and guest-links.csv")
+            removed += 1
+    print(f"{len(guests)} households in the sheet; removed {removed} public name files. Nothing was published.")
 
 SAMPLE = '''household,guests,email,side,memory,photo,events,note
 Priya & Raj,"Priya Mehta, Raj Mehta",priya@example.com,Avanti,"Priya, you were there for the ACL saga, the ice packs and the ""is he texting back"" debriefs.",priya-raj.jpg,"welcome, ceremony, reception",You're in the baraat — bring sunglasses.
