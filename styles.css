@@ -2029,13 +2029,6 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
   text-align: center;
 }
 
-/* Welcome confirm: filled beige primary button */
-.welcome .welcome-yes.btn-dark {
-  background: #f2dfc1;
-  color: #000;
-  border-color: #f2dfc1;
-}
-
 /* Travel: Welcome Dinner light blue */
 #travel.band-tan { background: #9ab0b2; }
 
@@ -3026,8 +3019,7 @@ body.home #rsvp-cta {
 .welcome-dropdown button:focus-visible,
 .welcome-dropdown button.is-selected { background: rgb(255 255 255 / .16); }
 .welcome .btn-light { color: #fff; border-color: #fff; }
-.welcome-options button,
-.welcome .welcome-yes.btn-dark { background: #fff; border-color: #fff; }
+.welcome-options button { background: #fff; border-color: #fff; }
 .welcome-options button:hover,
 .welcome-options button:focus-visible { color: #fff; }
 
@@ -3065,15 +3057,6 @@ html.pw-lock body { display: none; }
 .welcome-codestep .welcome-back a { color: #fff; }
 .welcome-form input::placeholder { text-transform: none; }
 .welcome-codestep .welcome-back a { border-bottom-color: #fff; text-decoration-color: #fff; }
-.welcome-confirm {
-  width: min(22rem, 82vw);
-  margin-top: clamp(1.6rem, 4vh, 2.6rem);
-}
-.welcome-confirm .welcome-options {
-  margin-bottom: 1.15rem;
-  max-height: min(42vh, 20rem);
-  overflow: auto;
-}
 html.gate .welcome-card { overflow: auto; justify-content: safe center; }
 
 /* Cheers, Travel and Stay body paragraphs: one shared width, type and size (the Stay intro's

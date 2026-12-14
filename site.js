@@ -595,11 +595,6 @@ async function unlockWithCode(pw) {
   return { ok: false, limited: res.status === 429 };
 }
 
-// "+1" is a placeholder, not someone to pick. One real name (or none) skips the confirm step.
-function gateNames(household) {
-  return ((household && household.guests) || []).filter(n => n && !String(n).includes('+'));
-}
-
 function gate(onUnlocked) {
   const w = document.querySelector('.welcome');
   if (!w) return;
@@ -609,44 +604,8 @@ function gate(onUnlocked) {
   const codeBtn = codeForm.querySelector('button');
   const codeBad = codeStep.querySelector('.welcome-badcode');
   const codeBadText = codeBad.querySelector('.welcome-badtext');
-  const confirm = w.querySelector('.welcome-confirm');
-  const options = confirm.querySelector('.welcome-options');
   w.querySelectorAll('a.welcome-sms').forEach(a => { a.href = smsHref(); });
-  confirm.hidden = true;
-  let pending = null;
 
-  const showCode = () => {
-    pending = null;
-    confirm.hidden = true;
-    codeStep.hidden = false;
-    codeInput.focus();
-  };
-  const finish = () => {
-    if (!pending) return;
-    onUnlocked(pending.code, pending.token, pending.household);
-  };
-  const showNames = () => {
-    const names = gateNames(pending.household);
-    if (names.length <= 1) return finish();
-    codeStep.hidden = true;
-    confirm.querySelector('.welcome-q').textContent = 'Is this you?';
-    options.replaceChildren(...names.map(name => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = name;
-      b.addEventListener('click', finish);
-      return b;
-    }));
-    confirm.hidden = false;
-    confirm.querySelector('.welcome-yes').focus();
-  };
-
-  confirm.querySelector('.welcome-yes').addEventListener('click', finish);
-  confirm.querySelector('.welcome-no').addEventListener('click', () => {
-    codeInput.value = '';
-    codeBad.hidden = true;
-    showCode();
-  });
   codeForm.addEventListener('submit', async e => {
     e.preventDefault();
     if (!codeInput.value.trim()) return;
@@ -655,10 +614,7 @@ function gate(onUnlocked) {
     let r;
     try { r = await unlockWithCode(codeInput.value); } catch { r = { ok: false, error: true }; }
     codeBtn.disabled = false;
-    if (r.ok && r.code && r.token && r.household) {
-      pending = r;
-      return showNames();
-    }
+    if (r.ok && r.code && r.token && r.household) return onUnlocked(r.code, r.token, r.household);
     codeBadText.textContent = r.limited ? 'Too many tries. Please wait a little and try again.'
       : r.error ? 'We couldn’t check that just now. Please try again.' : 'That’s not quite right.';
     codeBad.hidden = false;
