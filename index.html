@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=137">
+  <link rel="stylesheet" href="styles.css?v=138">
   <link rel="stylesheet" href="threes.css?v=10">
   <link rel="stylesheet" href="home-photo-mockup.css?v=6">
   <!-- decide before first paint: the Welcome gate shows until this device has a household code -->
@@ -26,41 +26,23 @@
   <div class="welcome-card">
     <h1 class="welcome-title"><span class="line">Avanti</span> <span class="line"><span class="amp">&amp;</span> Shubh</span></h1>
 
-    <div class="welcome-lookup">
+    <div class="welcome-lookup welcome-codestep">
       <form class="welcome-form">
-        <label class="sr-only" for="welcome-name">Your name</label>
-        <input id="welcome-name" type="text" autocomplete="off" placeholder="Enter your name" required>
-        <button type="submit" aria-label="Continue"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
-      </form>
-      <div class="welcome-dropdown" hidden role="listbox" aria-label="Matching guests"></div>
-    </div>
-
-    <div class="welcome-lookup welcome-codestep" hidden>
-      <p class="welcome-q welcome-who"></p>
-      <form class="welcome-form">
-        <label class="sr-only" for="welcome-code">Your code</label>
+        <label class="sr-only" for="welcome-code">Your household code</label>
         <input id="welcome-code" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Enter your code" required>
         <button type="submit" aria-label="Continue"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
       </form>
       <p class="welcome-miss welcome-badcode" hidden role="alert"><span class="welcome-badtext"></span> <a class="welcome-sms" href="sms:">Can’t find your code? Text Avanti</a></p>
-      <p class="welcome-back"><a href="#">Try another name</a></p>
-    </div>
-
-    <div class="welcome-pick" hidden>
-      <p class="welcome-q"></p>
-      <div class="pills welcome-options"></div>
-      <p class="welcome-back"><a href="#">Try another name</a></p>
     </div>
 
     <div class="welcome-confirm" hidden>
       <p class="welcome-q"></p>
+      <div class="pills welcome-options" role="group" aria-label="Your household"></div>
       <div class="welcome-actions">
         <button class="btn btn-dark welcome-yes" type="button">Yes, that’s us</button>
         <button class="btn btn-light welcome-no" type="button">Not me</button>
       </div>
     </div>
-
-    <p class="welcome-miss" hidden>We couldn’t find that name. Try your full name as it appears on your invitation, or text us at [[PHONE]] and we’ll sort it out.</p>
   </div>
   <div class="welcome-meta">
     <p class="welcome-date">April 2 - 4, 2027</p>
@@ -1341,6 +1323,6 @@
   });
 })();
 </script>
-<script src="site.js?v=54"></script>
+<script src="site.js?v=55"></script>
 </body>
 </html>

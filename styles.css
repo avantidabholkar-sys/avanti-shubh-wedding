@@ -3050,6 +3050,16 @@ html.pw-lock body { display: none; }
 .welcome-codestep .welcome-back a { color: #fff; }
 .welcome-form input::placeholder { text-transform: none; }
 .welcome-codestep .welcome-back a { border-bottom-color: #fff; text-decoration-color: #fff; }
+.welcome-confirm {
+  width: min(22rem, 82vw);
+  margin-top: clamp(1.6rem, 4vh, 2.6rem);
+}
+.welcome-confirm .welcome-options {
+  margin-bottom: 1.15rem;
+  max-height: min(42vh, 20rem);
+  overflow: auto;
+}
+html.gate .welcome-card { overflow: auto; justify-content: safe center; }
 
 /* Cheers, Travel and Stay body paragraphs: one shared width, type and size (the Stay intro's
    17px Barlow at a ~400px measure). Each keeps its own color for its band. */

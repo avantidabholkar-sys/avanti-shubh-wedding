@@ -527,9 +527,9 @@ document.querySelectorAll('.rsvp-form:not(.flights-form)').forEach(rsvp => {
   });
 });
 
-// Personal pages. A guest is identified either by a ?g=CODE link (mail merge) or by typing their
-// name on the Welcome gate, which matches against guests/index.json ({code, household, names}).
-// ponytail: no verification — the name is the key, as on most wedding sites. Remembered in localStorage.
+// Personal pages. The two-word code from the guest's email unlocks one household. Names come back
+// from the worker with that check, and this device remembers the token. A ?g= link opens the same
+// door and does not include anyone's name.
 const EVENT_PILLS = { welcome: 'Welcome Dinner', ceremony: 'Baraat & Ceremony', reception: 'Cocktails & Dinner', afterparty: 'After Party' };
 
 function personalize(g, code) {
@@ -578,211 +578,94 @@ function personalize(g, code) {
   }
 }
 
-// --- Welcome gate: match a typed name to a household ---
-const norm = s => s.normalize('NFD').replace(/[^a-z\s]/gi, '').toLowerCase().trim().replace(/\s+/g, ' ');
-const first = s => s.split(' ')[0];
-// one-letter typo tolerance (substitution, missing/extra letter or swapped pair) or a 3+ letter prefix
-const near = (a, b) => {
-  if (a.length >= 3 && b.startsWith(a)) return true;
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i++; // first differing position
-  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i)
-    || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
-};
-
-// Returns the matching people as [{name, household}] — exact full name, then first name, then close first names.
-function matchName(input, index) {
-  const q = norm(input);
-  if (!q) return [];
-  const people = index.flatMap(h => h.names.filter(name => !name.includes('+')) // "Arjun +1" is a placeholder, not a person
-    .map(name => ({ name, n: norm(name), household: h })));
-  // a lone first name ("Sonali") must still ask which one, even if someone is listed as just "Sonali"
-  const exact = q.includes(' ') ? people.filter(p => p.n === q) : [];
-  if (exact.length) return exact;
-  const byFirst = people.filter(p => first(p.n) === first(q)); // "Matt" or "Matt Lee" -> every Matt
-  return byFirst.length ? byFirst : people.filter(p => near(first(q), first(p.n)));
-}
-
-// Guests type their name, then the access code for their household. The code is checked by the guest
-// worker, which returns the household's data (and a token to remember) only on a match.
+// Guests type the two-word code from their email. The worker checks it and returns that household only.
 const WELCOME_API = 'https://wedding-guest-crm.avanti-shubh.workers.dev';
 const SMS_NUMBER = '+16095582901'; // "Can't find your code? Text Avanti" (Avanti's number from the guest list)
 const smsHref = () => `sms:${SMS_NUMBER}`;
 const clearGuest = () => { localStorage.removeItem('g'); localStorage.removeItem('gt'); };
 
-async function unlockWithCode(code, pw) {
+async function unlockWithCode(pw) {
   const res = await fetch(`${WELCOME_API}/welcome/unlock`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, pw }), cache: 'no-store',
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pw }), cache: 'no-store',
   });
-  if (res.ok) { const d = await res.json(); return { ok: true, token: d.token, household: d.household }; }
+  if (res.ok) {
+    const d = await res.json();
+    return { ok: true, token: d.token, household: d.household, code: d.code };
+  }
   return { ok: false, limited: res.status === 429 };
 }
 
-function gate(onUnlocked, linkCode) {
+// "+1" is a placeholder, not someone to pick. One real name (or none) skips the confirm step.
+function gateNames(household) {
+  return ((household && household.guests) || []).filter(n => n && !String(n).includes('+'));
+}
+
+function gate(onUnlocked) {
   const w = document.querySelector('.welcome');
   if (!w) return;
-  const form = w.querySelector('.welcome-form');
-  const input = form.querySelector('input');
-  const dropdown = w.querySelector('.welcome-dropdown');
-  const miss = w.querySelector('.welcome-miss');
-  const pick = w.querySelector('.welcome-pick');
-  const confirm = w.querySelector('.welcome-confirm');
-  if (pick) pick.hidden = true;
-  if (confirm) confirm.hidden = true;
-  let index = null;
-  let selected = null;
-  let matches = [];
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const nameStep = w.querySelector('.welcome-lookup:not(.welcome-codestep)');
   const codeStep = w.querySelector('.welcome-codestep');
   const codeForm = codeStep.querySelector('form');
   const codeInput = codeForm.querySelector('input');
   const codeBtn = codeForm.querySelector('button');
-  const codeWho = codeStep.querySelector('.welcome-who');
   const codeBad = codeStep.querySelector('.welcome-badcode');
   const codeBadText = codeBad.querySelector('.welcome-badtext');
+  const confirm = w.querySelector('.welcome-confirm');
+  const options = confirm.querySelector('.welcome-options');
   codeBad.querySelector('a').href = smsHref();
+  confirm.hidden = true;
   let pending = null;
 
-  const showCodeStep = (hcode, who) => {
-    pending = hcode;
-    codeWho.textContent = who ? `Welcome, ${who}` : 'Welcome';
-    codeInput.value = '';
-    codeBad.hidden = true;
-    nameStep.hidden = true;
-    miss.hidden = true;
+  const showCode = () => {
+    pending = null;
+    confirm.hidden = true;
     codeStep.hidden = false;
     codeInput.focus();
   };
-  const showNameStep = () => {
-    pending = null;
-    codeStep.hidden = true;
-    nameStep.hidden = false;
-    input.focus();
+  const finish = () => {
+    if (!pending) return;
+    onUnlocked(pending.code, pending.token, pending.household);
   };
-  codeStep.querySelector('.welcome-back a').addEventListener('click', e => { e.preventDefault(); showNameStep(); });
+  const showNames = () => {
+    const names = gateNames(pending.household);
+    if (names.length <= 1) return finish();
+    codeStep.hidden = true;
+    confirm.querySelector('.welcome-q').textContent = 'Is this you?';
+    options.replaceChildren(...names.map(name => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = name;
+      b.addEventListener('click', finish);
+      return b;
+    }));
+    confirm.hidden = false;
+    confirm.querySelector('.welcome-yes').focus();
+  };
+
+  confirm.querySelector('.welcome-yes').addEventListener('click', finish);
+  confirm.querySelector('.welcome-no').addEventListener('click', () => {
+    codeInput.value = '';
+    codeBad.hidden = true;
+    showCode();
+  });
   codeForm.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!pending || !codeInput.value.trim()) return;
+    if (!codeInput.value.trim()) return;
     codeBtn.disabled = true;
     codeBad.hidden = true;
     let r;
-    try { r = await unlockWithCode(pending, codeInput.value); } catch { r = { ok: false, error: true }; }
+    try { r = await unlockWithCode(codeInput.value); } catch { r = { ok: false, error: true }; }
     codeBtn.disabled = false;
-    if (r.ok) return onUnlocked(pending, r.token, r.household);
+    if (r.ok && r.code && r.token && r.household) {
+      pending = r;
+      return showNames();
+    }
     codeBadText.textContent = r.limited ? 'Too many tries. Please wait a little and try again.'
       : r.error ? 'We couldn’t check that just now. Please try again.' : 'That’s not quite right.';
     codeBad.hidden = false;
     codeInput.focus();
     codeInput.select();
   });
-
-  const syncArrow = () => {
-    const needsPick = matches.length > 1 && !selected;
-    submitBtn.disabled = needsPick;
-  };
-
-  const REL = new Set(['aunty','uncle','aunt','dada','atya','tai','mom','dad','mummy','papa','ji','mama']);
-  const surnameOf = household => household.replace(/\s*\(.*\)\s*$/, '').trim();
-  const fullName = (personName, household) => {
-    const parts = personName.trim().split(/\s+/);
-    const given = parts[0];
-    const rest = parts.slice(1).filter(p => {
-      const t = p.toLowerCase().replace(/\./g, '');
-      return t.length > 1 && !REL.has(t);
-    });
-    if (rest.length) return [given, ...rest].join(' ');
-    const sur = surnameOf(household);
-    if (!sur || sur.toLowerCase() === given.toLowerCase() || /&/.test(sur)) return given;
-    return `${given} ${sur}`;
-  };
-
-  const loadIndex = async () => {
-    index ??= await (await fetch('https://wedding-guest-crm.avanti-shubh.workers.dev/welcome/index.json', { cache: 'no-store' })).json();
-    return index;
-  };
-
-  const uniqueHits = hits => {
-    const seen = new Set();
-    const unique = [];
-    for (const p of hits) {
-      if (seen.has(p.household.code)) continue;
-      seen.add(p.household.code);
-      unique.push(p);
-    }
-    return unique;
-  };
-
-  const renderDropdown = unique => {
-    dropdown.replaceChildren(...unique.map(p => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('role', 'option');
-      b.textContent = fullName(p.name, p.household.household);
-      b.dataset.code = p.household.code;
-      if (selected && selected.code === p.household.code) b.classList.add('is-selected');
-      b.addEventListener('click', () => {
-        selected = p.household;
-        input.value = fullName(p.name, p.household.household);
-        dropdown.hidden = true;
-        syncArrow();
-      });
-      return b;
-    }));
-    dropdown.hidden = unique.length === 0;
-  };
-
-  const refresh = async () => {
-    const q = input.value.trim();
-    miss.hidden = true;
-    if (!q) {
-      selected = null;
-      matches = [];
-      dropdown.hidden = true;
-      dropdown.replaceChildren();
-      syncArrow();
-      return;
-    }
-    const data = await loadIndex();
-    const unique = uniqueHits(matchName(q, data));
-    matches = unique;
-    if (selected && !unique.some(p => p.household.code === selected.code)) selected = null;
-    if (unique.length === 1) selected = unique[0].household;
-    if (!unique.length) {
-      dropdown.hidden = true;
-      dropdown.replaceChildren();
-      syncArrow();
-      return;
-    }
-    renderDropdown(unique);
-    syncArrow();
-  };
-
-  input.addEventListener('input', () => { refresh(); });
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    await refresh();
-    const nameFor = hcode => { const p = matches.find(m => m.household.code === hcode); const n = p ? p.name : input.value; return (n || '').trim().split(/\s+/)[0]; };
-    if (selected) return showCodeStep(selected.code, nameFor(selected.code));
-    if (matches.length === 1) return showCodeStep(matches[0].household.code, nameFor(matches[0].household.code));
-    const unique = matches;
-    if (!unique.length) {
-      miss.hidden = false;
-      dropdown.hidden = true;
-      return;
-    }
-    renderDropdown(unique);
-  });
-
-  // A personal ?g= link: skip the name step and ask for that household's code.
-  if (linkCode) {
-    loadIndex().then(data => {
-      const h = data.find(x => x.code === linkCode);
-      if (h) showCodeStep(linkCode, (h.names[0] || '').split(/\s+/)[0]);
-    }).catch(() => {});
-  }
+  codeInput.focus();
 }
 
 // Pages with the welcome screen never restore an old scroll position.
@@ -835,7 +718,7 @@ if (document.querySelector('.welcome') && 'scrollRestoration' in history) histor
     root.classList.remove('gate');
     personalize(household, hcode);
     toTop();
-  }, linkCode);
+  });
 })();
 
 // Back/forward cache can restore a page after the saved code was cleared.
