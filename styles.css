@@ -1790,6 +1790,17 @@ html.amenity-lock body { overflow: hidden; }
   color: #2d1612;
 }
 #story .story-caption span { display: block; }
+#story .story-note {
+  width: 100%;
+  max-width: 25rem;
+  margin: 3.75rem auto 0;
+  font: 400 1.0625rem/1.45 var(--serif);
+  font-style: normal;
+  letter-spacing: normal;
+  text-align: center;
+  text-wrap: pretty;
+  color: #231a14;
+}
 
 @media (max-width: 900px) {
   #story.story { padding: 5rem 1.4rem 4rem; justify-content: flex-start; min-height: 0; }
@@ -1806,6 +1817,7 @@ html.amenity-lock body { overflow: hidden; }
   #story .story-caption { white-space: nowrap; }
   #story .story-caption span { display: inline; }
   #story .story-caption span + span::before { content: " "; }
+  #story .story-note { margin-top: 3rem; }
 }
 
 /* Mobile events: one full-height colored panel, cream art half removed,
