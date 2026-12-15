@@ -470,7 +470,7 @@ h3 {
   font: 400 1.25rem/1 var(--display);
   letter-spacing: .01em;
   text-decoration: none;
-  transition: filter var(--dur-ui) var(--ease);
+  transition: opacity var(--dur-ui) var(--ease);
 }
 
 .btn:hover, .btn:focus-visible { opacity: .65; }
@@ -2075,6 +2075,9 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
 
 /* Travel: Welcome Dinner light blue */
 #travel.band-tan { background: #9ab0b2; }
+/* Flight button: same dark ink as the weather line instead of the olive outline, which clashed with the blue */
+#travel .btn-dark { color: #2d1612; border-color: rgb(45 22 18 / .7); }
+#travel .btn-dark:focus-visible { outline: 2px solid #2d1612; outline-offset: 4px; }
 
 /* Early April: one quiet line under the flight button */
 #travel .weather {
@@ -2651,6 +2654,15 @@ body.home #rsvp-cta {
     scroll-snap-align: none;
   }
   body.home #story { scroll-snap-align: none; }
+  /* The title and the note under it get their own stop. Before, the page jumped from the boat photo
+     straight to the first timeline photo, and the note was always cut off at one edge or the other. */
+  body.home #story .story-title {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    scroll-margin-top: 1.5rem;
+  }
+  /* the first photo is already fully in view at that stop, so it doesn't need a stop of its own */
+  body.home #story .story-item:first-child { scroll-snap-align: none; }
   body.home #story .story-item {
     scroll-snap-align: center;
     scroll-snap-stop: normal;
