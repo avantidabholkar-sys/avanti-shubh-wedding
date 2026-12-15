@@ -1352,3 +1352,104 @@ function initDressBoards() {
 }
 
 initDressBoards();
+
+
+// Down arrow (home page): one tap glides to the top of the next panel. Hidden on the last panel,
+// behind the welcome screen, and whenever it would sit on top of text, a photo caption or a button.
+(() => {
+  if (!document.body.classList.contains('home')) return;
+  const PANELS = '.mock-hero, section.welcome-panel, .wedding-intro, .event-panel, .photo-band, #story, #travel, #stay, #threes, #registry, #rsvp-cta';
+  const PHONE = matchMedia('(max-width: 900px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'scroll-cue';
+  btn.setAttribute('aria-label', 'Scroll to the next section');
+  btn.innerHTML = '<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l12 11 12-11"/></svg>';
+  btn._lift = 0;
+  document.body.appendChild(btn);
+
+  // Panel tops, plus each timeline photo on phones (the timeline is several screens tall there).
+  const stops = () => {
+    const list = [...document.querySelectorAll(PANELS)];
+    if (PHONE.matches) list.push(...document.querySelectorAll('#story .story-title, #story .story-item'));
+    return list
+      .filter(el => el.offsetHeight > 0)
+      .map(el => Math.round(el.getBoundingClientRect().top + scrollY - (el.matches('.story-item, .story-title') ? 24 : 0)))
+      .sort((a, b) => a - b);
+  };
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  const nextStop = () => {
+    const y = scrollY;
+    // Stops closer than a quarter of a screen (a small heading strip above its panel) are passed over.
+    const next = stops().find(t => t > y + Math.max(8, innerHeight * 0.25));
+    if (next == null || y >= maxY() - 8) return null;
+    // A panel taller than the screen: step one screen at a time rather than skipping its middle.
+    const far = next - y > innerHeight * 1.25;
+    return Math.min(far ? y + Math.round(innerHeight * 0.9) : next, maxY());
+  };
+
+  const BLOCKERS = 'p, h1, h2, h3, figcaption, time, a, button:not(.scroll-cue), input, select, textarea, label, .btn, .story-caption, .weather, .mock-hero-meta';
+  // What colour is behind a point: photos read as dark; otherwise the first solid background.
+  const toneAt = (x, y) => {
+    const hit = document.elementsFromPoint(x, y).find(e => e !== btn && !btn.contains(e) && !e.closest('.status-cap, .nav'));
+    if (!hit) return { dark: false, blue: false };
+    if (hit.closest('img, picture, .mock-hero, .photo-band')) return { dark: true, blue: false };
+    let el = hit;
+    while (el && el !== document.documentElement) {
+      const m = (getComputedStyle(el).backgroundColor || '').match(/[\d.]+/g);
+      if (m && m.length >= 3 && (m.length === 3 || +m[3] > 0.99)) {
+        const dark = navIsDark(+m[0], +m[1], +m[2]);
+        return { dark, blue: !dark && !!hit.closest('#travel') };
+      }
+      el = el.parentElement;
+    }
+    return { dark: false, blue: false };
+  };
+  const hero = document.querySelector('.mock-hero');
+  const heroMeta = document.querySelector('.mock-hero-meta');
+  let frame = 0;
+  const paint = () => {
+    frame = 0;
+    if (document.documentElement.classList.contains('gate')) { btn.classList.remove('is-shown'); return; }
+    // On the hero the date line sits at the very bottom, so the arrow rests just above it.
+    // Layout box without the transform (offsetTop ignores it), so a lift still gliding doesn't skew the checks.
+    const baseTop = btn.offsetTop, baseLeft = btn.offsetLeft, size = btn.offsetWidth;
+    let lift = 0;
+    if (hero && heroMeta && hero.getBoundingClientRect().bottom >= innerHeight - 2) {
+      lift = Math.max(0, Math.round(baseTop + size - heroMeta.getBoundingClientRect().top + 6));
+    }
+    if (lift !== btn._lift) { btn._lift = lift; btn.style.setProperty('--cue-lift', -lift + 'px'); }
+    const r0 = { left: baseLeft, right: baseLeft + size, top: baseTop - lift, bottom: baseTop - lift + size };
+    const r = { left: r0.left + 4, right: r0.right - 4, top: r0.top + 4, bottom: r0.bottom - 4 };
+    // Never sit on top of text or a button: hide while anything readable is under it.
+    let covered = false;
+    for (const el of document.querySelectorAll(BLOCKERS)) {
+      if (el.closest('.nav, .dress-modal, .amenity-modal, .welcome, .scroll-cue')) continue;
+      const b = el.getBoundingClientRect();
+      if (!b.width || b.bottom < r.top || b.top > r.bottom || b.right < r.left || b.left > r.right) continue;
+      covered = true;
+      break;
+    }
+    btn.classList.toggle('is-shown', !covered && nextStop() != null);
+    // Colour: sample both sides; where two panels meet (desktop split panels) use the light chip.
+    const cy = (r0.top + r0.bottom) / 2, cx = (r0.left + r0.right) / 2;
+    const L = toneAt(cx - 16, cy), R = toneAt(cx + 16, cy);
+    const split = L.dark !== R.dark;
+    btn.classList.toggle('cue-split', split);
+    btn.classList.toggle('cue-on-dark', !split && L.dark);
+    btn.classList.toggle('cue-on-blue', !split && (L.blue || R.blue));
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+
+  btn.addEventListener('click', () => {
+    const to = nextStop();
+    if (to == null) return;
+    window.scrollTo({ top: to, behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule, { passive: true });
+  addEventListener('load', schedule);
+  new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  schedule();
+})();

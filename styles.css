@@ -2162,15 +2162,10 @@ body:not(.home) #faq details:first-child summary { margin-top: 0; }
 }
 
 /* Main page: settle on each full-screen panel while scrolling */
-html:has(body.home) {
-  scroll-snap-type: y mandatory;
-}
-/* Desktop: snapping pulled short wheel/trackpad scrolls back to the panel you were on (a single
-   mouse-wheel click did nothing) and jerked between the top and bottom of panels taller than the
-   window. Desktop scrolls freely; phones keep the one-panel-per-swipe snap. */
-@media (min-width: 901px) {
-  html:has(body.home) { scroll-snap-type: none; }
-}
+/* No scroll snapping anywhere (Dec 15, 2026): it pulled the page back against the reader's scroll and
+   made the motion feel awkward. The down arrow (.scroll-cue) steps to the next panel instead.
+   The snap-align rules below are kept but do nothing while snap-type is none. */
+html:has(body.home) { scroll-snap-type: none; }
 body.home .mock-hero,
 body.home section.welcome-panel,
 body.home .event-panel,
@@ -3347,4 +3342,57 @@ html.gate-leaving .welcome { opacity: 0; transition: opacity var(--dur-move) var
 
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-ui: 1ms; --dur-move: 1ms; --dur-reveal: 1ms; }
+}
+
+
+/* ===== Down arrow (home page) =====
+   Fixed at the bottom centre; a tap glides to the next panel. Colour follows the band under it, like the nav.
+   site.js adds .is-shown and .cue-on-dark / .cue-on-blue. */
+.scroll-cue {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  margin: 0 0 0 -24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(250 246 239 / .5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  cursor: pointer;
+  transform: translateY(var(--cue-lift, 0px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-move) var(--ease), visibility 0s linear var(--dur-move), color var(--dur-move) var(--ease), background-color var(--dur-move) var(--ease), transform var(--dur-reveal) var(--ease);
+}
+.scroll-cue.is-shown {
+  opacity: .9;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--dur-move) var(--ease), visibility 0s, color var(--dur-move) var(--ease), background-color var(--dur-move) var(--ease), transform var(--dur-reveal) var(--ease);
+}
+.scroll-cue.is-shown:hover { opacity: 1; }
+.scroll-cue.cue-on-dark { color: #ece6d6; background: rgb(20 18 14 / .28); }
+.scroll-cue.cue-on-blue { color: #2d1612; background: rgb(250 246 239 / .35); }
+.scroll-cue.cue-split { color: var(--ink); background: rgb(250 246 239 / .82); }
+.scroll-cue:focus-visible { outline: 1.5px solid currentColor; outline-offset: -2px; }
+.scroll-cue svg { width: 26px; height: 14px; animation: cue-bob 4.8s var(--ease) 2s infinite; }
+@keyframes cue-bob {
+  0%, 76%, 100% { transform: translateY(0); }
+  86% { transform: translateY(4px); }
+}
+html.gate .scroll-cue,
+html.dress-lock .scroll-cue,
+html.amenity-lock .scroll-cue,
+.nav.open ~ .scroll-cue { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue svg { animation: none; }
 }
