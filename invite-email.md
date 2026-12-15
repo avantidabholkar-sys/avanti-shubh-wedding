@@ -16,7 +16,7 @@ We made you your own corner of our wedding website, with the events you're invit
 
 {{link}}
 
-Kindly reply by [[February 1, 2027]] (the RSVP is on the site).
+Kindly reply by [[January 30, 2027]] (the RSVP is on the site).
 
 With love,
 Avanti & Shubh
