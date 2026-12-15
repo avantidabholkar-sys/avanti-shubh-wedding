@@ -4,7 +4,7 @@ Merge tags come from the **Guests** tab of the guest-list Sheet: `{{household}}`
 
 ## Subject
 
-{{household}}, you're invited — Avanti & Shubh, April 2–4, 2027
+You're invited — Avanti & Shubh, April 2–4, 2027
 
 ## Body
 
