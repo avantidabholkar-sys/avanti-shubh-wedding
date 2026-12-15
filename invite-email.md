@@ -13,7 +13,9 @@ Hi {{household}},
 We're getting married in Riviera Maya, April 2–4, 2027, and we'd love for you to be there!
 
 Website: avantishubh.com
-Your code: {{code}} (just for you, please don't share)
+Your code: {{code}}
+
+This code is just for you, so please don't share it.
 
 RSVP by January 30.
 
