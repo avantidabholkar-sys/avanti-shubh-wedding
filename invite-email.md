@@ -10,15 +10,12 @@ You're invited! Avanti & Shubh, April 2–4, 2027
 
 Hi {{household}},
 
-We're getting married at the St. Regis Kanai in Riviera Maya, April 2–4, 2027, and we'd love for you to be there!
+We're getting married in Riviera Maya, April 2–4, 2027, and we'd love for you to be there!
 
-Here's your link with your events and all the trip details:
+Your link: {{link}}
+Your code: {{code}} (just for you, please don't share)
 
-{{link}}
-
-Your code is {{code}}. It's just for you, so please don't share it.
-
-RSVP on the site by January 30.
+RSVP by January 30.
 
 Love,
 Avanti & Shubh
