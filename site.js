@@ -132,28 +132,39 @@ if (nav) {
   // (scroll-spy, nav colour sampling), then the class writes. Before, three separate scroll
   // listeners each read and wrote layout on every scroll event, which stutters on iPhone.
   let navFrame = 0;
-  let lastY = scrollY;
+  // Slide the bar off while scrolling down; bring it back on the way up.
+  // Stay visible at the top, and while the phone menu is open (a transform
+  // would also pull the fixed menu off screen).
+  // The decision is made against where the page last came to rest, not frame to frame:
+  // a short drag that the panel snapping pulls back no longer flicks the bar out and in.
+  let restY = scrollY, restHidden = false, restTimer = 0;
+  const setHidden = hide => {
+    if (nav.classList.contains('nav-hidden') === hide) return; // no write when nothing changes
+    nav.classList.toggle('nav-hidden', hide);
+    paintCap(); // re-sample at once: the nav state decides which colour the strip takes
+  };
+  const pinned = y => nav.classList.contains('open') || y < 8;
+  const settle = () => {
+    restTimer = 0;
+    const y = scrollY, d = y - restY;
+    if (pinned(y)) setHidden(false);
+    else if (d > 8) setHidden(true);
+    else if (d < -8) setHidden(false);
+    else setHidden(restHidden);
+    restY = y;
+    restHidden = nav.classList.contains('nav-hidden');
+  };
   const frame = () => {
     navFrame = 0;
     const current = spyRead();
     paintNav();
     paintCap();
     spyApply(current);
-    // Slide the bar off while scrolling down; bring it back on the way up.
-    // Stay visible at the top, and while the phone menu is open (a transform
-    // would also pull the fixed menu off screen).
-    const y = scrollY;
-    const dy = y - lastY;
-    let hide;
-    if (nav.classList.contains('open') || y < 8) hide = false;
-    else if (dy > 8) hide = true;
-    else if (dy < -8) hide = false;
-    else return;
-    if (nav.classList.contains('nav-hidden') !== hide) {
-      nav.classList.toggle('nav-hidden', hide); // no write when nothing changes
-      paintCap(); // re-sample at once: the nav state decides which colour the strip takes
-    }
-    lastY = y;
+    const y = scrollY, d = y - restY;
+    if (pinned(y)) setHidden(false);
+    else if (d > 120) setHidden(true);   // clearly reading on: move it out of the way now
+    else if (d < -120) setHidden(false); // clearly heading back up: bring it back now
+    if (y !== restY || restTimer) { clearTimeout(restTimer); restTimer = setTimeout(settle, 160); }
   };
   const scheduleNav = () => {
     if (navFrame) return;
@@ -754,6 +765,24 @@ function gate(onUnlocked) {
   codeInput.focus();
 }
 
+// Hero photo: hold it at opacity 0 only while it is still downloading, then fade it in once decoded.
+(() => {
+  const el = document.querySelector('.mock-hero-photo');
+  if (!el) return;
+  const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(el).backgroundImage);
+  if (!m) return;
+  const img = new Image();
+  img.src = m[1];
+  if (img.complete) return;
+  const hero = el.closest('.mock-hero');
+  hero.classList.add('hero-wait');
+  let done = false;
+  const show = () => { if (done) return; done = true; requestAnimationFrame(() => hero.classList.remove('hero-wait')); };
+  img.addEventListener('load', () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(show), { once: true });
+  img.addEventListener('error', show, { once: true });
+  setTimeout(show, 4000); // never leave the hero dark
+})();
+
 // Pages with the welcome screen never restore an old scroll position.
 function toTop() {
   const html = document.documentElement;
@@ -810,9 +839,14 @@ function tidyAddress(dropSearch) {
     localStorage.setItem('gt', token);
     tidyAddress(true);
     // Clicking through the welcome screen always lands at the top, on the hero (no #section jump).
-    root.classList.remove('gate');
     personalize(household, hcode);
+    // Fade the welcome screen away over the page instead of cutting to it.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveal = () => { root.classList.remove('gate', 'gate-leaving'); toTop(); };
+    if (reduce) { reveal(); return; }
     toTop();
+    root.classList.add('gate-leaving');
+    setTimeout(reveal, 400);
   });
 })();
 
@@ -1073,6 +1107,14 @@ async function sendRsvpPhotos(rsvp, onProgress) {
 
 // One cream modal for every schedule dress code. The link under each event points here by data-dress.
 // Wear is girls/guys/note. Skip is avoid. Headings are Wear and Skip; the marks stay muted.
+// Pixel sizes of the board images (desktop d, phone m), so the pop-up reserves their space.
+const DRESS_SIZES = {
+  welcome: { d: [1280, 460], m: [864, 1152] },
+  ceremony: { d: [1280, 454], m: [864, 1152] },
+  reception: { d: [1280, 534], m: [864, 1152] },
+  afterparty: { d: [1280, 502], m: [789, 1068] },
+  brunch: { d: [1280, 662], m: [864, 1152] },
+};
 const DRESS_BOARDS = [
   {
     id: 'welcome',
@@ -1248,6 +1290,16 @@ function initDressBoards() {
     const desktopV = board.id === 'afterparty' ? '?v=1' : board.id === 'brunch' ? '?v=5' : board.id === 'welcome' ? '?v=8' : board.id === 'reception' ? '?v=7' : '?v=6';
     source.srcset = `images/dress-code/${board.id}-mobile.jpg${mobileV}`;
     const img = document.createElement('img');
+    // Real sizes, so the card keeps its height while the picture loads (no jump under the photo).
+    const size = DRESS_SIZES[board.id];
+    if (size) {
+      [source.width, source.height] = size.m;
+      [img.width, img.height] = size.d;
+    }
+    img.className = 'is-loading';
+    const shown = () => requestAnimationFrame(() => img.classList.remove('is-loading'));
+    img.addEventListener('load', () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(shown), { once: true });
+    img.addEventListener('error', shown, { once: true });
     img.src = `images/dress-code/${board.id}-desktop.jpg${desktopV}`;
     img.alt = board.alt;
     pic.append(source, img);
@@ -1257,6 +1309,7 @@ function initDressBoards() {
   function open(id, trigger) {
     const board = DRESS_BOARDS.find(d => d.id === id);
     if (!board) return;
+    if (closing) { clearTimeout(closing); closing = 0; dlg.classList.remove('is-closing'); }
     last = trigger || document.activeElement;
     fill(board);
     dlg.hidden = false;
@@ -1265,11 +1318,19 @@ function initDressBoards() {
     closeBtn.focus();
   }
 
+  let closing = 0;
   function close() {
-    if (dlg.hidden) return;
-    dlg.hidden = true;
-    document.documentElement.classList.remove('dress-lock');
-    if (last && last.focus) last.focus();
+    if (dlg.hidden || closing) return;
+    const done = () => {
+      closing = 0;
+      dlg.classList.remove('is-closing');
+      dlg.hidden = true;
+      document.documentElement.classList.remove('dress-lock');
+      if (last && last.focus) last.focus();
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+    dlg.classList.add('is-closing');
+    closing = setTimeout(done, 200);
   }
 
   links.forEach(a => a.addEventListener('click', e => {
