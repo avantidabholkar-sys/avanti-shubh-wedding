@@ -13,7 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=145">
+  <link rel="preload" as="image" href="images/bands/hands-reaching.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=148">
   <link rel="stylesheet" href="threes.css?v=11">
   <link rel="stylesheet" href="home-photo-mockup.css?v=6">
   <!-- decide before first paint: the Welcome gate shows until this device has a household code -->
@@ -1293,15 +1294,25 @@
     return Array.prototype.filter.call(dlg.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])'), function (el) { return !el.disabled; });
   }
   function open() {
+    if (closing) { clearTimeout(closing); closing = 0; dlg.classList.remove('is-closing'); }
     last = document.activeElement;
     dlg.hidden = false;
     document.documentElement.classList.add('amenity-lock');
     closeBtn.focus();
   }
+  var closing = 0;
   function close() {
-    dlg.hidden = true;
-    document.documentElement.classList.remove('amenity-lock');
-    if (last && last.focus) last.focus();
+    if (dlg.hidden || closing) return;
+    function done() {
+      closing = 0;
+      dlg.classList.remove('is-closing');
+      dlg.hidden = true;
+      document.documentElement.classList.remove('amenity-lock');
+      if (last && last.focus) last.focus();
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+    dlg.classList.add('is-closing');
+    closing = setTimeout(done, 200);
   }
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
@@ -1318,6 +1329,6 @@
   });
 })();
 </script>
-<script src="site.js?v=62"></script>
+<script src="site.js?v=64"></script>
 </body>
 </html>
