@@ -8,7 +8,7 @@ You're invited! Avanti & Shubh, April 2–4, 2027
 
 ## Body
 
-¡Hola {{household}}!
+¡Hola {{household}}s!
 
 We're getting married in Riviera Maya, April 2–4, 2027, and we'd love for you to be there!
 
