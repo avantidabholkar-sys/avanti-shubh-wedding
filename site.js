@@ -1121,7 +1121,7 @@ const DRESS_BOARDS = [
     event: 'Welcome Dinner',
     code: 'Beachy Cocktail Attire',
     temp: 'Evenings around 75°F',
-    girls: 'Flowy midi or maxi, a skirt, or a two-piece set.',
+    girls: 'Flowy midi or maxi, a skirt, a two-piece set, or a light saree.',
     guys: 'Linen or a light button-down with relaxed pants.',
     note: 'Barefoot, or sandals you can slip off.',
     avoid: ['Heavy lehengas or long sleeves', 'Shoes on the sand', 'Black tie', 'Head-to-toe black', 'White, for women'],
