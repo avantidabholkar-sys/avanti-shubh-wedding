@@ -666,7 +666,7 @@ async function saveHouseholdRsvp(rsvp) {
   return res.json();
 }
 
-// Personal pages. The two-word code from the guest's email unlocks one household. Names come back
+// Personal pages. The code word from the guest's email unlocks one household. Names come back
 // from the worker with that check, and this device remembers the token. A ?g= link opens the same
 // door and does not include anyone's name.
 const EVENT_PILLS = { welcome: 'Welcome Dinner', ceremony: 'Baraat & Ceremony', reception: 'Cocktails & Dinner', afterparty: 'After Party' };
@@ -719,7 +719,7 @@ function personalize(g, code) {
   if (g.rsvp && g.rsvp.submitted) markRsvpDone();
 }
 
-// Guests type the two-word code from their email. The worker checks it and returns that household only.
+// Guests type the code word from their email. The worker checks it and returns that household only.
 const WELCOME_API = 'https://wedding-guest-crm.avanti-shubh.workers.dev';
 const SMS_NUMBER = '+16095582901'; // "Can't find your code? Text Avanti" (Avanti's number from the guest list)
 const smsHref = () => `sms:${SMS_NUMBER}`;
