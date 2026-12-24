@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Avanti &amp; Shubh</title>
+  <meta property="og:image" content="https://avantishubh.com/images/og-couple-20261224.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://avantishubh.com/images/og-couple-20261224.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Rooms at The St. Regis Kanai Resort, Riviera Maya, for Avanti and Shubh’s wedding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=150">
+  <link rel="stylesheet" href="rooms.css?v=17">
+  <script>(function(){try{if(!localStorage.getItem("g")||!localStorage.getItem("gt")){document.documentElement.classList.add("pw-lock");var u=new URLSearchParams(location.search).get("g");location.replace("/"+(u?"?g="+encodeURIComponent(u):""))}}catch(e){location.replace("/")}})();</script>
+</head>
+<body class="rooms-page">
+
+<nav class="nav" aria-label="Site">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <svg class="ico-open" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
+    <svg class="ico-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l18 18M19 1L1 19"/></svg>
+  </button>
+  <div class="nav-links" id="menu">
+  <a class="nav-home" href="/#top">Home</a>
+  <a href="/#events">Schedule</a>
+  <a href="/#story">Our Story</a>
+  <a href="/#travel">Travel</a>
+  <a href="/#stay" aria-current="page">Stay</a>
+  <a class="nav-faq" href="faq.html">FAQ</a>
+  </div>
+  <a class="nav-rsvp" href="rsvp.html">RSVP</a>
+</nav>
+
+<main class="rooms-main">
+  <p class="rooms-back"><a href="/#stay"><span aria-hidden="true">←</span> Back to Stay</a></p>
+  <header class="rooms-head">
+    <p class="eyebrow">The St. Regis Kanai</p>
+    <h1>Rooms</h1>
+    <p class="rooms-intro">We got special rates for our wedding, so make sure to book through this site by March&nbsp;1,&nbsp;2027. Rates are per night before tax and include breakfast for two.</p>
+  </header>
+
+  <div class="rooms-grid" id="rooms-grid"><!-- filled by rooms.js --></div>
+
+</main>
+
+<!-- Room detail -->
+<div class="room-modal" id="room-modal" hidden role="dialog" aria-modal="true" aria-labelledby="room-modal-title">
+  <div class="room-modal-card" role="document">
+    <button type="button" class="room-modal-close" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l18 18M19 1L1 19"/></svg>
+    </button>
+
+    <div class="room-modal-scroll" id="room-modal-scroll">
+      <div class="room-gallery" aria-roledescription="carousel">
+        <div class="room-gallery-track" id="room-gallery-track"></div>
+        <button type="button" class="room-gallery-nav prev" aria-label="Previous photo">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12.5 3.5L6 10l6.5 6.5"/></svg>
+        </button>
+        <button type="button" class="room-gallery-nav next" aria-label="Next photo">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 3.5L14 10l-6.5 6.5"/></svg>
+        </button>
+        <p class="room-gallery-cap" id="room-gallery-cap"></p>
+        <p class="room-gallery-count" id="room-gallery-count" aria-live="polite"></p>
+      </div>
+
+      <div class="room-sheet">
+        <header class="room-sheet-head">
+          <h2 class="room-modal-title" id="room-modal-title"></h2>
+          <p class="room-specs" id="room-specs"></p>
+        </header>
+
+        <div class="room-sheet-cols">
+          <div class="room-sheet-main">
+            <ul class="room-highlights" id="room-highlights"></ul>
+
+            <hr class="room-rule">
+
+            <section class="room-offers">
+              <h3 class="room-section-title">What this room offers</h3>
+              <ul class="room-amenities" id="room-amenities"></ul>
+              <div class="room-amenities-more" id="room-amenities-more" hidden>
+                <p class="room-more-label">More details</p>
+                <ul class="room-amenities" id="room-amenities-extra"></ul>
+              </div>
+              <button type="button" class="room-more-toggle" id="room-more-toggle" aria-expanded="false" aria-controls="room-amenities-more">Show all amenities</button>
+            </section>
+          </div>
+
+          <aside class="room-book-card" aria-label="Booking">
+            <p class="room-book-price"><span id="room-modal-rate"></span> <small>/ night</small></p>
+            <p class="room-book-note">Before tax · Breakfast for two included</p>
+            <ul class="room-book-dates">
+              <li>Book by March 1, 2027</li>
+              <li>Free cancellation before Feb 8, 2027</li>
+            </ul>
+            <div class="room-book">
+              <a class="btn room-book-btn" id="room-book-btn" href="#" target="_blank" rel="noopener">Book now</a>
+              <span class="btn room-book-btn is-soon" id="room-book-soon-btn" aria-disabled="true" hidden>Book now</span>
+              <p class="room-book-soon" id="room-book-soon" hidden>Booking link coming soon</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-book-bar">
+      <div class="room-book-bar-price">
+        <p class="room-book-price"><span id="room-bar-rate"></span> <small>/ night</small></p>
+        <p class="room-book-note">Before tax · Breakfast included</p>
+      </div>
+      <div class="room-book-bar-action">
+        <a class="btn room-book-btn" id="room-bar-book-btn" href="#" target="_blank" rel="noopener">Book now</a>
+        <span class="btn room-book-btn is-soon" id="room-bar-soon-btn" aria-disabled="true" hidden>Book now</span>
+        <p class="room-book-soon" id="room-bar-soon" hidden>Booking link coming soon</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="rooms.js?v=5"></script>
+<script src="site.js?v=67"></script>
+</body>
+</html>
