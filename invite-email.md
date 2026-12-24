@@ -17,7 +17,7 @@ Your code: {{code}}
 
 This code is just for you, so please don't share it.
 
-RSVP by February 19.
+RSVP by January 31.
 
 Love,
 Avanti & Shubh
