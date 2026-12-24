@@ -308,7 +308,7 @@ const ROOMS = [
       } else {
         book.hidden = true;
         soonBtn.hidden = false;
-        soon.hidden = false;
+        soon.hidden = true;
       }
     });
 
