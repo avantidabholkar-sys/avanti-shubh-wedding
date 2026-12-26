@@ -1132,7 +1132,7 @@ const DRESS_BOARDS = [
     event: 'Baraat & Ceremony',
     code: 'Indian formal',
     temp: 'Highs around 83°F',
-    girls: 'Lehenga, saree, or sharara. Sleeveless, short sleeves, or strapless.',
+    girls: 'Lehenga, saree, or sharara. Skip long sleeves because of the heat.',
     guys: 'Kurta with a Nehru jacket or bandhgala.',
     avoid: ['Heavy velvet (it\'s hot)', 'Thin heels (it\'s a garden path)', 'Head-to-toe black', 'Neon', 'White, for women'],
     alt: 'Baraat and Ceremony mood board of lehengas, sarees, kurtas, and Nehru jackets.',
@@ -1142,7 +1142,7 @@ const DRESS_BOARDS = [
     event: 'Cocktails & Dinner',
     code: 'Black tie optional',
     temp: 'Evenings around 75°F',
-    girls: 'Floor-length gown or saree-gown. Sleeveless or strapless.',
+    girls: 'Floor-length gown or saree-gown. Skip long sleeves because of the heat.',
     guys: 'Suit, tux, or a formal Indo-Western jacket.',
     avoid: ['Heavy velvet', 'Head-to-toe white', 'Black, for women'],
     alt: 'Cocktails and Dinner mood board of floor-length gowns, saree-gowns, suits, and tuxedos.',
@@ -1185,7 +1185,7 @@ console.assert(
   && dressBoard('brunch').avoid.join('|') === 'Formal or heavily embroidered outfits|Suits|Heels (they slip on the deck)'
   && dressBoard('afterparty').avoid.join('|') === 'Anything heavy'
   && !/thin heels|velvet/i.test(dressStyle(dressBoard('ceremony')))
-  && !/short dresses|long sleeves|velvet/i.test(dressStyle(dressBoard('reception')))
+  && !/short dresses|velvet/i.test(dressStyle(dressBoard('reception')))
   && DRESS_BOARDS.every(d => d.girls && d.guys && d.avoid.length && d.avoid.every(s => !/^(no|not)\b/i.test(s)) && !d.wear && !d.skip && !d.warn && !d.note?.includes('No ') && !DRESS_STYLE_COLOR.test(dressStyle(d)))
   && DRESS_BOARDS.every(d => !/\u2014|\bkindly\b|\b(think|opt for|embrace|elevat\w*|effortless|festive|vibrant)\b/i.test(JSON.stringify(d)))
   && dressBoard('reception').avoid.some(s => /black/i.test(s) && /women/i.test(s))
