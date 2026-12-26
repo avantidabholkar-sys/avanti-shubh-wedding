@@ -13,7 +13,7 @@ const ROOMS = [
     highlights: [
       ["terrace", "Private ocean-view terrace", "Your own terrace with ocean views"],
       ["butler", "St. Regis Butler service", "Signature personalized service throughout your stay"],
-      ["breakfast", "Breakfast for two included", "Daily breakfast for two with our wedding block"],
+      ["breakfast", "Breakfast included", "Daily breakfast with our wedding block"],
       ["bath", "Marble bath", "Separate bathtub and shower, with double vanities"],
     ],
     amenities: [["terrace", "Ocean view terrace"], ["ac", "Air-conditioned"], ["bath", "Marble bathroom"], ["tub", "Separate bathtub and shower"], ["service", "24-hour room service"], ["minibar", "Minibar"], ["coffee", "Coffee/tea maker"], ["wifi", "Complimentary Wi-Fi"]],
@@ -43,7 +43,7 @@ const ROOMS = [
     highlights: [
       ["terrace", "Private ocean-view terrace", "Your own terrace with ocean views"],
       ["butler", "St. Regis Butler service", "Signature personalized service throughout your stay"],
-      ["breakfast", "Breakfast for two included", "Daily breakfast for two with our wedding block"],
+      ["breakfast", "Breakfast included", "Daily breakfast with our wedding block"],
       ["bath", "Marble bath with whirlpool tub", "Separate bathtub and shower, with double vanities"],
     ],
     amenities: [["terrace", "Ocean view terrace"], ["ac", "Air-conditioned"], ["bath", "Marble bathroom"], ["tub", "Whirlpool tub"], ["service", "24-hour room service"], ["minibar", "Minibar"], ["coffee", "Coffee/tea maker"], ["wifi", "Complimentary Wi-Fi"]],
@@ -73,7 +73,7 @@ const ROOMS = [
     highlights: [
       ["pool", "Private plunge pool", "Your own plunge pool on the terrace"],
       ["butler", "St. Regis Butler service", "Signature personalized service throughout your stay"],
-      ["breakfast", "Breakfast for two included", "Daily breakfast for two with our wedding block"],
+      ["breakfast", "Breakfast included", "Daily breakfast with our wedding block"],
       ["bath", "Marble bath", "Separate bathtub and shower, with double vanities"],
     ],
     amenities: [["pool", "Private plunge pool"], ["terrace", "Terrace"], ["ac", "Air-conditioned"], ["bath", "Marble bathroom"], ["tub", "Separate bathtub and shower"], ["service", "24-hour room service"], ["minibar", "Minibar"], ["wifi", "Complimentary Wi-Fi"]],
@@ -103,7 +103,7 @@ const ROOMS = [
     highlights: [
       ["pool", "Private plunge pool", "Your own plunge pool on the terrace"],
       ["butler", "St. Regis Butler service", "Signature personalized service throughout your stay"],
-      ["breakfast", "Breakfast for two included", "Daily breakfast for two with our wedding block"],
+      ["breakfast", "Breakfast included", "Daily breakfast with our wedding block"],
       ["bath", "Marble bath", "Separate bathtub and shower, with double vanities"],
     ],
     amenities: [["pool", "Private plunge pool"], ["terrace", "Terrace"], ["ac", "Air-conditioned"], ["bath", "Marble bathroom"], ["tub", "Separate bathtub and shower"], ["service", "24-hour room service"], ["minibar", "Minibar"], ["wifi", "Complimentary Wi-Fi"]],
