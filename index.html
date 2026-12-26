@@ -863,7 +863,6 @@
       <h3>St. Regis Kanai</h3>
       <div class="stay-actions">
         <a class="btn btn-dark stay-book" href="rooms.html">Book your room</a>
-        <button type="button" class="btn btn-dark stay-all" id="show-amenities">View amenities</button>
       </div>
     </div>
   </section>
@@ -1318,7 +1317,7 @@
     dlg.classList.add('is-closing');
     closing = setTimeout(done, 200);
   }
-  openBtn.addEventListener('click', open);
+  if (openBtn) openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
   document.addEventListener('keydown', function (e) {
