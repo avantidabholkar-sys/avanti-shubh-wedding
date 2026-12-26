@@ -12,7 +12,7 @@ const ROOMS = [
     specs: ["1 King", "592 sq ft", "Up to 2 adults", "Ocean view"],
     highlights: [
       ["terrace", "Private ocean-view terrace", "Your own terrace with ocean views"],
-      ["butler", "St. Regis Butler service", "Signature personalized service throughout your stay"],
+      ["butler", "Butler service", "Ask for pressing & ironing, morning coffee or tea, unpacking, and more"],
       ["breakfast", "Breakfast included", "Daily breakfast with our wedding block"],
       ["bath", "Marble bath", "Separate bathtub and shower, with double vanities"],
     ],
@@ -28,7 +28,7 @@ const ROOMS = [
       ["Room features", ["Air-conditioned", "Ocean view terrace", "Connecting rooms available (some rooms)"]],
       ["Bath", ["Marble bathroom", "Separate bathtub and shower", "Double vanities", "Lighted makeup mirror", "Robes and slippers"]],
       ["In the room", ["24-hour room service", "Minibar", "Coffee/tea maker", "Complimentary bottled water", "Complimentary Wi-Fi", "In-room safe"]],
-      ["Service", ["St. Regis Butler service"]],
+      ["Service", ["Butler service (ironing, morning coffee & tea, unpacking)"]],
     ],
     photos: [
       ["images/rooms/deluxe-king-1.jpg", "Bedroom"],
@@ -42,7 +42,7 @@ const ROOMS = [
     specs: ["2 Queen", "592 sq ft", "Up to 3 adults (or 2 + 2 kids)", "Ocean view"],
     highlights: [
       ["terrace", "Private ocean-view terrace", "Your own terrace with ocean views"],
-      ["butler", "St. Regis Butler service", "Signature personalized service throughout your stay"],
+      ["butler", "Butler service", "Ask for pressing & ironing, morning coffee or tea, unpacking, and more"],
       ["breakfast", "Breakfast included", "Daily breakfast with our wedding block"],
       ["bath", "Marble bath with whirlpool tub", "Separate bathtub and shower, with double vanities"],
     ],
@@ -58,7 +58,7 @@ const ROOMS = [
       ["Room features", ["Air-conditioned", "Ocean view terrace", "Connecting rooms available (some rooms)"]],
       ["Bath", ["Marble bathroom", "Separate bathtub and shower", "Whirlpool tub", "Double vanities", "Robes and slippers"]],
       ["In the room", ["24-hour room service", "Minibar", "Coffee/tea maker", "Complimentary bottled water", "Complimentary Wi-Fi", "In-room safe"]],
-      ["Service", ["St. Regis Butler service"]],
+      ["Service", ["Butler service (ironing, morning coffee & tea, unpacking)"]],
     ],
     photos: [
       ["images/rooms/deluxe-two-queen-1.jpg", "Bedroom"],
@@ -72,7 +72,7 @@ const ROOMS = [
     specs: ["1 King", "592 sq ft", "Up to 2 adults", "Ocean view"],
     highlights: [
       ["pool", "Private plunge pool", "Your own plunge pool on the terrace"],
-      ["butler", "St. Regis Butler service", "Signature personalized service throughout your stay"],
+      ["butler", "Butler service", "Ask for pressing & ironing, morning coffee or tea, unpacking, and more"],
       ["breakfast", "Breakfast included", "Daily breakfast with our wedding block"],
       ["bath", "Marble bath", "Separate bathtub and shower, with double vanities"],
     ],
@@ -88,7 +88,7 @@ const ROOMS = [
       ["Room features", ["Air-conditioned", "Private plunge pool", "Terrace", "Connecting rooms available (some rooms)"]],
       ["Bath", ["Marble bathroom", "Separate bathtub and shower", "Double vanities", "Lighted makeup mirror", "Robes and slippers"]],
       ["In the room", ["24-hour room service", "Minibar", "Coffee/tea maker", "Complimentary bottled water", "Complimentary Wi-Fi", "In-room safe"]],
-      ["Service", ["St. Regis Butler service"]],
+      ["Service", ["Butler service (ironing, morning coffee & tea, unpacking)"]],
     ],
     photos: [
       ["images/rooms/grand-luxe-king-2.jpg", "Plunge pool terrace"],
@@ -102,7 +102,7 @@ const ROOMS = [
     specs: ["2 Queen", "592 sq ft", "Up to 3 adults (or 2 + 2 kids)", "Ocean view"],
     highlights: [
       ["pool", "Private plunge pool", "Your own plunge pool on the terrace"],
-      ["butler", "St. Regis Butler service", "Signature personalized service throughout your stay"],
+      ["butler", "Butler service", "Ask for pressing & ironing, morning coffee or tea, unpacking, and more"],
       ["breakfast", "Breakfast included", "Daily breakfast with our wedding block"],
       ["bath", "Marble bath", "Separate bathtub and shower, with double vanities"],
     ],
@@ -118,7 +118,7 @@ const ROOMS = [
       ["Room features", ["Air-conditioned", "Private plunge pool", "Terrace", "Connecting rooms available (some rooms)"]],
       ["Bath", ["Marble bathroom", "Separate bathtub and shower", "Double vanities", "Lighted makeup mirror", "Robes and slippers"]],
       ["In the room", ["24-hour room service", "Minibar", "Coffee/tea maker", "Complimentary bottled water", "Complimentary Wi-Fi", "In-room safe"]],
-      ["Service", ["St. Regis Butler service"]],
+      ["Service", ["Butler service (ironing, morning coffee & tea, unpacking)"]],
     ],
     photos: [
       ["images/rooms/grand-luxe-two-queen-1.jpg", "Bedroom"],
